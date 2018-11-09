@@ -78,6 +78,9 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 **List ACL details**
 `gsutil acl get gs://testbucket`
 
+**Copy web content to bucket**
+`curl http://{website} > {local staging file}`
+`gsutil cp {local staging file} gs://{testbucket}`
 
 **Grant access**
 `gsutil iam ch user::objectViewer,objectCreator gs://testbucket/`
