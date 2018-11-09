@@ -70,7 +70,7 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 `gsutil ls -p project_id -l`
 `gsutil ls gs://`
 
-IAM### 
+### IAM 
 **List IAM details**
 `gsutil iam get gs://$DEVSHELL_PROJECT_ID`
 
@@ -80,7 +80,7 @@ IAM###
 **List iam details
 `gsutil iam get gs://$DEVSHELL_PROJECT_ID`
 
-###ACL 
+### ACL 
 **List ACL details**
 `gsutil acl get gs://testbucket`
 
