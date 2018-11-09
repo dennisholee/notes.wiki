@@ -88,4 +88,11 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 **Remove access**
 `gsutil iam ch -d user::objectViewer,ObjectCreator gs://testbucket/`
 
+## Network Load Balancer
+1. Reserve IP address
+`gcloud compute addresses create {ip address name} --region {location i.e. asia-east2}
 
+To verify
+`gcloud compute addresses list`
+
+2. 
