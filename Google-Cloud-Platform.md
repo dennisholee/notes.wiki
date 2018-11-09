@@ -84,6 +84,9 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 **List ACL details**
 `gsutil acl get gs://testbucket`
 
+**Add user access**
+`gsutil setacl public-read gs://$DEVSHELL_PROJECT_ID/hulk.png`
+
 **Copy web content to bucket**
 `curl http://{website} > {local staging file}`
 `gsutil cp {local staging file} gs://{testbucket}`
