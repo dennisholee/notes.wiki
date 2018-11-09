@@ -1,7 +1,89 @@
 # Google Cloud Platform
 
+## Kubernetes Cluster Management 
+**List enabled services**
+`gcloud alpha services list` 
+
+**Create Kubernetes Cluster**
+`gcloud container clusters create mycluster --zone=asia-southeast1-a --machine-type=f1-micro --num-nodes=3`
+
+**List Kubernetes Cluster**
+`gcloud container clusters list`
+
+Error
+
+ ERROR: (gcloud.container.clusters.create) ResponseError: code=403, message=
+
+        (1) insufficient regional quota to satisfy request: resource "CPUS": request requires '9.0' and is short '1.0'. project has a quota of '8.0' with '8.0' av
+ailable
+Check whether "region" flag is used as this may mean multiple zone replication and cause quota issue:
+
+
+
+Docker Management
+Register auth
+
+gcloud auth configure-docker
+
+
+
+
+
+## GCP Projects 
+**Create Projects**
+
+`gcloud projects create --name`
+
+**List projects**
+`gcloud projects list`
+
+**Set project**
+`gcloud config set project`
+
+**Regions List regions**
+`gcloud compute regions list`
+
+
+## GCP Configuration
+
+**Display configuration**
+`gcloud config list`
+
+## GCP Compute
+**List machine types**
+`gcloud compute machine-types list`
+
+**Create compute instance**
+`gcloud compute instances create --machine-type=f1-micro --zone=asia-southeast1-a`
+
+**GCP Quota**
+`gcloud compute project-info describe`
+
+Google Storage
+
 ## Cloud Storage
 **Make bucket**
 `gsutil mb -l {location} -p {project ID} gs://{global unique name}`
 
 Location: https://cloud.google.com/storage/docs/bucket-locations
+
+**List storage (buckets)**
+
+`gsutil ls -p project_id -l`
+
+
+**List IAM details**
+`gsutil iam get gs://testbucket`
+
+
+**List ACL details**
+`gsutil acl get gs://testbucket`
+
+
+**Grant access**
+`gsutil iam ch user::objectViewer,objectCreator gs://testbucket/`
+
+**Remove access**
+`gsutil iam ch -d user::objectViewer,ObjectCreator gs://testbucket/`
+
+
