@@ -80,7 +80,7 @@ IAM###
 **List iam details
 `gsutil iam get gs://$DEVSHELL_PROJECT_ID`
 
-ACL### 
+###ACL 
 **List ACL details**
 `gsutil acl get gs://testbucket`
 
