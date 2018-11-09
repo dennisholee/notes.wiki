@@ -88,6 +88,9 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 **Remove access**
 `gsutil iam ch -d user::objectViewer,ObjectCreator gs://testbucket/`
 
+**Enable CDN for bucket**
+`gcloud compute backend-buckets create {bucket name i.e. static-bucket} --gcs-bucket-name $DEVSHELL_PROJECT_ID --enable-cdn`
+
 ## Network Load Balancer
 1. Reserve IP address
 `gcloud compute addresses create {ip address name} --region {location i.e. asia-east2}
