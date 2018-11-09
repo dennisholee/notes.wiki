@@ -11,6 +11,13 @@ Expo CLI
 # Expo
 Login `expo login`
 
+# Images
+Add image using default size
+`<Image
+  style={{flex:1, height: undefined, width: undefined}}
+  source={require('../../../assets/images/onboarding-how-it-works.png')}
+  resizeMode="contain"
+/>`
 
 # Useful links
 * Google Map: https://medium.com/nycdev/create-a-react-native-app-with-google-map-using-expo-io-68041252023d
