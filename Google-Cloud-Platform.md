@@ -1,5 +1,3 @@
-# Google Cloud Platform
-
 ## Kubernetes Cluster Management 
 **List enabled services**
 `gcloud alpha services list` 
