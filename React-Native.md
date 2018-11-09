@@ -13,19 +13,23 @@ Login `expo login`
 
 # Images
 Add image using default size
-`<Image
+```JavaScript
+<Image
   style={{flex:1, height: undefined, width: undefined}}
   source={require('../../../assets/images/onboarding-how-it-works.png')}
   resizeMode="contain"
-/>`
+/>
+```
 
 Turn opaque when image is selected
-`<TouchableOpacity style={{flex: 1, height: undefined, width: undefined}} onPress={this.onPress} >          
+```JavaScript
+<TouchableOpacity style={{flex: 1, height: undefined, width: undefined}} onPress={this.onPress} >          
     <Image
         style={{flex: 1, height: undefined, width: undefined}}
         source={{ uri: this.props.imgUrl }}
          resizeMode="contain" />
-</TouchableOpacity>`
+</TouchableOpacity>
+```
 
 # Useful links
 * Google Map: https://medium.com/nycdev/create-a-react-native-app-with-google-map-using-expo-io-68041252023d
