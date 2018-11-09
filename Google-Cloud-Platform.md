@@ -68,6 +68,7 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 **List storage (buckets)**
 
 `gsutil ls -p project_id -l`
+`gsutil ls gs://`
 
 
 **List IAM details**
