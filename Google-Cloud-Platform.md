@@ -108,3 +108,5 @@ To verify
 `gcloud compute addresses list`
 
 2. 
+
+![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
