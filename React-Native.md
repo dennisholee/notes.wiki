@@ -30,6 +30,12 @@ Turn opaque when image is selected
          resizeMode="contain" />
 </TouchableOpacity>
 ```
+# Google Firebase
+
+Register firebase [https://console.firebase.google.com](https://console.firebase.google.com)
+
+Install firebase module `npm i --save firebase`
+
 
 # Useful links
 * Google Map: https://medium.com/nycdev/create-a-react-native-app-with-google-map-using-expo-io-68041252023d
