@@ -13,4 +13,5 @@ Link: [https://flight-manual.atom.io/using-atom/sections/snippets/](https://flig
 ```
 
 # Useful packages
-Beautify `atm install atom-beautify`
+*Beautify - [https://atom.io/packages/atom-beautify](https://atom.io/packages/atom-beautify) 
+`atm install atom-beautify`
