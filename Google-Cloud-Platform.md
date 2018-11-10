@@ -1,3 +1,6 @@
+# Computing
+![](https://github.com/dennisholee/notes/blob/master/Compute%20Options.png)
+
 ## Kubernetes Cluster Management 
 **List enabled services**
 `gcloud alpha services list` 
