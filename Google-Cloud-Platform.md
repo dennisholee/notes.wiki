@@ -54,6 +54,9 @@ gcloud auth configure-docker
 **List machine types**
 `gcloud compute machine-types list`
 
+** List standard images**
+`gcloud compute images list`
+
 **Create compute instance**
 `gcloud compute instances create --machine-type=f1-micro --zone=asia-southeast1-a`
 
