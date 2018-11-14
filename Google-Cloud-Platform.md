@@ -120,7 +120,8 @@ Expand network (CIDR)
 ```gcloud compute networks subnets \
 expand-ip-range {SUBNET_NAME}  \
 --prefix-length {New Range} \
---region {Region}```
+--region {Region}
+```
 
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
