@@ -1,6 +1,9 @@
 # Computing
 ![](https://github.com/dennisholee/notes/blob/master/Compute%20Options.png)
 
+## VM Lifecycle
+![](https://github.com/dennisholee/notes/blob/master/VM%20Lifecycle.png)
+
 ## Kubernetes Cluster Management 
 **List enabled services**
 `gcloud alpha services list` 
