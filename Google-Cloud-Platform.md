@@ -30,10 +30,13 @@ Register auth
 gcloud auth configure-docker
 
 
+## Compute Engine
+
+### Summary of Disk Option
+![](https://github.com/dennisholee/notes/blob/master/Summary%20of%20Disk%20Options.png)
 
 
-
-## GCP Projects 
+# GCP Projects 
 **Create Projects**
 
 `gcloud projects create --name`
