@@ -11,6 +11,30 @@ Expo CLI
 # Expo
 Login `expo login`
 
+## Managing constants
+In the "app.json" file add constants under expo.extra i.e.:
+```
+{
+  "expo": {
+    ...
+    "extra" : {
+      "hsbc" : {
+        "branch": {
+          "url": "https://api.hsbc.com/open-banking/v2.2/branches"
+        }
+      }
+    },
+  },
+}
+```
+
+To reference the constant:
+```
+import { Constants } from 'expo'
+
+... Constants.manifest.extra.hsbc.branch.url ...
+```
+
 # Images
 Add image using default size
 ```JavaScript
