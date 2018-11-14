@@ -54,7 +54,7 @@ gcloud auth configure-docker
 **List machine types**
 `gcloud compute machine-types list`
 
-** List standard images**
+**List standard images**
 `gcloud compute images list`
 
 **Create compute instance**
@@ -114,6 +114,13 @@ To verify
 `gcloud compute addresses list`
 
 2. 
+
+# VPC
+Expand network (CIDR)
+```gcloud compute networks subnets \
+expand-ip-range {SUBNET_NAME}  \
+--prefix-length {New Range} \
+--region {Region}```
 
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
