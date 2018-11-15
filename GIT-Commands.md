@@ -9,3 +9,6 @@ Fetch and update local repo: `git pull origin master`
 1. Add new files `git add .`
 2. Commit `git commit -m '{message}`
 3. Push to remote repo `git push origin master`
+
+# Clone remote repo to local
+1. Clone repo `git clone {remote Git repo URL}`
