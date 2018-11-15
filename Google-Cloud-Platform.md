@@ -35,6 +35,14 @@ gcloud auth configure-docker
 ### Summary of Disk Option
 ![](https://github.com/dennisholee/notes/blob/master/Summary%20of%20Disk%20Options.png)
 
+## App Engine
+
+```
+ERROR: (gcloud.app.deploy) Error Response: [7] The user bookself-project-######@appspot.gserviceaccount.com must have permission to read the image at eu.gcr.io/bo
+okself-project-######/appengine/default.20181115t105853:latest
+```
+
+
 
 # GCP Projects 
 **Create Projects**
