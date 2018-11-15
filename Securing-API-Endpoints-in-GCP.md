@@ -51,6 +51,7 @@ securityDefinitions:
 
 4. Generate API key
 ![](https://github.com/dennisholee/notes/blob/master/Register%20API%20Key.png)
+Set API restrictions by selecting project name
 
 5. Query API with API key
 ![](https://github.com/dennisholee/notes/blob/master/API%20query%20with%20API%20Key.png)
