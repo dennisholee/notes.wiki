@@ -37,11 +37,12 @@ gcloud auth configure-docker
 
 ## App Engine
 
+### Read permission error
 ```
 ERROR: (gcloud.app.deploy) Error Response: [7] The user bookself-project-######@appspot.gserviceaccount.com must have permission to read the image at eu.gcr.io/bo
 okself-project-######/appengine/default.20181115t105853:latest
 ```
-
+Grant access "editor" permission to service account `gcloud projects add-iam-policy-binding ${DEVSHELL_PROJECT_ID} --member serviceAccount:bookself-project-######@appspot.gserviceaccount.com --role roles/editor`
 
 
 # GCP Projects 
