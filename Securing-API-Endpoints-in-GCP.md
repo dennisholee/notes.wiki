@@ -50,3 +50,7 @@ securityDefinitions:
 `gcloud endpoints services deploy openapi-appengine.yaml`
 
 4. Generate API key
+![](https://github.com/dennisholee/notes/blob/master/Register%20API%20Key.png)
+
+5. Query API with API key
+![](https://github.com/dennisholee/notes/blob/master/API%20query%20with%20API%20Key.png)
