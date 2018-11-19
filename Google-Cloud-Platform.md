@@ -91,7 +91,11 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 `gsutil ls -p project_id -l`
 `gsutil ls gs://`
 
+## Cloud SQL
+![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
+
 ### IAM 
+![](https://github.com/dennisholee/notes/blob/master/sa-flowchart.png)
 **List IAM details**
 `gsutil iam get gs://$DEVSHELL_PROJECT_ID`
 
