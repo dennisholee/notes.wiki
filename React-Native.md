@@ -62,3 +62,4 @@ Install firebase module `npm i --save firebase`
 * Google Map: https://medium.com/nycdev/create-a-react-native-app-with-google-map-using-expo-io-68041252023d
 * React Forms: https://github.com/asmyk/react-universal-forms-example
 * React Native Firebase Authentication: https://medium.com/react-native-training/react-native-firebase-authentication-7652e1d2c8a2
+* React and Reduct : [https://www.sohamkamani.com/blog/2017/03/31/react-redux-connect-explained/](https://www.sohamkamani.com/blog/2017/03/31/react-redux-connect-explained/)
