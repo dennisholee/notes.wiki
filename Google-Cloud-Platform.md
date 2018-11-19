@@ -108,8 +108,14 @@ To list roles:
 `gsutil beta iam roles list`
 
 **Create Service Account**
-```gcloud iam service-accounts create storecore --display-name {service_ac_name}
+```
+gcloud iam service-accounts create storecore --display-name {service_ac_name}
+```
+```
 gcloud iam service-accounts add-iam-policy-binding {service_ac_name@email} --member='serviceAccount:{service_ac_name@email}' --role='roles/editor'
+```
+```
+gsutil iam ch serviceAccount:{service_ac_name@email}:objectCreator gs://${DEVSHELL_PROJECT_ID}_1
 ```
 
 ### ACL 
