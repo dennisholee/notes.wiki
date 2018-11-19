@@ -107,6 +107,10 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 To list roles:
 `gsutil beta iam roles list`
 
+**Create Service Account**
+`gcloud iam service-accounts create storecore --display-name {service_ac_name}`
+
+
 ### ACL 
 **List ACL details**
 `gsutil acl get gs://testbucket`
