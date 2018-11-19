@@ -101,6 +101,12 @@ Location: https://cloud.google.com/storage/docs/bucket-locations
 **List iam details
 `gsutil iam get gs://$DEVSHELL_PROJECT_ID`
 
+**Add user access**
+`gsutil iam ch user:{user_act}:objectViewer gs://$DEVSHELL_PROJECT_ID`
+
+To list roles:
+`gsutil beta iam roles list`
+
 ### ACL 
 **List ACL details**
 `gsutil acl get gs://testbucket`
