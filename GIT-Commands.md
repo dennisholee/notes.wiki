@@ -27,3 +27,20 @@ Specify the remote repository and branch i.e. 'origin' and 'master' `git pull or
 
 # Clone remote repo to local
 1. Clone repo `git clone {remote Git repo URL}`
+
+# Resolve Conflict and Accept Remote Changes
+```
+$ git push origin master
+To https://github.com/{username}/{repo_name}.git
+ ! [rejected]        master -> master (non-fast-forward)
+error: failed to push some refs to 'https://github.com/{username}/{repo_name}.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. Integrate the remote changes (e.g.
+hint: 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+1. Pull changes `git pull origin master` where 'origin' it the remote server tag and 'master' it the branch
+2. Checkout the conflicting file from remote server `git checkout --theirs {path_to_file}`
+3. Add changes `git add {path_to_file}`
+4. Commit changes `git commit -m 'Resolve conflict'`
+5. Push changes `git push origin master`
