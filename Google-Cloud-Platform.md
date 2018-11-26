@@ -35,6 +35,17 @@ gcloud auth configure-docker
 ### Summary of Disk Option
 ![](https://github.com/dennisholee/notes/blob/master/Summary%20of%20Disk%20Options.png)
 
+### Stopping compute engine
+* Instance not found
+```
+gcloud compute instances stop instance-1
+Did you mean zone [asia-east1-a] for instance: [instance-1] (Y/n)?  Y
+
+ERROR: (gcloud.compute.instances.stop) HTTPError 404: The resource 'projects/{project}/zones/asia-east1-a/instances/instance-1' was not found
+```
+Check zone is correct `gcloud compute instances stop instance-1 --zone asia-east2-a`
+
+
 ## App Engine
 
 ### Read permission error
