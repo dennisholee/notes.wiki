@@ -67,6 +67,13 @@ List instances `gcloud compute instances list`
 #### Delete firewall rule
 `gcloud compute firewall-rules delete {firewall-rule}`
 
+## Enable Serial Console
+NB: For bootstrap issues etc.
+```
+gcloud compute instances add-metadata {instance_name} --metadata serial-port-enable=1 --zone asia
+-east2-a
+```
+
 ## App Engine
 
 ### Read permission error
