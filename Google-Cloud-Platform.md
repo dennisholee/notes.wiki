@@ -186,3 +186,25 @@ expand-ip-range {SUBNET_NAME}  \
 
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
+
+# Deployment Manager
+
+## Sample JINJA File
+
+```
+resources:
+- name: the-first-vm
+  type: compute.v1.instance
+  properties:
+    zone: us-central1-f
+    machineType: https://www.googleapis.com/compute/v1/projects/{project}/zones/us-central1-f/machineTypes/f1-micro
+    disks:
+    - deviceName: boot
+      type: PERSISTENT
+      boot: true
+      autoDelete: true
+      initializeParams:
+        sourceImage: https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/family/debian-9
+    networkInterfaces:
+    - network: https://www.googleapis.com/compute/v1/projects/{project}/global/networks/default
+```
