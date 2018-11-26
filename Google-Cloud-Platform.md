@@ -54,6 +54,10 @@ List instances `gcloud compute instances list`
 
 3. gcloud compute disks snapshot {instance_name} --snapshot-names {snapshot_name} --zone {zone}
 
+### Firewall
+1. Create firewall `gcloud compute firewall-rules create my-http-rule2 --target-tags my-http-rule2 --source-ranges "0.0.0.0/0" --allow tcp:80`
+
+2. Assign tag to instance `gcloud compute instances add-tags tagged-instance --tags my-http-rule2 --zone asia-east2-a`
 
 ## App Engine
 
