@@ -215,4 +215,5 @@ The fingerprint of the deployment is hP3camY6tt4C0zWohgcCwQ==
 Waiting for create [operation-1543237971364-57b91171648a1-9387d8c0-55eeebee]...done.
 Create operation operation-1543237971364-57b91171648a1-9387d8c0-55eeebee completed successfully.
 NAME          TYPE                 STATE      ERRORS  INTENT
+the-first-vm  compute.v1.instance  COMPLETED  []
 ```
