@@ -154,6 +154,7 @@ To verify
 # VPC
 
 ## Cloud Interconnect
+![](https://github.com/dennisholee/notes/blob/master/interconnect-baybridge-flowchart.svg)
 ![](https://github.com/dennisholee/notes/blob/master/Dedicated%20Interconnect%20Decision%20Tree.png)
 
 Expand network (CIDR)
