@@ -45,6 +45,15 @@ ERROR: (gcloud.compute.instances.stop) HTTPError 404: The resource 'projects/{pr
 ```
 Check zone is correct `gcloud compute instances stop instance-1 --zone asia-east2-a`
 
+### Create Image Snapshot
+1. Stop instance `gcloud compute instances stop {instance name} --zone {zone}`
+Note:
+List instances `gcloud compute instances list`
+
+2. List instance images `gcloud compute disk list`
+
+3. gcloud compute disks snapshot {instance_name} --snapshot-names {snapshot_name} --zone {zone}
+
 
 ## App Engine
 
