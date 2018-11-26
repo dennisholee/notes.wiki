@@ -152,6 +152,10 @@ To verify
 2. 
 
 # VPC
+
+## Cloud Interconnect
+![](https://github.com/dennisholee/notes/blob/master/Dedicated%20Interconnect%20Decision%20Tree.png)
+
 Expand network (CIDR)
 ```gcloud compute networks subnets \
 expand-ip-range {SUBNET_NAME}  \
