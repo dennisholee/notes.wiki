@@ -181,7 +181,9 @@ gsutil iam ch serviceAccount:{service_ac_name@email}:objectCreator gs://${DEVSHE
 **Enable CDN for bucket**
 `gcloud compute backend-buckets create {bucket name i.e. static-bucket} --gcs-bucket-name $DEVSHELL_PROJECT_ID --enable-cdn`
 
-## Network Load Balancer
+# Network Load Balancer
+![](https://github.com/dennisholee/notes/blob/master/Choosing%20Load%20Balancer.png)
+![](https://github.com/dennisholee/notes/blob/master/Selecting%20Load%20Balancing%20Service.png)
 1. Reserve IP address
 `gcloud compute addresses create {ip address name} --region {location i.e. asia-east2}
 
