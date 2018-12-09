@@ -14,6 +14,9 @@
 **Add node pool**
 `gcloud container node-pools create tnodepool --zone asia-east2-a --num-nodes 3 --machine-type f1-micro`
 
+** Resize node pool**
+gcloud container clusters resize ktest --size 2 --node-pool tnodepool --zone asia-east2-a
+
 **List Kubernetes Cluster**
 `gcloud container clusters list`
 
