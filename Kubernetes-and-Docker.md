@@ -15,6 +15,17 @@ Kubernetes##
 **Docker instance**
 `kubectl get pods`
 
+# Deploy Nginx
+```
+kubectl run knginx --image nginx --replicas=3
+
+# List the nodes the pods are running one
+kubectl get pod -o=w
+
+# Load balance service
+kubectl expose deployment knginx --type=LoadBalancer --port 80 --target-port 80
+```
+
 # Troubleshooting
 
 ## ERROR: ImagePullBackOff
