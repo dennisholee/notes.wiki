@@ -24,6 +24,9 @@ kubectl get pod -o=w
 
 # Load balance service
 kubectl expose deployment knginx --type=LoadBalancer --port 80 --target-port 80
+
+# Scale deployment
+kubectl scale --replicas=3 deployment/knginx
 ```
 
 # Troubleshooting
