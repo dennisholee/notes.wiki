@@ -6,19 +6,29 @@
 
 ## Kubernetes Cluster Management 
 **List enabled services**
-`gcloud alpha services list` 
+```
+gcloud alpha services list
+``` 
 
 **Create Kubernetes Cluster**
-`gcloud container clusters create mycluster --zone=asia-southeast1-a --machine-type=f1-micro --num-nodes=3`
+```
+gcloud container clusters create mycluster --zone=asia-southeast1-a --machine-type=f1-micro --num-nodes=3
+```
 
 **Add node pool**
-`gcloud container node-pools create tnodepool --zone asia-east2-a --num-nodes 3 --machine-type f1-micro`
+```
+gcloud container node-pools create tnodepool --zone asia-east2-a --num-nodes 3 --machine-type f1-micro
+```
 
 ** Resize node pool**
+```
 gcloud container clusters resize ktest --size 2 --node-pool tnodepool --zone asia-east2-a
+```
 
 **List Kubernetes Cluster**
-`gcloud container clusters list`
+```
+gcloud container clusters list
+```
 
 Error
 
