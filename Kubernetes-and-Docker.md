@@ -15,6 +15,9 @@ Kubernetes##
 **Docker instance**
 `kubectl get pods`
 
+**Delete deployment**
+`kubectl delete deployment {deployment_name}`
+
 # Deploy Nginx
 ```
 kubectl run knginx --image nginx --replicas=3
