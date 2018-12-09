@@ -25,33 +25,6 @@ Error
 ailable
 Check whether "region" flag is used as this may mean multiple zone replication and cause quota issue:
 
- ERROR: ImagePullBackOff
-
-Invalid image specified.
-View deployment `kubectl describe deployment {deployment_name}`
-```
-kubectl describe deployment knginx
-
-NAME                      READY     STATUS             RESTARTS   AGE
-knginx-5ff7558cfb-jqszl   0/1       ImagePullBackOff   0          15m
-```
-View status `kubectl describe pod {pod-name}`
-```
-kubectl describe pod knginx-5ff7558cfb-jqszl
-
-...
-Events:
-  Type     Reason                 Age                 From                                        Message
-  ----     ------                 ----                ----                                        -------
-  Normal   Scheduled              15m                 default-scheduler                           Successfully assigned knginx-5ff7558cfb-jqszl to gke-ktest-tnodepool-134abd2d-bxxm
-  Normal   SuccessfulMountVolume  15m                 kubelet, gke-ktest-tnodepool-134abd2d-bxxm  MountVolume.SetUp succeeded for volume "default-token-84bll"
-  Normal   SandboxChanged         15m (x5 over 15m)   kubelet, gke-ktest-tnodepool-134abd2d-bxxm  Pod sandbox changed, it will be killed and re-created.
-  Normal   Pulling                15m (x2 over 15m)   kubelet, gke-ktest-tnodepool-134abd2d-bxxm  pulling image "gcr.io/nginx:v1"
-  Warning  Failed                 15m (x2 over 15m)   kubelet, gke-ktest-tnodepool-134abd2d-bxxm  Failed to pull image "gcr.io/nginx:v1": rpc error: code = Unknown desc = Error response from daemon: Get https://gcr.io/v2/nginx/manifests/v1: denied: Token exchange failed for project 'nginx'. Please enable or contact project owners to enable the Google Container Registry API in Cloud Console at https://console.cloud.google.com/apis/api/containerregistry.googleapis.com/overview?project=nginx before performing this operation.
-  Warning  Failed                 15m (x2 over 15m)   kubelet, gke-ktest-tnodepool-134abd2d-bxxm  Error: ErrImagePull
-  Normal   BackOff                5m (x47 over 15m)   kubelet, gke-ktest-tnodepool-134abd2d-bxxm  Back-off pulling image "gcr.io/nginx:v1"
-  Warning  Failed                 22s (x69 over 15m)  kubelet, gke-ktest-tnodepool-134abd2d-bxxm  Error: ImagePullBackOff
-```
 
 Docker Management
 Register auth
