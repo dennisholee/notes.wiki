@@ -1,4 +1,4 @@
-#Docker 
+# Docker 
 **Build Docker Image**
 `docker build -t .`
 
@@ -8,7 +8,7 @@
 **Publish Docker image**
 `docker push`
 
-#Kubernetes
+# Kubernetes
 **Deploy Docker image**
 `kubectl run hello-web --image=gcr.io/${PROJECT_ID}/hello-app:v1 --port 8080`
 
