@@ -67,7 +67,7 @@ List instances `gcloud compute instances list`
 
 2. List instance images `gcloud compute disk list`
 
-3. gcloud compute disks snapshot {instance_name} --snapshot-names {snapshot_name} --zone {zone}
+3. gcloud compute disks snapshot {instance_name} --snapshot-name {snapshot_name} --zone {zone}
 
 ### Restore snapshot to an existing compute instance in another zone
 1. Stop compute instance `gcloud compute instances stop {instance name} --zone {zone}`
@@ -92,9 +92,16 @@ sudo mkfs.ext4 -m 0 -F -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/[D
 ```
 For details on registering the device to file system table: [https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting](https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting)
 
+### Create instance from another project's snapshot
+1. (Optional) Create snapshot in source project if one does not exists `gcloud compute instances snapshot {instance_name} --zone {zone} --snapshot-name {snapshot_name}`
+2. List the snapshot URI `gcloud compute snapshots list --uri`
+
+Carry out the following in the target project console ...
+3. Create disk from snapshot `gcloud compute disks create {disk_name} --source-snapshot {source_disk_uri}`
+4. Create instance `gcloud compute instances create {instance_name} --zone {zone} --machine-type f1-micro --disk name={disk_name},boot=yes`
 
 
-### Firewall
+# Firewall
 
 #### Create firewall rule and assign to compute instance
 1. Create firewall `gcloud compute firewall-rules create my-http-rule2 --target-tags my-http-rule2 --source-ranges "0.0.0.0/0" --allow tcp:80`
