@@ -78,7 +78,20 @@ List instances `gcloud compute instances list`
 
 ### Attach new persistence disk
 1. Create disk `gcloud compute disks create {disk_name} --type pd-standard --zone {zone}`
-2. 
+2. Attach disk `gcloud compute instances attach-disk {instance_name} --zone {zone} --disk {disk_name}`
+3. Check disk attached `gcloud compute instances describe --zone {zone}` At least two disk should be listed.
+
+The following should be carried out on the instance prompt:
+```
+# List the device
+sudo lsblk
+
+# Format the device
+sudo mkfs.ext4 -m 0 -F -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/[DEVICE_ID]
+
+# For details on registering the device to file system table: [https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting](https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting)
+```
+
 
 
 ### Firewall
