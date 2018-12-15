@@ -123,6 +123,27 @@ gcloud compute instance-groups managed create {group_name} --zone {zone} --templ
 gcloud compute instance-groups list
 gcloud compute instance-groups managed {group_name}
 ```
+### Create managed group of Ngnix instances
+Prepare the Ngnix image
+1. Create instance 
+```
+gcloud compute instances create ngnix-img-instance --zone asia-east2-a --machine-type f1-micro --tags http-server
+```
+2. Install ngnix in new instance
+```
+gcloud compute ssh ngnix-img-instance
+sudo apt-get update
+sudo apt-get install nginx -y
+sudo service nginx status
+```
+2. Create snapshot of disk
+```
+gcloud compute disks list
+gcloud compute disks snapshot ngnix-img-snapshot --snapshot-names ngnix-img-snapshot
+gcloud compute images create ngnix-img --source-snapshot ngnix-img-snapshot
+gcloud compute instance-templates create ngnix-tmpl --machine-type f1-micro --image ngnix-img-snapshot --tags http-server
+gcloud compute instance-groups create ngnix-mgt-grp --zone asia-east2-a --template ngnix-tmpl --size 2
+``` 
 
 # Firewall
 
