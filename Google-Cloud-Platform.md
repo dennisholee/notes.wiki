@@ -97,6 +97,7 @@ For details on registering the device to file system table: [https://cloud.googl
 2. List the snapshot URI `gcloud compute snapshots list --uri`
 
 Carry out the following in the target project console ...
+
 3. Create disk from snapshot `gcloud compute disks create {disk_name} --source-snapshot {source_disk_uri}`
 4. Create instance `gcloud compute instances create {instance_name} --zone {zone} --machine-type f1-micro --disk name={disk_name},boot=yes`
 
