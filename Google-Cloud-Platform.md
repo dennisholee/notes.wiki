@@ -286,3 +286,11 @@ Create operation operation-1543237971364-57b91171648a1-9387d8c0-55eeebee complet
 NAME          TYPE                 STATE      ERRORS  INTENT
 the-first-vm  compute.v1.instance  COMPLETED  []
 ```
+
+# Purge Environment Resources
+
+## Delete all disks
+```
+while read a; do gcloud compute disks delete $a --quiet; done <<<`gcloud compute disks list --uri | tail --lines
+=+2`                                              
+```
