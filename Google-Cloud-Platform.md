@@ -150,6 +150,7 @@ gcloud compute images create ngnix-img --source-snapshot ngnix-img-snapshot
 gcloud compute instance-templates create ngnix-tmpl --machine-type f1-micro --image ngnix-img-snapshot --tags http-server
 ```
 5. Create instance group from template
+```
 gcloud compute instance-groups create ngnix-mgt-grp --zone asia-east2-a --template ngnix-tmpl --size 2
 ``` 
 
