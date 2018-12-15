@@ -45,7 +45,7 @@ Register auth
 gcloud auth configure-docker
 
 
-## Compute Engine
+# Compute Engine
 
 ### Summary of Disk Option
 ![](https://github.com/dennisholee/notes/blob/master/Summary%20of%20Disk%20Options.png)
@@ -101,6 +101,16 @@ Carry out the following in the target project console ...
 3. Create disk from snapshot `gcloud compute disks create {disk_name} --source-snapshot {source_disk_uri}`
 4. Create instance `gcloud compute instances create {instance_name} --zone {zone} --machine-type f1-micro --disk name={disk_name},boot=yes`
 
+## Group templates and Managed Instances
+
+### Create group template
+```
+gcloud compute instance-templates create {instance_template_name} --machine-type {machine_type}
+```
+### Create managed group
+```
+gcloud compute instance-groups managed create {group_name} --zone {zone} --template {instance_template_name} --size {instance_count}
+```
 
 # Firewall
 
