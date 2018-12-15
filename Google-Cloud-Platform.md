@@ -140,10 +140,30 @@ sudo service nginx status
 ```
 gcloud compute disks list
 gcloud compute disks snapshot ngnix-img-snapshot --snapshot-names ngnix-img-snapshot
+```
+3. Create image from snapshot
+```
 gcloud compute images create ngnix-img --source-snapshot ngnix-img-snapshot
+```
+4. Create instance template
+```
 gcloud compute instance-templates create ngnix-tmpl --machine-type f1-micro --image ngnix-img-snapshot --tags http-server
+```
+5. Create instance group from template
 gcloud compute instance-groups create ngnix-mgt-grp --zone asia-east2-a --template ngnix-tmpl --size 2
 ``` 
+
+### Update template on existing managed instance group
+1. (Optional) Create the updated template if one does not exists
+2. List available instance template `gcloud compute instance-templates list`
+3. Update instance group configuration to use new template
+```
+gcloud compute instance-groups managed set-instance-template ngnix-mgt-grp  --zone asia-east2-a --template ngnix-tmpl-new
+```
+4. Perform rolling update
+```
+gcloud beta compute instance-groups managed rolling-action start-update ngnix-mgt-grp --zone asia-east2-a --version='template=ngnix-tmpl-new'
+```
 
 # Firewall
 
