@@ -105,11 +105,23 @@ Carry out the following in the target project console ...
 
 ### Create group template
 ```
-gcloud compute instance-templates create {instance_template_name} --machine-type {machine_type}
+gcloud compute instance-templates create {template_name} --machine-type {machine_type}
 ```
+
+### Delete group template
+```
+gcloud compute instance-templates delete {template_name}
+```
+
 ### Create managed group
 ```
 gcloud compute instance-groups managed create {group_name} --zone {zone} --template {instance_template_name} --size {instance_count}
+```
+
+### Delete managed group
+```
+gcloud compute instance-groups list
+gcloud compute instance-groups managed {group_name}
 ```
 
 # Firewall
