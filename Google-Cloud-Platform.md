@@ -60,14 +60,26 @@ ERROR: (gcloud.compute.instances.stop) HTTPError 404: The resource 'projects/{pr
 ```
 Check zone is correct `gcloud compute instances stop instance-1 --zone asia-east2-a`
 
-### Create Image Snapshot
-1. Stop instance `gcloud compute instances stop {instance name} --zone {zone}`
+### Create Image Snapshot of Persistence disk
+1. _(Optional)_ Stop instance `gcloud compute instances stop {instance name} --zone {zone}`
 Note:
 List instances `gcloud compute instances list`
 
 2. List instance images `gcloud compute disk list`
 
 3. gcloud compute disks snapshot {instance_name} --snapshot-names {snapshot_name} --zone {zone}
+
+### Restore snapshot to an existing compute instance in another zone
+1. Stop compute instance `gcloud compute instances stop {instance name} --zone {zone}`
+2. Create disk from snapshot `gcloud compute disk create {disk_name} --zone {target compute instance zone} --source-snapshot {snapshot-name}`
+3. Detach existing disk `gcloud compute instances detach-disk {instance_name} --disk {disk_name} --zone {zone}`
+   Note: disk section is missing when running `gcloud compute instances describe {instance_name}`
+4. Attach new disk `gcloud beta compute instances attach-disk {instance_name} --zone {zone} --disk {disk_name}`
+
+### Attach new persistence disk
+1. Create disk `gcloud compute disks create {disk_name} --type pd-standard --zone {zone}`
+2. 
+
 
 ### Firewall
 
