@@ -152,7 +152,28 @@ gcloud compute instance-templates create ngnix-tmpl --machine-type f1-micro --im
 5. Create instance group from template
 ```
 gcloud compute instance-groups create ngnix-mgt-grp --zone asia-east2-a --template ngnix-tmpl --size 2
-``` 
+```
+
+Create load balancing on the ngnix instances
+
+6. Create health check to associate to backend service
+```
+gcloud compute health-checks create http ngnix-grp-healthcheck
+```
+7. Create backend service
+```
+gcloud compute backend-services create ngnix-bk-srv --health-check ngnix-grp-healthcheck --global
+```
+8. Add instance group to backend service
+```
+gcloud compute backend-services add-backend ngnix-bk-src --global --instance-group ngnix-mgt-grp --instance-group-zone asia-east2-a
+```
+9. Register public IP address for the load balancer
+```
+gcloud compute addresses create ngnix-lb --global
+```
+
+
 
 ### Update template on existing managed instance group
 1. (Optional) Create the updated template if one does not exists
