@@ -166,12 +166,26 @@ gcloud compute backend-services create ngnix-bk-srv --health-check ngnix-grp-hea
 ```
 8. Add instance group to backend service
 ```
-gcloud compute backend-services add-backend ngnix-bk-src --global --instance-group ngnix-mgt-grp --instance-group-zone asia-east2-a
+gcloud compute backend-services add-backend ngnix-bk-srv --global --instance-group ngnix-mgt-grp --instance-group-zone asia-east2-a
 ```
-9. Register public IP address for the load balancer
+9. Create URL map the backend service
+```
+gcloud compute map-urls create ngnix-map-url --default-service ngnix-bk-srv
+```
+10. Register proxy to direct traffic to map-urls
+```
+gcloud compute target-http-proxies create ngnix-proxy --url-map ngnix-map-url
+```
+11. Register public IP address for the load balancer
 ```
 gcloud compute addresses create ngnix-lb --global
 ```
+12. Create forwarding rule from public IP address to proxy
+```
+gcloud compute forwarding-rule create ngnix-fwd-rule --global --address ngnix-lb --target-http-proxy ngnix-proxy --port 80
+```
+
+
 
 
 
