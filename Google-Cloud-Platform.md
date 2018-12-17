@@ -185,9 +185,48 @@ gcloud compute addresses create ngnix-lb --global
 gcloud compute forwarding-rule create ngnix-fwd-rule --global --address ngnix-lb --target-http-proxy ngnix-proxy --port 80
 ```
 
+### Setup NodeJS API on compute engine
+1. Create compute instance
+```
+gcloud compute instances create instance --zone asia-east2-a --machine-type f1-micro
+```
+2. SSH to new instance
+```
+gcloud compute ssh instance --zone asia-east2-a
+```
+3. Install NodeJS (Follow instructions from [https://github.com/nodesource/distributions/blob/master/README.md](https://github.com/nodesource/distributions/blob/master/README.md)
+```
+curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
+sudo apt-get install -y nodejs
 
-
-
+# Using Debian, as root
+curl -sL https://deb.nodesource.com/setup_11.x | bash -
+apt-get install -y nodejs
+```
+4. Install git cli
+```
+sudo apt-get install git -y
+```
+5. Download api git repo
+```
+git clone https://github.com/dennisholee/mob_api_poc.git ~/mob_api_poc
+```
+6. Install dependencies
+```
+cd ~/mob_api_poc
+npm install
+npm start
+```
+Note: If the "error 404 Not Found: flatmap-stream@0.1.1" occurs then update the nodemon  
+```
+npm uninstall nodemon
+npm i -D nodemon
+```
+7. Add firewall rule
+```
+gcloud compute firewall-rules create nodejs-rule --allow tcp:3000 --target-tags nodejs-rule
+gcloud compute instances add-tags instances --zone asia-east2-a --tags nodejs-rule
+```
 
 ### Update template on existing managed instance group
 1. (Optional) Create the updated template if one does not exists
