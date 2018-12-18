@@ -29,7 +29,56 @@ gcloud container clusters resize ktest --size 2 --node-pool tnodepool --zone asi
 ```
 gcloud container clusters list
 ```
+### Create NodeJS API on GKE
+1. Download NodeJS src
+```
+git clone https://github.com/dennisholee/mob_api_poc.git ~/
+```
+2. Create Dockefile
+```
+FROM node:8
 
+# Create app directory
+WORKDIR /tmp/app
+
+# Install app dependencies
+# A wildcard is used to ensure both package.json AND package-lock.json are copied
+# where available (npm@5+)
+COPY package*.json ./
+
+RUN npm install
+# If you are building your code for production
+# RUN npm install --only=production
+
+# Bundle app source
+COPY . .
+
+EXPOSE 8080
+CMD [ "npm", "start" ]
+```
+3. Build docker image
+```
+docker build -t mob-api .
+```
+4. (Optional) Login to private google repository
+```
+gcloud auth configure-docker 
+```
+5. Tag and push docker image for push to registry
+```
+docker tag mob-api gcr.io/mob-api:v1
+docker push gcr.io/mob-api:v1
+```
+6. Setup and deploy docker image to kubernetes cluster
+```
+gcloud container clusters create kcluster --zone asia-east2-a --machine-type f1-micro --num-nodes 3
+gcloud container clusters get-credentials kcluster --zone asia-east2-a
+kubectl run mob-api --image gcr.io/mob-api:v1
+```
+7. Expose services to public internet
+```
+gcloud expose deployment mob-api --type LoadBalancer --port 80 --target-port 3000
+```
 Error
 
  ERROR: (gcloud.container.clusters.create) ResponseError: code=403, message=
