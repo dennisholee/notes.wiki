@@ -474,6 +474,13 @@ NAME          TYPE                 STATE      ERRORS  INTENT
 the-first-vm  compute.v1.instance  COMPLETED  []
 ```
 
+# PubSub
+
+## Create Topic
+`gcloud pubsub topic create my-topic`
+
+
+
 # Purge Environment Resources
 
 ## Delete all disks
