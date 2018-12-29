@@ -369,6 +369,32 @@ gsutil ls gs://
 **Describe bucket** `gsutil ls -L -b gs://{bucket_name}`
 
 **Remove bucket** `gsutil rm -r gs://{bucket_name}`
+
+### Create bucket with access control
+1. Create role "my_project_dev"
+```
+gcloud iam roles create my_project_dev --project $DEVSHELL_PROJECT_ID
+gcloud iam roles list --project $DEVSHELL_PROJECT_ID
+```
+2. Add user to role
+```
+gcloud projects add-iam-policy-binding  $DEVSHELL_PROJECT_ID --member user:{user_email} --role projects/$DEVSHELL_PROJECT_ID/roles/my_project_dev
+gcloud projects get-iam-policy $DEVSHELL_PROJECT_ID
+```
+3. Grant bucket view access to role
+```
+gcloud iam roles update my_project_dev --project $DEVSHELL_PROJECT_ID --add-permissions storage.buckets.list,storage.objects.get
+```
+4. Create bucket
+```
+gsutil mb -l asia-east2 gs://$DEVSHELL_PROJECT_ID
+```
+5. Upload document and try to fetch artifact
+```
+gsutil cp {document_path} gs://$DEVSHELL_PROJECT_ID
+```
+Fetch document: https://console.cloud.google.com/storage/{PROJECT_ID}
+
 ## Cloud SQL
 ![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
 
