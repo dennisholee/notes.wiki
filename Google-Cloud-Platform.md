@@ -361,12 +361,14 @@ Google Storage
 Location: https://cloud.google.com/storage/docs/bucket-locations
 
 **List storage (buckets)**
+```
+gsutil ls -p project_id -l
+gsutil ls gs://
+```
 
-```gsutil ls -p project_id -l```
-```gsutil ls gs://```
-**Describe bucket**
-```gsutil ls -L -b gs://{bucket_name}```
+**Describe bucket** `gsutil ls -L -b gs://{bucket_name}`
 
+**Remove bucket** `gsutil rm -r gs://{bucket_name}`
 ## Cloud SQL
 ![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
 
