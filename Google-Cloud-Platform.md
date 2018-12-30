@@ -20,11 +20,14 @@ gcloud container clusters create mycluster --zone=asia-southeast1-a --machine-ty
 gcloud container node-pools create tnodepool --zone asia-east2-a --num-nodes 3 --machine-type f1-micro
 ```
 
-** Resize node pool**
+**Resize node pool**
 ```
 gcloud container clusters resize ktest --size 2 --node-pool tnodepool --zone asia-east2-a
 ```
-
+**Enable node autoscale**
+```
+gcloud container clusters update ktest --zone asia-east2-a --enable-autoscaling --max-nodes 4
+```
 **List Kubernetes Cluster**
 ```
 gcloud container clusters list
