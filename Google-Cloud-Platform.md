@@ -395,6 +395,27 @@ gsutil cp {document_path} gs://$DEVSHELL_PROJECT_ID
 ```
 Fetch document: https://console.cloud.google.com/storage/{PROJECT_ID}
 
+### Enable Cloud Storage logging
+1. Create the primary and its corresponding log buckets
+```
+gsutil mb -l asia-east2 gs://${DEVSHELL_PROJECT_ID}
+gsutil mb -l asia-east2 gs://${DEVSHELL_PROJECT_ID}_log
+gsutil list
+```
+2. Enable log updates to the log bucket
+```
+gsutil acl ch -g cloud-storage-analytics@google.com:W gs://${DEVSHELL_PROJECT_ID}_log
+```
+3. Set the private access to the log bucket
+```
+gsutil defacl set project-private gs://${DEVSHELL_PROJECT_ID}_log
+```
+4. Turn on logging
+```
+gsutil logging set on -b gs://${DEVSHELL_PROJECT_ID}_log gs://${DEVSHELL_PROJECT_ID}
+gsutil ls -L -b gs://${DEVSHELL_PROJECT_ID} # Note "Logging configuration: Present"
+```
+
 ## Cloud SQL
 ![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
 
