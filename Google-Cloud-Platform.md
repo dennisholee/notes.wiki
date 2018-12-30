@@ -518,3 +518,6 @@ the-first-vm  compute.v1.instance  COMPLETED  []
 while read a; do gcloud compute disks delete $a --quiet; done <<<`gcloud compute disks list --uri | tail --lines
 =+2`                                              
 ```
+
+# Cloud DevSecOps
+[https://docs.microsoft.com/en-us/azure/devops/articles/security-validation-cicd-pipeline?view=vsts](https://docs.microsoft.com/en-us/azure/devops/articles/security-validation-cicd-pipeline?view=vsts)
