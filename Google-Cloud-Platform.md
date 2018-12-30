@@ -419,6 +419,14 @@ gsutil ls -L -b gs://${DEVSHELL_PROJECT_ID} # Note "Logging configuration: Prese
 ## Cloud SQL
 ![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
 
+### Create SQL instance
+```
+gcloud sql instances create my-db --tier db-f1-micro --region east-asia2
+gcloud sql instances create my-pgdb --tier db-f1-micro --region east-asia2 --databases-version POSTGRES_9_6
+```
+
+
+
 ### IAM 
 ![](https://github.com/dennisholee/notes/blob/master/sa-flowchart.png)
 **List IAM details**
