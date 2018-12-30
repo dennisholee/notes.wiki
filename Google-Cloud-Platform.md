@@ -554,6 +554,9 @@ If your project exceeds a particular quota while using a service, the platform w
 In general, GCP will return a HTTP 429 error code if you're using HTTP/REST to access the service, or ResourceExhausted if you're using gRPC. How this error appears to you is service-dependent.
 [https://cloud.google.com/docs/quota#quota_errors](https://cloud.google.com/docs/quota#quota_errors)
 
+If your app exceeds the free quota for a resource needed to initiate a request, such as the bandwidth quota or instance hours quota, users of the app will get a server error, such as a HTTP 503 error
+[https://cloud.google.com/appengine/pricing](https://cloud.google.com/appengine/pricing)
+
 # Cloud DevSecOps
 [https://docs.microsoft.com/en-us/azure/devops/articles/security-validation-cicd-pipeline?view=vsts](https://docs.microsoft.com/en-us/azure/devops/articles/security-validation-cicd-pipeline?view=vsts)
 
