@@ -547,6 +547,12 @@ the-first-vm  compute.v1.instance  COMPLETED  []
 while read a; do gcloud compute disks delete $a --quiet; done <<<`gcloud compute disks list --uri | tail --lines
 =+2`                                              
 ```
+# Error Code
+## Quota errors
+If your project exceeds a particular quota while using a service, the platform will return an error.
+
+In general, GCP will return a HTTP 429 error code if you're using HTTP/REST to access the service, or ResourceExhausted if you're using gRPC. How this error appears to you is service-dependent.
+[https://cloud.google.com/docs/quota#quota_errors](https://cloud.google.com/docs/quota#quota_errors)
 
 # Cloud DevSecOps
 [https://docs.microsoft.com/en-us/azure/devops/articles/security-validation-cicd-pipeline?view=vsts](https://docs.microsoft.com/en-us/azure/devops/articles/security-validation-cicd-pipeline?view=vsts)
