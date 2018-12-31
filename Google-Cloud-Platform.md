@@ -419,6 +419,60 @@ gsutil logging set on -b gs://${DEVSHELL_PROJECT_ID}_log gs://${DEVSHELL_PROJECT
 gsutil ls -L -b gs://${DEVSHELL_PROJECT_ID} # Note "Logging configuration: Present"
 ```
 
+### List cloud storage files using NodeJS
+1. Create compute instance
+```
+gcloud compute instances create my-instance --zone asia-east2-a --machine-type f1-micro
+```
+2. Add firewall rule
+```
+gcloud compute firewall-rules create fw-node-app --allow tcp:3000 --target-tags fw-node-app
+gcloud compute instances add-tags my-instance --zone asia-east2-a --tags=fw-node-app
+```
+3. Create service account for application to access cloud storage with appropriate permissions (note the permission should be more fine-grain)
+```
+gcloud iam service-accounts create sv-my-dev
+gsutil iam ch serviceAccount:sv-my-ac@{DEVSHELL_PROJECT_ID}.iam.gserviceaccount.com:objectCreator,objectViewer gs://$DEVSHELL_PROJECT_ID
+```
+4. Create service account sv-my-dev's key for NodeJS
+```
+gcloud iam service-accounts keys create sv-my-dev.json --iam-account sv-my-ac@${DEVSHELL_PROJECT_ID}.iam.gserviceaccount.com
+```
+5. Login to "my-instance"
+```
+gcloud compute ssh my-instance --zone asia-east2-a
+```
+6. Via GCP cloud shell upload the file "sv-my-dev.json" to compute engine "my-instance"
+
+The following to be executed on compute engine.
+
+7. Define the environment variable to indicate the location of the service account credential
+```
+export GOOGLE_APPLICATION_CREDENTIALS=$(pwd)/sv-my-dev.json
+```
+8. Prep the compute engine and setup the application
+```
+sudo apt-get update -y
+curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
+sudo apt-get install -y nodejs
+sudo apt-get install git -y
+git clone https://github.com/dennisholee/my-gcp-gcs.git
+```
+9. Clone the "env/template.properties" to "env/development.properties" and update the bucket name
+```
+[main]
+app.port=3000
+
+[gcp]
+gcs.url=https://console.cloud.google.com/storage/
+gcs.bucketName={BUCKET_NAME}
+```
+10. Install the application dependencies and start
+```
+npm install
+npm run dev=development
+```
+
 ## Cloud SQL
 ![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
 
