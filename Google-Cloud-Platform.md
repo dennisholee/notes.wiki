@@ -595,7 +595,13 @@ the-first-vm  compute.v1.instance  COMPLETED  []
 ## Create Topic
 `gcloud pubsub topic create my-topic`
 
+# Low Latency
+## Options
+* Single region deployment
+* Cloud CDN delivery 
+* Cloud load balancing such that SSL terminates at the edge
 
+# High Availability
 
 # Purge Environment Resources
 
