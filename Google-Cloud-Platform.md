@@ -32,6 +32,84 @@ gcloud container clusters update ktest --zone asia-east2-a --enable-autoscaling 
 ```
 gcloud container clusters list
 ```
+
+**Import GCP Service Account key**
+Import the account key to container cluster
+```
+# Create the service account
+gcloud iam service-accounts create sv-dev-ac --display-name sv-dev-ac
+gcloud iam service-accounts list
+
+# Create service account key
+gcloud iam service-accounts keys create sv-dev-ac.json --iam-account sv-dev-ac@${DEVSHELL_PROJECT_ID}.iam.gserviceaccount.com --type json
+
+# Import service account key
+kubectl create secret generic my-dev-ac --from-file sv-dev-ac.json --type json
+
+kubectl get secrets my-dev-ac -o=json
+```
+Sample output:
+```
+{
+     "apiVersion": "v1",
+     "data": {
+         "my-dev-ac.json": <<base64 encoded key>>
+     },``
+     "kind": "Secret",
+     "metadata": {
+         "creationTimestamp": "2019-01-02T02:32:04Z",
+         "name": "my-dev-ac",
+         "namespace": "default",
+         "resourceVersion": "1753",
+         "selfLink": "/api/v1/namespaces/default/secrets/my-dev-ac",
+         "uid": "978c9034-0e36-11e9-864c-42010aaa0025"
+     },
+     "type": "json"
+}
+```
+Note:
+* The "my-dev-ac.json" value in the "data" segment will be used in the application's kubernetes file
+
+Example case - access pubsub resources from cluster
+[https://cloud.google.com/kubernetes-engine/docs/tutorials/authenticating-to-cloud-platform](https://cloud.google.com/kubernetes-engine/docs/tutorials/authenticating-to-cloud-platform)
+
+1. Enable pubsub subscription permissions on the service account
+```
+gcloud projects add-iam-policy-binding $DEVSHELL_PROJECT_ID --member serviceAccount:my-dev-ac@${DEVSHELL_PROJECT_ID}.iam.gserviceaccount.com --role roles/pubsub.subscriber
+gcloud projects add-iam-policy-binding $DEVSHELL_PROJECT_ID --member serviceAccount:my-dev-ac@{DEVSHELL_PROJECT_ID}.iam.gserviceaccount.com --role r.iam.gserviceaccount.com --role roles/pubsub.viewer
+```
+2. Define the application's kubernetes configuration file
+```
+ apiVersion: apps/v1
+ kind: Deployment
+ metadata:
+   name: pubsub
+ spec:
+   selector:
+     matchLabels:
+       app: pubsub
+   template:
+     metadata:
+       labels:
+         app: pubsub
+     spec:
+       volumes:
+       - name: google-cloud-key
+         secret:
+           secretName: my-dev-ac
+       containers:
+       - name: subscriber
+         image: gcr.io/google-samples/pubsub-sample:v1
+         volumeMounts:
+         - name: google-cloud-key
+           mountPath: /var/secrets/google
+         env:
+         - name: GOOGLE_APPLICATION_CREDENTIALS
+           value: /var/secrets/google/my-dev-ac.json
+```
+Note:
+* spec.template.spec.volumes.secret.secretName and spec.template.spec.volumes.containers.env.value refers to the secret captured from `kubectl get secrets my-dev-ac -o=json`
+
 ### Create NodeJS API on GKE
 1. Download NodeJS src
 ```
@@ -82,6 +160,28 @@ kubectl run mob-api --image gcr.io/mob-api:v1
 ```
 gcloud expose deployment mob-api --type LoadBalancer --port 80 --target-port 3000
 ```
+
+<---------- to be updated ------------>
+NodeJS publish message
+1. Create service account
+```
+gcloud iam service-accounts create sv-my-dev --display-name sv-my-dev
+export GOOGLE_APPLICATION_CREDENTIALS=$(PWD)/sv-my-dev.json
+gcloud projects add-iam-policy-binding $DEVSHELL_PROJECT_ID --member serviceAccount:sv-my-dev@${DEVSHELL_PROJECT_ID}.iam.gserviceaccount.com --role roles/pubsub.viewer
+```
+1. Create topic and subscription 
+```
+gcloud pubsub subscriptions create my-subscription
+gcloud pubsub subscriptions create my-subscription --topic my-topic
+gcloud alpha pubsub subscriptions update my-subscription --push-endpoint https://my-subscription.${DEVSHELL_PROJECT_ID}.appspot.com/endpoint
+```
+<------------------------------------>
+
+
+
+
+
+
 Error
 
  ERROR: (gcloud.container.clusters.create) ResponseError: code=403, message=
