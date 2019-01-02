@@ -355,7 +355,12 @@ Grant access "editor" permission to service account `gcloud projects add-iam-pol
 **GCP Quota**
 `gcloud compute project-info describe`
 
-Google Storage
+**Google shell configuration (gcloud)**
+```
+gcloud config set compute/zone asia-east-2a # Set the default zone
+```
+
+# Google Storage
 
 ## Cloud Storage
 **Make bucket**
