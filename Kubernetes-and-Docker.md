@@ -18,7 +18,7 @@
 **Delete deployment**
 `kubectl delete deployment {deployment_name}`
 
-**Horizontal Pod Auto-scaling**
+## Horizontal Pod Auto-scaling
 Sample configuration script
 [https://cloud.google.com/kubernetes-engine/docs/tutorials/external-metrics-autoscaling](https://cloud.google.com/kubernetes-engine/docs/tutorials/external-metrics-autoscaling)
 ```
