@@ -33,6 +33,11 @@ gcloud container clusters update ktest --zone asia-east2-a --enable-autoscaling 
 gcloud container clusters list
 ```
 
+**View application (pods) logs**
+```
+kubectl logs -l app={pod_name}
+```
+
 **Import GCP Service Account key**
 Import the account key to container cluster
 ```
