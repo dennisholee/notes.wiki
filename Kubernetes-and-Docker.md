@@ -18,6 +18,34 @@
 **Delete deployment**
 `kubectl delete deployment {deployment_name}`
 
+**Horizontal Pod Auto-scaling**
+Sample configuration script
+[https://cloud.google.com/kubernetes-engine/docs/tutorials/external-metrics-autoscaling](https://cloud.google.com/kubernetes-engine/docs/tutorials/external-metrics-autoscaling)
+```
+apiVersion: autoscaling/v2beta1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pubsub
+spec:
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+  - external:
+      metricName: pubsub.googleapis.com|subscription|num_undelivered_messages
+      metricSelector:
+        matchLabels:
+          resource.labels.subscription_id: my-subscription
+      targetAverageValue: "2"
+    type: External
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pubsub
+```
+To get "hpa" details `kubectl describe hpa {hpa_name}`
+
+To get replication state `kubectl get deployment {app_name}`
+
 # Deploy Nginx
 ```
 kubectl run knginx --image nginx --replicas=3
