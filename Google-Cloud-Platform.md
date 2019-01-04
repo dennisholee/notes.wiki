@@ -342,6 +342,26 @@ gcloud compute addresses create ngnix-lb --global
 gcloud compute forwarding-rule create ngnix-fwd-rule --global --address ngnix-lb --target-http-proxy ngnix-proxy --port 80
 ```
 
+### Perform rolling patch on instance-group
+1. Create instance template
+```
+gcloud compute instance-template create my-template-1 --machine-type f1-micro --image ubuntu-minimal-1604-xenial-v20181203 --image-project ubuntu-os-cloud
+```
+2. Create instance group
+```
+gcloud compute instance-groups managed create my-instance-template --zone asia-east2-a --template my-template-1 --size 3
+```
+
+3. Create new instance template
+```
+gcloud compute instance-template create my-template-2 --machine-type g1-small --image ubuntu-minimal-1604-xenial-v20181203 --image-project ubuntu-os-cloud
+```
+
+4. Perform rolling patch
+```
+gcloud beta compute instance-groups managed rolling-action start-update my-instance-group --zone asia-east2-a --version template=my-template-2
+```
+
 ### Setup NodeJS API on compute engine
 1. Create compute instance
 ```
