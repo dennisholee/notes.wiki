@@ -48,12 +48,32 @@ To get replication state `kubectl get deployment {app_name}`
 
 # Kubernetes Helm (K8 package management)
 
+[https://cloud.google.com/solutions/continuous-integration-helm-concourse](https://cloud.google.com/solutions/continuous-integration-helm-concourse)
+
 Latest Helm releases: [https://github.com/helm/helm/releases](https://github.com/helm/helm/releases)
 
-1. Download the latest Helm release
-`wget https://storage.googleapis.com/kubernetes-helm/helm-v2.12.1-linux-amd64.tar.gz`
+1. Setup GCP's GKE if an existing kubernetes cluster doesn't exists
+```
+gcloud container clusters create {cluster_name} --zone {zone} --machine-type {machine_type} --node-num {node_count}
+```
+Note: To initialise kubectl from remote host: `gcloud container clusters get-credentials {cluster_name} --zone {zone}`
 
-2. 
+2. Download the latest Helm release
+```
+wget https://storage.googleapis.com/kubernetes-helm/helm-v2.12.1-linux-amd64.tar.gz
+tar xvf helm-v2.12.1-linux-amd64.tar.gz
+```
+
+3. Create the "tiller" service account
+```
+kubectl create serviceaccount tiller --namespace kube-system
+```
+
+3. Install Helm on cluster
+```
+cd linux-amd64
+./helm init --service-account tiller
+```
 
 # Deploy Nginx
 ```
