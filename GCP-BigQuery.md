@@ -1,28 +1,41 @@
-`bq mk {dataset}`
+# Create data set and table
+```
+bq mk {dataset}
+bq mk {dataset}.{table}
+```
 
-`bq mk {dataset}.{table}`
-
-
+# Update table definition
 ```
 bq update --expiration {seconds} {dataset}.{table}
 bq update --schema name:STRING {dataset}.{table}
 ```
 
+# Describe table
 ```
 bq show --schema {dataset}.{table}
-```
-
-```
 bq show {dataset}.{table}
 ```
 
+# Loading data
 ```
 bq load --autodetect {dataset}.{table} gs://{bucket_name}/{data_file}`
 bq load --autodetect --time_partitioning_type DAY {dataset}.{table} gs://{bucket_name}/{data_file}
 ```
 
+# Query table
 ```
 bq query 'select _PARTITIONTIME AS pt, string_field_0 , string_field_1 ol2, string_field_2 ol3 from mydataset.sample'
+```
+
+# Expiration
+## Table expiration
+```
+bq mk --expiration {seconds} {dataset}.{table}
+```
+
+## Partition expiration
+```
+bq mk --time_partitioning_type DAY --time_partitioning_expiration {seconds} {dataset}.{table}
 ```
 
 ## Query partitioned table
