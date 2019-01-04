@@ -46,6 +46,15 @@ To get "hpa" details `kubectl describe hpa {hpa_name}`
 
 To get replication state `kubectl get deployment {app_name}`
 
+# Kubernetes Helm (K8 package management)
+
+Latest Helm releases: [https://github.com/helm/helm/releases](https://github.com/helm/helm/releases)
+
+1. Download the latest Helm release
+`wget https://storage.googleapis.com/kubernetes-helm/helm-v2.12.1-linux-amd64.tar.gz`
+
+2. 
+
 # Deploy Nginx
 ```
 kubectl run knginx --image nginx --replicas=3
@@ -61,6 +70,19 @@ kubectl scale --replicas=3 deployment/knginx
 ```
 
 # Troubleshooting
+
+## The connection to the server localhost:8080 was refused
+
+Unable to connect to cluster.
+```
+kubectl get nodes
+
+The connection to the server localhost:8080 was refused - did you specify the right host or port?
+```
+Update GCP cluster config settings to kubectl as follows:
+```
+gcloud container clusters get-credentials {cluster_name} --zone {cluster_zone}
+```
 
 ## ERROR: ImagePullBackOff
 
