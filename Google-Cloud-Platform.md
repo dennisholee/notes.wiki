@@ -503,6 +503,26 @@ gsutil ls gs://
 
 **Remove bucket** `gsutil rm -r gs://{bucket_name}`
 
+### Encryption
+You can only set customer-supplied encryption keys on individual objects. You cannot set a default customer-supplied encryption key for a bucket. [https://cloud.google.com/storage/docs/encryption/customer-supplied-keys](https://cloud.google.com/storage/docs/encryption/customer-supplied-keys)
+
+**Encrypt object with customer supplied encryption key**
+1. Generate AES key if there isn't one
+```
+git clone https://github.com/dennisholee/common-utils.git
+cd common-utils
+npm run genEncKey
+```
+2. Create boto config file "my-boto.cfg" as follows
+```
+[GSUtil]
+encryption_key={AES key}
+```
+3. Upload object using the new key
+```
+BOTO_PATH={my-boto.cfg} gsutil cp {file} gs://{bucket}
+```
+
 ### Create bucket with access control
 1. Create role "my_project_dev"
 ```
