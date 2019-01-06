@@ -623,12 +623,6 @@ npm install
 npm run dev=development
 ```
 
-### Cloud Storage Auditing
-1. Enable logging (default turned off)
-```
-gsutil logging set on -b gs://{log_bucket_name} gs://{bucket_name}
-```
-
 Error case:
 ```
 CommandException: "logging set on" command spanning providers not allowed.
@@ -762,6 +756,17 @@ the-first-vm  compute.v1.instance  COMPLETED  []
 * Single region deployment
 * Cloud CDN delivery 
 * Cloud load balancing such that SSL terminates at the edge
+
+# Auditing
+
+## Cloud Audit Logs
+1. Admin activity logs
+   * Turned on and cannot be modified
+   * Logs config and metadata operations
+2. Data access logs
+   * Turned off (except for BigQuery) - Update "Audit Logs" is "IAM & Admin"
+   * Data read / write operations
+
 
 # High Availability
 
