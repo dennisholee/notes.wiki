@@ -623,6 +623,18 @@ npm install
 npm run dev=development
 ```
 
+### Cloud Storage Auditing
+1. Enable logging (default turned off)
+```
+gsutil logging set on -b gs://{log_bucket_name} gs://{bucket_name}
+```
+
+Error case:
+```
+CommandException: "logging set on" command spanning providers not allowed.
+```
+Make sure the logging bucket exists and defined in the CLI argument.
+
 ## Cloud SQL
 ![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
 
