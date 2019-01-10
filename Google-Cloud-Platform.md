@@ -506,6 +506,12 @@ gsutil ls gs://
 ### Encryption
 You can only set customer-supplied encryption keys on individual objects. You cannot set a default customer-supplied encryption key for a bucket. [https://cloud.google.com/storage/docs/encryption/customer-supplied-keys](https://cloud.google.com/storage/docs/encryption/customer-supplied-keys)
 
+**Encrypt bucket with customer managed encryption key**
+Create key in KMS
+1. Create keyring `gcloud kms keyrings create my-keyring --location asia-east2`
+2. Create encryption key `gcloud kms keys create gcs-secret --location asia-east2 --keyring my-keyring --purpose encryption`
+3. Set gcloud storage default key `gsutil kms encryption -k {key_path} gs://{bucket_name}`
+ 
 **Encrypt object with customer supplied encryption key**
 1. Generate AES key if there isn't one
 ```
