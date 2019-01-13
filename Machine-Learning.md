@@ -8,3 +8,8 @@ Src: [https://towardsdatascience.com/how-to-handle-missing-data-8646b18db0d4](ht
 * mode: most often
 
 Src: [https://www.purplemath.com/modules/meanmode.htm](https://www.purplemath.com/modules/meanmode.htm)
+
+# Linear Regression
+
+## Multiple Linear Regression
+[http://reliawiki.org/index.php/Multiple_Linear_Regression_Analysis#Example](http://reliawiki.org/index.php/Multiple_Linear_Regression_Analysis#Example)
