@@ -9,6 +9,11 @@ Src: [https://towardsdatascience.com/how-to-handle-missing-data-8646b18db0d4](ht
 
 Src: [https://www.purplemath.com/modules/meanmode.htm](https://www.purplemath.com/modules/meanmode.htm)
 
+# Features
+## Representing categorical data
+## Representing text
+## Representing image
+
 # Linear Regression
 
 ## Multiple Linear Regression
