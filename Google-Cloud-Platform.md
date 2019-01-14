@@ -640,11 +640,58 @@ Make sure the logging bucket exists and defined in the CLI argument.
 
 ### Create SQL instance
 ```
-gcloud sql instances create my-db --tier db-f1-micro --region east-asia2
-gcloud sql instances create my-pgdb --tier db-f1-micro --region east-asia2 --databases-version POSTGRES_9_6
+gcloud sql instances create my-instance --tier db-f1-micro --region east-asia2
+gcloud sql instances create my-instance --tier db-f1-micro --region east-asia2 --databases-version POSTGRES_9_6
 ```
 
+### Create Database in instance
+`
+gcloud sql database create my-database --instance my-instance
+`
 
+### Connect to database
+`
+gcloud sql connect myinstances --user=root --quiet
+`
+
+### Connect from Compute Engine to Cloud SQL instance
+[https://cloud.google.com/sql/docs/mysql/sql-proxy](https://cloud.google.com/sql/docs/mysql/sql-proxy)
+
+1. Create compute instance with "sqlservice.admin" scope
+```
+gcloud compute instances create gce-db --zone asia-east2-b --machine-type f1-micro --scopes https://www.googleapis.com/auth/sqlservice.admin
+```
+2. Get the Cloud SQL connection name (connectionName) for later setup
+```
+gcloud sql instances describe my-instance --format "value(connectionName)"
+```
+3. Login to remote instance
+```
+gcloud compute ssh gce-db --zone asia-east2-b
+```
+
+Execute the following on compute engine:
+
+4. Patch and install the instance
+```
+sudo apt-get update
+sudo apt-get install mysql-client -y
+```
+
+5. Deploy the Cloud SQL proxy
+```
+wget https://dl.google.com/cloudsql/cloud_sql_proxy.linux.amd64 -O cloud_sql_proxy
+chmod +x cloud_sql_proxy
+```
+6. Start the Cloud SQL proxy
+```
+./cloud_sql_proxy -instances={connectionName}=tcp:3306 &
+```
+
+7. Connect to the Cloud SQL proxy via MySQL client (note client will connect to the proxy)
+```
+mysql -u root -p -h 127.0.0.1
+```
 
 ### IAM 
 ![](https://github.com/dennisholee/notes/blob/master/sa-flowchart.png)
