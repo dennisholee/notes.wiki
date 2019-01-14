@@ -1,5 +1,6 @@
 # Data Preprocessing
 
+## Imputation of Missing Data
 ![](https://github.com/dennisholee/notes/blob/master/How%20to%20Handle%20Missing%20Data.png)
 Src: [https://towardsdatascience.com/how-to-handle-missing-data-8646b18db0d4](https://towardsdatascience.com/how-to-handle-missing-data-8646b18db0d4)
 
@@ -9,8 +10,15 @@ Src: [https://towardsdatascience.com/how-to-handle-missing-data-8646b18db0d4](ht
 
 Src: [https://www.purplemath.com/modules/meanmode.htm](https://www.purplemath.com/modules/meanmode.htm)
 
-# Features
-## Representing categorical data
+## Feature Engineering
+
+### Representing categorical data
+
+#### OneHotEncoder vs LabelEncoder
+src [https://www.kaggle.com/c/home-credit-default-risk/discussion/59873](https://www.kaggle.com/c/home-credit-default-risk/discussion/59873)
+> One hot encoding makes sense when your variables has classes which has no sense in being compared(i.e. not ordinal). E.g. Red>Blue>Green does not signify anything. Label encoding assigns a numerical value to the classes in the variable. E.g. Good=0, Better=1, Best=2. So depending on the variable, one can choose the encoding.
+
+#### Example
 | Country |
 |---------|
 | France  |
@@ -34,8 +42,12 @@ ct = ColumnTransformer(
 | 1 | 0 | 0 |
 | 0 | 1 | 0 |
 | 0 | 0 | 1 |
-## Representing text
-## Representing image
+
+Notes
+* The LabelEncoder is implicitly applied. It converts each class under specified feature to a numerical value. The OneHotEncoder creates extra columns indicating the presence or absence of a category with a value thus eliminating the numerical feature.
+
+### Representing text
+### Representing image
 
 # Linear Regression
 
