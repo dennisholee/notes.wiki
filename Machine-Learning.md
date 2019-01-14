@@ -13,3 +13,8 @@ Src: [https://www.purplemath.com/modules/meanmode.htm](https://www.purplemath.co
 
 ## Multiple Linear Regression
 [http://reliawiki.org/index.php/Multiple_Linear_Regression_Analysis#Example](http://reliawiki.org/index.php/Multiple_Linear_Regression_Analysis#Example)
+
+## Miscellaneous
+|Questions                              | Remarks |
+|---------------------------------------|---------|
+|LinearRegression vs LogisticRegression |         |
