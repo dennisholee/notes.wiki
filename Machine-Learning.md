@@ -11,6 +11,29 @@ Src: [https://www.purplemath.com/modules/meanmode.htm](https://www.purplemath.co
 
 # Features
 ## Representing categorical data
+| Country |
+|---------|
+| France  |
+| Germany |
+| Italy   |
+
+```
+from sklearn.composer import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
+
+...
+ct = ColumnTransformer(
+     transformers = [
+         ("onehot", "OneHotEncoder(sparse=False)", [0])
+       ], 
+     remainder="passthrough")
+...
+```
+| 0 | 1 | 2 |
+|---|---|---|
+| 1 | 0 | 0 |
+| 0 | 1 | 0 |
+| 0 | 0 | 1 |
 ## Representing text
 ## Representing image
 
