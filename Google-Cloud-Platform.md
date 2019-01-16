@@ -692,8 +692,27 @@ chmod +x cloud_sql_proxy
 ```
 mysql -u root -p -h 127.0.0.1
 ```
+## Cloud DataStore
 
-### IAM 
+### Managing indexes
+1. Create YAML file (refer to [https://cloud.google.com/appengine/docs/standard/python/config/indexref](https://cloud.google.com/appengine/docs/standard/python/config/indexref))
+```
+indexes:
+
+- Kind: Car
+  ancestor: none
+  properties:
+  - name: door
+    direction: asc
+  - name: yearOfLaunch
+    direction: desc
+```
+2. Create index in gcloud
+`
+gcloud datastore indexes create index.yaml
+`
+
+# IAM 
 ![](https://github.com/dennisholee/notes/blob/master/sa-flowchart.png)
 **List IAM details**
 `gsutil iam get gs://$DEVSHELL_PROJECT_ID`
