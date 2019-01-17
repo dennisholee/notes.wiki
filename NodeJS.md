@@ -1,5 +1,8 @@
 # Dependency Management
-
+### Update npm version
+```
+npm install -g npm
+```
 ### Update dependency versions in package.json
 ```
 npm i -g npm-check-updates
