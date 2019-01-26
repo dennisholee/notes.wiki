@@ -649,6 +649,11 @@ gcloud sql instances create my-instance --tier db-f1-micro --region east-asia2 -
 gcloud sql database create my-database --instance my-instance
 `
 
+### Update Database root password
+`
+gcloud sql users set-password root --host=% --instance={INSTANCE_NAME} --prompt-for-password
+`
+
 ### Import SQL Files to Cloud SQL
 ```
 # Create bucket and update SQL file
