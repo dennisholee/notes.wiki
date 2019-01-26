@@ -662,6 +662,14 @@ gcloud sql instances create {INSTANCE_NAME}
 gcloud sql import sql {INSTANCE_NAME} gs://${DEVSHELL_PROJECT_ID}/${SQL_FILE}
 ```
 
+ERROR: (gcloud.sql.import.csv) HTTPError 403: The service account does not have the required permissions for the bucket.
+
+[https://cloud.google.com/sql/docs/mysql/import-export/importing](https://cloud.google.com/sql/docs/mysql/import-export/importing)
+```
+gcloud sql instances describe rentals --format="value(serviceAccountEmailAddress)"
+TODO ...
+```
+
 ### Connect to database
 `
 gcloud sql connect myinstances --user=root --quiet
