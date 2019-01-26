@@ -649,6 +649,19 @@ gcloud sql instances create my-instance --tier db-f1-micro --region east-asia2 -
 gcloud sql database create my-database --instance my-instance
 `
 
+### Import SQL Files to Cloud SQL
+```
+# Create bucket and update SQL file
+gsutil mb gs://${DEVSHELL_PROJECT_ID}
+gsutil cp {SQL_FILE} gs://${DEVSHELL_PROJECT_ID}
+
+# Create instance if not available
+gcloud sql instances create {INSTANCE_NAME}
+
+# Import SQL file
+gcloud sql import sql {INSTANCE_NAME} gs://${DEVSHELL_PROJECT_ID}/${SQL_FILE}
+```
+
 ### Connect to database
 `
 gcloud sql connect myinstances --user=root --quiet
