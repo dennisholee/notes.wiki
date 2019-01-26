@@ -666,8 +666,16 @@ ERROR: (gcloud.sql.import.csv) HTTPError 403: The service account does not have 
 
 [https://cloud.google.com/sql/docs/mysql/import-export/importing](https://cloud.google.com/sql/docs/mysql/import-export/importing)
 ```
-gcloud sql instances describe rentals --format="value(serviceAccountEmailAddress)"
-TODO ...
+# Update permissions ...
+export sqluser=`gcloud sql instances describe rentals --format="value(serviceAccountEmailAddress)"`
+gsutil acl ch -u $sqluser:W gs://${DEVSHELL_PROJECT_ID}
+gsutil acl ch -u $sqluser:R gs://${DEVSHELL_PROJECT_ID}/{IMPORT_FILE}
+
+# Import files ... (refer to above)
+
+# Delete permissions ...
+gsutil acl ch -d $sqluser gs://${DEVSHELL_PROJECT_ID}/{IMPORT_FILE}
+gsutil acl ch -d $sqluser gs://${DEVSHELL_PROJECT_ID}
 ```
 
 ### Connect to database
