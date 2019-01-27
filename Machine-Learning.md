@@ -58,3 +58,11 @@ Notes
 |Questions                              | Remarks |
 |---------------------------------------|---------|
 |LinearRegression vs LogisticRegression |         |
+
+# Big Query with SciKit Learn
+
+Import the BigQuery library to Anaconda
+[https://anaconda.org/conda-forge/google-cloud-bigquery](https://anaconda.org/conda-forge/google-cloud-bigquery)
+```
+conda install -c conda-forge google-cloud-bigquery
+```
