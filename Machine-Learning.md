@@ -1,3 +1,8 @@
+
+![](https://github.com/dennisholee/notes/blob/master/ML%20overview.svg)
+
+Src: [https://cloud.google.com/ml-engine/docs/scikit/ml-solutions-overview](https://cloud.google.com/ml-engine/docs/scikit/ml-solutions-overview)
+
 # Data Preprocessing
 
 ## Imputation of Missing Data
