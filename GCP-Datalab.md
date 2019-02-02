@@ -1,0 +1,1 @@
+Create datalab instance `datalab create {INSTANCE_NAME} --zone {ZONE}`
