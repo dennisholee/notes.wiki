@@ -11,6 +11,10 @@ ssh-keygen
 cd .ssh
 cat id_rsa.pub >> authorized_keys
 ```
+Confirm ssh via key is successful
+```
+ssh localhost
+```
 3. Download Hadoop installation file
 ```
 # https://hadoop.apache.org/releases.html
@@ -28,4 +32,30 @@ Update bash profile `vim ~/.bash_profile`
 ```
 # Add JAVA_HOME
 export JAVA_HOME={JRE_PATH}
+```
+5. Update etc/hadoop/core-site.xml
+```
+<configuration>
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://localhost:9000</value>
+    </property>
+</configuration>
+```
+6. Update etc/hadoop/hdfs-site.xml:
+```
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>1</value>
+    </property>
+</configuration>
+```
+7. Format the filesystem:
+```
+./bin/hdfs namenode -format
+```
+8.Start NameNode daemon and DataNode daemon:
+```
+./sbin/start-dfs.sh
 ```
