@@ -748,6 +748,14 @@ gcloud datastore indexes create index.yaml
 
 # IAM 
 ![](https://github.com/dennisholee/notes/blob/master/sa-flowchart.png)
+
+[https://cloud.google.com/iam/docs/understanding-roles](https://cloud.google.com/iam/docs/understanding-roles)
+Role types
+There are three types of roles in Cloud IAM:
+* Primitive roles, which include the Owner, Editor, and Viewer roles that existed prior to the introduction of Cloud IAM
+* Predefined roles, which provide granular access for a specific service and are managed by GCP
+* Custom roles, which provide granular access according to a user-specified list of permissions
+
 **List IAM details**
 `gsutil iam get gs://$DEVSHELL_PROJECT_ID`
 
