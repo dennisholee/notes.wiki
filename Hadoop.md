@@ -83,6 +83,21 @@ ${SPARK_HOME}/conf/spark-defaults.conf
 spark.master    yarn
 ```
 
+## Installation Errors
+
+### Error: java.net.BindException: Cannot assign requested address: Service 'sparkDriver' failed after 16 retries (on a random free port)! Consider explicitly setting the appropriate binding address for the service 'sparkDriver' (for example spark.driver.bindAddress for SparkDriver) to the correct binding address.
+
+```
+cd ${SPARK_HOME}/conf
+cp spark-env.sh.template spark-env.sh
+
+# Update file spark-env.sh
+SPARK_LOCAL_IP=127.0.0.1
+```
+
+
+
+
 # Common Usage
 
 ## HDFS
