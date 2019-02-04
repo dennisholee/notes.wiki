@@ -178,6 +178,25 @@ Default URL: http://localhost:8088
 
 ```
 
+# Use cases
+
+## Loading data using PIG
+Data source: [https://www.kaggle.com/spscientist/students-performance-in-exams](https://www.kaggle.com/spscientist/students-performance-in-exams)
+
+```
+# Upload data file to HDFS
+hdfs dfs -put StudentsPerformance.csv
+
+# Load data to PIG
+student = LOAD 'StudentsPerformance.csv' USING PigStorage(',') as ( gender:chararray, race:chararray, parental_education:chararray, lunch:chararray, prep_course:chararray, math_score:chararray, reading_score:chararray, writing_score:chararray );
+
+# Store data to HDFS
+STORE student INTO 'student_Output ' USING PigStorage (',');
+
+# Show data
+Dump student
+```
+
 # Sample Map Reduce Tools
 
 ## Library "hadoop-mapreduce-examples-2.9.2.jar"
