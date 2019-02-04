@@ -60,6 +60,19 @@ export JAVA_HOME={JRE_PATH}
 ./sbin/start-dfs.sh
 ```
 
+# Common Usage
+
+## HDFS
+
+* Start DFS `./sbin/start-dfs.sh`
+
+* List DFS files `./bin/hdfs dfs -ls`
+
+## YARN
+
+* Start YARN `./sbin/start-yarn.sh`
+Default URL: http://localhost:8088
+
 # Sample Map Reduce Tools
 
 ## Library "hadoop-mapreduce-examples-2.9.2.jar"
