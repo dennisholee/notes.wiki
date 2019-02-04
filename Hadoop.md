@@ -1,4 +1,6 @@
-# Pseudo Distribute Installation (all in one setup)
+# Installation Guideline
+
+## Hadoop Pseudo Distribute Installation (all in one setup)
 [https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html](https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html)
 
 The exercise was done on a CentOS environment.
@@ -66,19 +68,25 @@ export JAVA_HOME={JRE_PATH}
 ./sbin/start-dfs.sh
 ```
 
-# Spark Installation
-1. Download Spark
+## Spark Installation
+1. Install Scala
+[https://www.scala-sbt.org/0.13/docs/Installing-sbt-on-Linux.html](https://www.scala-sbt.org/0.13/docs/Installing-sbt-on-Linux.html)
+```
+curl https://bintray.com/sbt/rpm/rpm | sudo tee /etc/yum.repos.d/bintray-sbt-rpm.repo
+sudo yum install sbt
+```
+2. Download Spark
 ```
 # Download site: https://spark.apache.org/downloads.html
 curl -O http://apache.01link.hk/spark/spark-2.4.0/spark-2.4.0-bin-hadoop2.7.tgz
 ```
-2. Update environment variables `vi ~/.bash_profile`
+3. Update environment variables `vi ~/.bash_profile`
 ```
 export HADOOP_CONF_DIR=/home/{user}/hadoop/etc/hadoop
 export SPARK_HOME=/home/{user}/spark
 export LD_LIBRARY_PATH=/home/{user}/hadoop/lib/native:$LD_LIBRARY_PATH
 ```
-3. Update Spark configuration
+4. Update Spark configuration
 ```
 cd ${SPARK_HOME}/conf
 cp spark-defaults.conf.template spark-defaults.conf
@@ -89,9 +97,9 @@ ${SPARK_HOME}/conf/spark-defaults.conf
 spark.master    yarn
 ```
 
-## Installation Errors
+### Installation Errors
 
-### Error: java.net.BindException: Cannot assign requested address: Service 'sparkDriver' failed after 16 retries (on a random free port)! Consider explicitly setting the appropriate binding address for the service 'sparkDriver' (for example spark.driver.bindAddress for SparkDriver) to the correct binding address.
+#### Error: java.net.BindException: Cannot assign requested address: Service 'sparkDriver' failed after 16 retries (on a random free port)! Consider explicitly setting the appropriate binding address for the service 'sparkDriver' (for example spark.driver.bindAddress for SparkDriver) to the correct binding address.
 
 ```
 cd ${SPARK_HOME}/conf
@@ -101,7 +109,7 @@ cp spark-env.sh.template spark-env.sh
 SPARK_LOCAL_IP=127.0.0.1
 ```
 
-### Exception in thread "main" java.net.ConnectException: Call From {hostname}/{host ip} to 0.0.0.0:8032 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
+#### Exception in thread "main" java.net.ConnectException: Call From {hostname}/{host ip} to 0.0.0.0:8032 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
 
 ```
 # Check services is running ...
@@ -122,6 +130,31 @@ cd ${HADOOP_HOME}
 ./sbin/start-yarn.sh
 ```
 
+#### 2019-02-04 10:45:45 INFO  Client:54 - Application report for application_1549276716987_0007 (state: ACCEPTED)
+
+## Pig Installation
+
+1. Download Pig installation
+[http://www.apache.org/dyn/closer.cgi/pig](http://www.apache.org/dyn/closer.cgi/pig)
+```
+sudo curl -O http://apache.communilink.net/pig/pig-0.17.0/pig-0.17.0.tar.gz
+tar xvf pig-0.17.0.tar.gz
+
+```
+## Setup summary
+Bash profile (~/.bash_profile)
+```
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jre
+
+export HADOOP_HOME=/home/{user}/hadoop
+export HADOOP_CONF_DIR=/home/{user}/hadoop/etc/hadoop
+export SPARK_HOME=/home/{user}/spark
+export LD_LIBRARY_PATH=/home/{user}/hadoop/lib/native:$LD_LIBRARY_PATH
+export PIG_HOME=/home/{user}/pig
+
+PATH=$PATH:$HOME/.local/bin:$HOME/bin
+PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$SPARK_HOME/bin:$SPARK_HOME/sbin:$PIG_HOME/bin:$PATH
+```
 
 # Common Usage
 
