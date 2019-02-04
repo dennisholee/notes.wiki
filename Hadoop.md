@@ -1,7 +1,13 @@
 # Pseudo Distribute Installation (all in one setup)
 [https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html](https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html)
 
+The exercise was done on a CentOS environment.
+
 1. Install JDK
+```
+sudo yum search jdk
+sudo yum install java-1.8.0-openjdk-devel
+```
 2. Setup  SSH public-key authentication 
 ```
 # Generate key-pair using default values
@@ -95,7 +101,26 @@ cp spark-env.sh.template spark-env.sh
 SPARK_LOCAL_IP=127.0.0.1
 ```
 
+### Exception in thread "main" java.net.ConnectException: Call From {hostname}/{host ip} to 0.0.0.0:8032 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
 
+```
+# Check services is running ...
+> jps # Sample output 
+9248 SparkSubmit
+8705 ResourceManager
+8546 SecondaryNameNode
+9018 NodeManager
+8283 DataNode
+8062 NameNode
+9406 Jps
+```
+
+If Hadoop services are not running then start process follows:
+```
+cd ${HADOOP_HOME}
+./sbin/start-hdfs.sh
+./sbin/start-yarn.sh
+```
 
 
 # Common Usage
