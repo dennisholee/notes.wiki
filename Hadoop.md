@@ -70,10 +70,10 @@ export JAVA_HOME={JRE_PATH}
 
 ## Spark Installation
 1. Install Scala
-[https://www.scala-sbt.org/0.13/docs/Installing-sbt-on-Linux.html](https://www.scala-sbt.org/0.13/docs/Installing-sbt-on-Linux.html)
+[https://www.scala-lang.org/download/](https://www.scala-lang.org/download/)
 ```
-curl https://bintray.com/sbt/rpm/rpm | sudo tee /etc/yum.repos.d/bintray-sbt-rpm.repo
-sudo yum install sbt
+curl -O https://downloads.lightbend.com/scala/2.12.8/scala-2.12.8.rpm
+sudo yum install scala-2.12.8.rpm
 ```
 2. Download Spark
 ```
