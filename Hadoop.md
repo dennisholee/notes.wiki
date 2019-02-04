@@ -66,6 +66,22 @@ export JAVA_HOME={JRE_PATH}
 # Download site: https://spark.apache.org/downloads.html
 curl -O http://apache.01link.hk/spark/spark-2.4.0/spark-2.4.0-bin-hadoop2.7.tgz
 ```
+2. Update environment variables `vi ~/.bash_profile`
+```
+export HADOOP_CONF_DIR=/home/{user}/hadoop/etc/hadoop
+export SPARK_HOME=/home/{user}/spark
+export LD_LIBRARY_PATH=/home/{user}/hadoop/lib/native:$LD_LIBRARY_PATH
+```
+3. Update Spark configuration
+```
+cd ${SPARK_HOME}/conf
+cp spark-defaults.conf.template spark-defaults.conf
+```
+Update configuration
+${SPARK_HOME}/conf/spark-defaults.conf
+```
+spark.master    yarn
+```
 
 # Common Usage
 
