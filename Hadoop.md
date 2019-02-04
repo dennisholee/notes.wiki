@@ -60,6 +60,13 @@ export JAVA_HOME={JRE_PATH}
 ./sbin/start-dfs.sh
 ```
 
+# Spark Installation
+1. Download Spark
+```
+# Download site: https://spark.apache.org/downloads.html
+curl -O http://apache.01link.hk/spark/spark-2.4.0/spark-2.4.0-bin-hadoop2.7.tgz
+```
+
 # Common Usage
 
 ## HDFS
@@ -72,6 +79,15 @@ export JAVA_HOME={JRE_PATH}
 
 * Start YARN `./sbin/start-yarn.sh`
 Default URL: http://localhost:8088
+
+* Execute Map Reduce job 
+```
+./bin/yarn jar {JAR_PATH} {app} ...
+
+# Example word mean ...
+./bin/yarn jar share/hadoop/mapreduce/hadoop-mapreduce-examples-2.9.2.jar wordmean LICENSE.txt license_avg_count
+
+```
 
 # Sample Map Reduce Tools
 
