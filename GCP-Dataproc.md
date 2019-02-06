@@ -1,3 +1,9 @@
+# Web portals
+
+* Hadoop cluster `http://{MASTER_VM_IP}:8088`
+
+* Hadoop Administration interface `http://{MASTER_VM_IP}:9870`
+
 # Command Lines
 
 * List clusters `cloud dataproc clusters list --region {REGION_NAME}`
@@ -16,15 +22,22 @@ gcloud compute instances list
 # Secure access to master
 
 ## Add firewall rule to restrict access
+1. Add network tag
 ```
-# Add network tag
 gcloud compute instances add-tags {CLUSTER_MASTER_VM} --tags {TAG_NAME} --zone {ZONE}
-# Verify tag applied successfully
-gcloud compute instances describe {CLUSTER_MASTER_VM} --zone {ZONE} --format "value(tags
-)"
+```
 
-# Add firewall rule
+2. Verify tag applied successfully
+```
+gcloud compute instances describe {CLUSTER_MASTER_VM} --zone {ZONE} --format "value(tags)"
+```
+
+3. Add firewall rule
+```
 gcloud compute firewall-rules create {FIREWALL_RULE_NAME} --direction ingress --action allow --target-tags {TAG_NAME} --source-ranges "{RESTRICTED IP}/32" --rules "tcp:9870,tcp:8088"
-# Verify configuration
+```
+
+4. Verify configuration
+```
 gcloud compute firewall-rules describe {FIREWALL_RULE_NAME}
 ```
