@@ -217,6 +217,11 @@ ERROR: (gcloud.compute.instances.stop) HTTPError 404: The resource 'projects/{pr
 ```
 Check zone is correct `gcloud compute instances stop instance-1 --zone asia-east2-a`
 
+### Change machine type
+1. Stop instance `gcloud compute instances stop {INSTANCE_NAME} --zone {ZONE}`
+2. Set machine type `cloud compute instance set-machine-type {INSTANCE_NAME} --zone {ZONE} --machine-type {MACHINE_TYPE}`
+3. Start instance `gcloud compute instances start {INSTANCE_NAME} --zone {ZONE}`
+
 ### Create Image Snapshot of Persistence disk
 1. _(Optional)_ Stop instance `gcloud compute instances stop {instance name} --zone {zone}`
 Note:
