@@ -37,6 +37,11 @@ gsutil ls -r gs://{BUCKET_NAME}
 gcloud compute instances list
 ```
 
+* Submit PySpark job
+```
+gcloud dataproc jobs submit pyspark  gs://${BUCKET_NAME}/{python_script} --cluster ${CLUSTER} --region {REGION} 
+```
+
 # Secure access to master
 
 ## Add firewall rule to restrict access
