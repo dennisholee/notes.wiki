@@ -8,6 +8,24 @@
 
 * List clusters `cloud dataproc clusters list --region {REGION_NAME}`
 
+* Create Dataproc cluster
+```
+gcloud dataproc clusters create {CLUSTER_NAME} \ 
+  --region ${MYREGION} \
+  --zone ${MYZONE} \
+  --num-masters 1 \ # 1-Standard, 3-High availability 
+  --master-machine-type n1-standard-2 \
+  --master-boot-disk-size 100GB 
+  --worker-machine-type n1-standard-2 \
+  --worker-boot-disk-size 50GB \
+  --num-workers 3 \
+  --bucket ${BUCKET} \
+  --tags {NETWORK_TAG} \ # Network firewall for restricted access
+  --image-version {IMAGE_VERSION}
+```
+
+Image version: [https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions](https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions)
+
 * Get attached bucket name `gcloud dataproc clusters describe dataproc-cluster --region us-central1 --format "value(config.configBucket)"`
 
 * Get cluster's Cloud Storage and Compute instance details
