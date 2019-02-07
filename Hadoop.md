@@ -227,3 +227,32 @@ Valid program names are:
   wordmedian: A map/reduce program that counts the median length of the words in the input files.
   wordstandarddeviation: A map/reduce program that counts the standard deviation of the length of the words in the input files.
 ```
+
+# Miscellaneous
+
+## What's the difference between “hadoop fs” shell commands and “hdfs dfs” shell commands?
+[https://stackoverflow.com/questions/18142960/whats-the-difference-between-hadoop-fs-shell-commands-and-hdfs-dfs-shell-co](https://stackoverflow.com/questions/18142960/whats-the-difference-between-hadoop-fs-shell-commands-and-hdfs-dfs-shell-co)
+
+Following are the three commands which appears same but have minute differences
+
+```
+hadoop fs {args}
+hadoop dfs {args}
+hdfs dfs {args}
+```
+
+### hadoop fs <args>
+FS relates to a generic file system which can point to any file systems like local, HDFS etc. So this can be used when you are dealing with different file systems such as Local FS, (S)FTP, S3, and others
+
+### hadoop dfs <args>
+dfs is very specific to HDFS. would work for operation relates to HDFS. This has been deprecated and we should use hdfs dfs instead.
+
+### hdfs dfs <args>
+same as 2nd i.e would work for all the operations related to HDFS and is the recommended command instead of hadoop dfs
+
+below is the list categorized as hdfs commands.
+```
+namenode|secondarynamenode|datanode|dfs|dfsadmin|fsck|balancer|fetchdt|oiv|dfsgroups
+```
+
+So even if you use hadoop dfs , it will look locate hdfs and delegate that command to hdfs dfs
