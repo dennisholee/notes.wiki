@@ -141,7 +141,16 @@ c. Patch $HADOOP_HOME/etc/hadoop/yarn-site.xml with the values obtained from (b)
     <name>yarn.nodemanager.aux-services</name>
     <value>mapreduce_shuffle</value>
   </property>
+
+<property>
+         <name>yarn.log.server.url</name>
+         <value>http://<LOG_SERVER_HOSTNAME>:19888/jobhistory/logs</value>
+</property>
 </configuration>
+```
+
+```
+ mr-jobhistory-daemon.sh start historyserver
 ```
 
 d. Patch $HADOOP_HOME/etc/hadoop/map-site.xml with the values obtained from (b)
