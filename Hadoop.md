@@ -241,11 +241,23 @@ cp spark-defaults.conf.template spark-defaults.conf
 Update configuration
 ${SPARK_HOME}/conf/spark-defaults.conf
 ```
-spark.master    yarn
+spark.master                       yarn
+spark.driver.bindAddress           127.0.0.1
+spark.driver.host                  127.0.0.1
+spark.ui.port                      4040   
+spark.yarn.jars                    hdfs:///user/spark/share/lib/*.jar
 ```
-
+Note: Copy $SPARK_HOME/jars to HDFS:///user/spark/share/lib
 ```
-./hadoop fs -moveFromLocal  ~/spark/jars/* /user/spark/share/lib/
+# Hack to quickly upload the jars ...
+# WARNING: moveFromLocal will delete or files in the local directory
+cd $SPARK_HOME
+cp -r jars jars.0
+cd jars.0
+hadoop fs -mkdir -p /user/spark/share/lib/
+hadoop fs -moveFromLocal * /user/spark/share/lib/
+cd ..
+rmdir jars.0
 ```
 
 https://stackoverflow.com/questions/49579156/hadoop-yarn-application-is-added-to-the-scheduler-and-is-not-yet-activated-sk
