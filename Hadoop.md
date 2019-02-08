@@ -134,6 +134,11 @@ python yarn-utils.py -c 2 -m 3 -d 1 false
 
 sed -e "s/\([^=\]*\)=\(.*\)/<property>\n  <name>\1<\/name>\n  <value>\2<\/value>\n<\/property>\n/g" x
 
+```
+./hadoop fs -rm -r /user/cloud_user/.sparkStaging/*
+for a in $(./yarn application -list | egrep "^application" | cut -d ' ' -f1); do ./yarn application -kill $a; done
+```
+
 ### Installation Errors
 
 #### Error: java.net.BindException: Cannot assign requested address: Service 'sparkDriver' failed after 16 retries (on a random free port)! Consider explicitly setting the appropriate binding address for the service 'sparkDriver' (for example spark.driver.bindAddress for SparkDriver) to the correct binding address.
