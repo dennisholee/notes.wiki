@@ -67,6 +67,145 @@ export HADOOP_CONF_DIR={HADOOP_HOME}/etc/hadoop
     </property>
 </configuration>
 ```
+
+8. Update memory setting according to machine spec
+
+a. Download file Hadoop's companion files ([https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_command-line-installation/content/download-companion-files.html](https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_command-line-installation/content/download-companion-files.html))
+```
+wget http://public-repo-1.hortonworks.com/HDP/tools/2.6.0.3/hdp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz
+tar zxvf hdp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz
+```
+
+b. Run yarn-utils.py
+```
+cd hdp_manual_install_rpm_helper_files-2.6.0.3.8/scripts
+python yarn-utils.py -c 2 -m 3 -d 1 false
+ Using cores=2 memory=3GB disks=1 hbase=True
+ Profile: cores=2 memory=2048MB reserved=0GB usableMem=1GB disks=1
+ Num Container=3
+ Container Ram=682MB
+ Used Ram=1GB
+ Unused Ram=0GB
+ yarn.scheduler.minimum-allocation-mb=682
+ yarn.scheduler.maximum-allocation-mb=2046
+ yarn.nodemanager.resource.memory-mb=2046
+ mapreduce.map.memory.mb=682
+ mapreduce.map.java.opts=-Xmx545m
+ mapreduce.reduce.memory.mb=1364
+ mapreduce.reduce.java.opts=-Xmx1091m
+ yarn.app.mapreduce.am.resource.mb=1364
+ yarn.app.mapreduce.am.command-opts=-Xmx1091m
+ mapreduce.task.io.sort.mb=272
+```
+
+Note: Helper tool to convert output to XML for pasting to config files:
+```
+# File properties.txt contains "yarn.scheduler.minimum-allocation-mb" to "mapreduce.task.io.sort.mb"
+sed -e "s/\([^=\]*\)=\(.*\)/<property>\n  <name>\1<\/name>\n  <value>\2<\/value>\n<\/property>\n/g" properties.txt
+```
+
+c. Patch $HADOOP_HOME/etc/hadoop/yarn-site.xml with the values obtained from (b)
+```
+<configuration>
+  <property>
+    <name>yarn.scheduler.minimum-allocation-mb</name>
+    <value>682</value>
+  </property>
+
+  <property>
+    <name>yarn.scheduler.maximum-allocation-mb</name>
+    <value>2046</value>
+  </property>
+
+  <property>
+    <name>yarn.nodemanager.resource.memory-mb</name>
+    <value>2046</value>
+  </property>
+
+  <property>
+    <name>yarn.acl.enable</name>
+    <value>0</value>
+  </property>
+
+  <property>
+    <name>yarn.resourcemanager.hostname</name>
+    <value>localhost</value>
+  </property>
+
+  <property>
+    <name>yarn.resourcemanager.webapp.address</name>
+    <value>0.0.0.0:8088</value>
+  </property>
+
+  <property>
+    <name>yarn.nodemanager.aux-services</name>
+    <value>mapreduce_shuffle</value>
+  </property>
+</configuration>
+```
+
+d. Patch $HADOOP_HOME/etc/hadoop/map-site.xml with the values obtained from (b)
+```
+<configuration>
+
+  <property>
+    <name>mapreduce.map.memory.mb</name>
+    <value>682</value>
+  </property>
+
+  <property>
+    <name>mapreduce.map.java.opts</name>
+    <value>-Xmx545m</value>
+  </property>
+
+  <property>
+    <name>mapreduce.reduce.memory.mb</name>
+    <value>1364</value>
+  </property>
+
+  <property>
+    <name>mapreduce.reduce.java.opts</name>
+    <value>-Xmx1091m</value>
+  </property>
+
+  <property>
+    <name>yarn.app.mapreduce.am.resource.mb</name>
+    <value>1364</value>
+  </property>
+
+  <property>
+    <name>yarn.app.mapreduce.am.command-opts</name>
+    <value>-Xmx1091m</value>
+  </property>
+
+  <property>
+    <name>mapreduce.task.io.sort.mb</name>
+    <value>272</value>
+  </property>
+
+  <property>
+    <name>mapreduce.framework.name</name>
+    <value>yarn</value>
+  </property>
+</configuration>
+```
+
+e. Adjust $HADOOP_HOME/etc/hadoop/capacity-scheduler.xml if containers can't be bootstrapped.
+```
+<configuration>
+  <property>
+    <name>yarn.scheduler.capacity.maximum-am-resource-percent</name>
+    <!-- Defaults to 0.1 -->
+    <value>0.5</value>
+    <description>
+      Maximum percent of resources in the cluster which can be used to run
+      application masters i.e. controls number of concurrent running
+      applications.
+    </description
+  <property>
+</configuration>
+```
+
 8. Format the filesystem:
 ```
 ./bin/hdfs namenode -format
