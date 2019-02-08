@@ -41,7 +41,15 @@ Update bash profile `vim ~/.bash_profile`
 # Add JAVA_HOME
 export JAVA_HOME={JRE_PATH}
 ```
-5. Update etc/hadoop/core-site.xml
+
+5. Update ${HADOOP_HOME}/etc/hadoop/hadoop-env.sh
+```
+# Locate the path for both variables
+export JAVA_HOME={JAVA_HOME}
+export HADOOP_CONF_DIR={HADOOP_HOME}/etc/hadoop
+```
+
+6. Update etc/hadoop/core-site.xml
 ```
 <configuration>
     <property>
@@ -50,7 +58,7 @@ export JAVA_HOME={JRE_PATH}
     </property>
 </configuration>
 ```
-6. Update etc/hadoop/hdfs-site.xml:
+7. Update etc/hadoop/hdfs-site.xml:
 ```
 <configuration>
     <property>
@@ -59,11 +67,11 @@ export JAVA_HOME={JRE_PATH}
     </property>
 </configuration>
 ```
-7. Format the filesystem:
+8. Format the filesystem:
 ```
 ./bin/hdfs namenode -format
 ```
-8.Start NameNode daemon and DataNode daemon:
+9.Start NameNode daemon and DataNode daemon:
 ```
 ./sbin/start-dfs.sh
 ```
