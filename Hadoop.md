@@ -105,6 +105,35 @@ ${SPARK_HOME}/conf/spark-defaults.conf
 spark.master    yarn
 ```
 
+```
+./hadoop fs -moveFromLocal  ~/spark/jars/* /user/spark/share/lib/
+```
+
+https://stackoverflow.com/questions/49579156/hadoop-yarn-application-is-added-to-the-scheduler-and-is-not-yet-activated-sk
+
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_command-line-installation/content/download-companion-files.html
+```
+python yarn-utils.py -c 2 -m 3 -d 1 false
+ Using cores=2 memory=3GB disks=1 hbase=True
+ Profile: cores=2 memory=2048MB reserved=0GB usableMem=1GB disks=1
+ Num Container=3
+ Container Ram=682MB
+ Used Ram=1GB
+ Unused Ram=0GB
+ yarn.scheduler.minimum-allocation-mb=682
+ yarn.scheduler.maximum-allocation-mb=2046
+ yarn.nodemanager.resource.memory-mb=2046
+ mapreduce.map.memory.mb=682
+ mapreduce.map.java.opts=-Xmx545m
+ mapreduce.reduce.memory.mb=1364
+ mapreduce.reduce.java.opts=-Xmx1091m
+ yarn.app.mapreduce.am.resource.mb=1364
+ yarn.app.mapreduce.am.command-opts=-Xmx1091m
+ mapreduce.task.io.sort.mb=272
+```
+
+sed -e "s/\([^=\]*\)=\(.*\)/<property>\n  <name>\1<\/name>\n  <value>\2<\/value>\n<\/property>\n/g" x
+
 ### Installation Errors
 
 #### Error: java.net.BindException: Cannot assign requested address: Service 'sparkDriver' failed after 16 retries (on a random free port)! Consider explicitly setting the appropriate binding address for the service 'sparkDriver' (for example spark.driver.bindAddress for SparkDriver) to the correct binding address.
