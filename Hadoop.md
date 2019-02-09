@@ -219,7 +219,7 @@ e. Adjust $HADOOP_HOME/etc/hadoop/capacity-scheduler.xml if containers can't be 
 ```
 ./bin/hdfs namenode -format
 ```
-9.Start hadoop services
+9. Start hadoop services
 ```
 # NameNode daemon and DataNode daemon
 ./sbin/start-dfs.sh
@@ -229,6 +229,13 @@ e. Adjust $HADOOP_HOME/etc/hadoop/capacity-scheduler.xml if containers can't be 
 
 # Job history server
 ./sbin/mr-jobhistory-daemon.sh start history server
+```
+
+10. Test setup with word count job
+```
+cd $HADOOP_HOME
+./bin/hadoop fs -put LICENSE.txt /user/{USER}/LICENSE.txt
+./bin/hadoop jar share/hadoop/mapreduce/hadoop-mapreduce-examples-2.9.2.jar wordcount /user/cloud_user/LICENSE.txt
 ```
 
 ## Spark Installation
