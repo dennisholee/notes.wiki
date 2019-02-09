@@ -219,9 +219,16 @@ e. Adjust $HADOOP_HOME/etc/hadoop/capacity-scheduler.xml if containers can't be 
 ```
 ./bin/hdfs namenode -format
 ```
-9.Start NameNode daemon and DataNode daemon:
+9.Start hadoop services
 ```
+# NameNode daemon and DataNode daemon
 ./sbin/start-dfs.sh
+
+# Yarn
+./sbin/start-yarn.sh
+
+# Job history server
+./sbin/mr-jobhistory-daemon.sh start history server
 ```
 
 ## Spark Installation
