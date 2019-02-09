@@ -238,8 +238,22 @@ cd $HADOOP_HOME
 ./bin/hadoop jar share/hadoop/mapreduce/hadoop-mapreduce-examples-2.9.2.jar wordcount /user/cloud_user/LICENSE.txt
 ```
 ### Installation errors
+
+#### HDFS connection failed
+```
 ./hadoop fs -ls /
 ls: Call From dennis-VirtualBox/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
+```
+
+NameNode is not properly formatted ...
+```
+cd $HADOOP_HOME
+sbin/stop-dfs.sh
+bin/hdfs namenode -format
+sbin/start-dfs.sh
+jps # Check NameNode is running
+netstat -tulpn | grep 9000 # Confirm port is opened. Netstat command may differ according to distro
+```
 
 ## Spark Installation
 1. Install Scala
