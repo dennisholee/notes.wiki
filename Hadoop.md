@@ -237,6 +237,9 @@ cd $HADOOP_HOME
 ./bin/hadoop fs -put LICENSE.txt /user/{USER}/LICENSE.txt
 ./bin/hadoop jar share/hadoop/mapreduce/hadoop-mapreduce-examples-2.9.2.jar wordcount /user/cloud_user/LICENSE.txt
 ```
+### Installation errors
+./hadoop fs -ls /
+ls: Call From dennis-VirtualBox/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
 
 ## Spark Installation
 1. Install Scala
