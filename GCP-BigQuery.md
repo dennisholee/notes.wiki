@@ -121,3 +121,20 @@ bq ls --transfer_config --transfer_location us
 bq rm --transfer_config {TRANSFER_CONFIG_NAME}
 ```
 ![](https://github.com/dennisholee/notes/blob/master/BigQuery%20Data%20Transfer%20Service%20Job.png)
+
+# Authorized View
+
+## Create authorised view
+[https://cloud.google.com/bigquery/docs/share-access-views](https://cloud.google.com/bigquery/docs/share-access-views)
+
+Create a "Author" view from table "books" that has schema "Author:string,Title:string"
+
+1. Create view
+```
+bq mk --use_legacy_sql=false --view='SELECT Author FROM `{PROJECT}.bq_transfer.book`' bq_transfer.author_vie
+w
+```
+2. Execute query to confirm view created successfully
+```
+bq query --nouse_legacy_sql 'SELECT Author FROM `freeradicals123.bq_transfer.author_view`  LIMIT 1000'
+```
