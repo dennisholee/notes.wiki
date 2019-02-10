@@ -382,8 +382,17 @@ cd ${HADOOP_HOME}
 ./sbin/start-hdfs.sh
 ./sbin/start-yarn.sh
 ```
+#### Python not found when executing spark-submit
+```
+Exception in thread "main" java.io.IOException: Cannot run program "python": error=2, No such file or directory
+```
+Define environment variable PYSPARK_PYTHON
+```
+# ~/.bashrc
+export PYSPARK_PYTHON={PYTHON_COMMAND}
+```
 
-#### 2019-02-04 10:45:45 INFO  Client:54 - Application report for application_1549276716987_0007 (state: ACCEPTED)
+To find python command `which python`
 
 ## Pig Installation
 
