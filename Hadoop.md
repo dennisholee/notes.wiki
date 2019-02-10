@@ -289,6 +289,9 @@ curl -O http://apache.01link.hk/spark/spark-2.4.0/spark-2.4.0-bin-hadoop2.7.tgz
 export HADOOP_CONF_DIR=/home/{user}/hadoop/etc/hadoop
 export SPARK_HOME=/home/{user}/spark
 export LD_LIBRARY_PATH=/home/{user}/hadoop/lib/native:$LD_LIBRARY_PATH
+
+# Update python location according to environment setup
+export PYSPARK_PYTHON=/usr/bin/python3
 ```
 4. Update Spark configuration
 ```
@@ -399,11 +402,14 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jr
 export HADOOP_HOME=/home/{user}/hadoop
 export HADOOP_CONF_DIR=/home/{user}/hadoop/etc/hadoop
 export SPARK_HOME=/home/{user}/spark
+export PYSPARK_PYTHON=/usr/bin/python3
 export LD_LIBRARY_PATH=/home/{user}/hadoop/lib/native:$LD_LIBRARY_PATH
 export PIG_HOME=/home/{user}/pig
 
 PATH=$PATH:$HOME/.local/bin:$HOME/bin
 PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$SPARK_HOME/bin:$SPARK_HOME/sbin:$PIG_HOME/bin:$PATH
+
+
 ```
 
 # Common Usage
