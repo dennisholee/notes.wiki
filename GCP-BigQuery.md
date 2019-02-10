@@ -4,6 +4,12 @@ bq mk {dataset}
 bq mk {dataset}.{table}
 ```
 
+# Delete data set and table
+```
+bq rm {dataset}
+bq rm {dataset}.{table}
+```
+
 # Update table definition
 ```
 bq update --expiration {seconds} {dataset}.{table}
@@ -56,4 +62,54 @@ bq load mydataset.psample gs://{bucket_name}/sample.dat.2019-01-03
 
 # Query partition
 bq query "SELECT * FROM `freeradicals123.mydataset.psample` WHERE ts = TIMESTAMP("2019-01-04") LIMIT 10"
+```
+
+# BigQuery Data Transfer Service
+[https://cloud.google.com/bigquery/docs/working-with-transfers](https://cloud.google.com/bigquery/docs/working-with-transfers)
+
+## Create data transfer configuration
+```
+# Transfer config for adwords
+bq mk --transfer_config --target_dataset=company_adwords --display_name="Adwords" --params='{"customer_id":"111-111-1111","exclude_removed_items":"false"}' --data_source=adwords
+
+# Transfer config for cloud storage
+bq mk --transfer_config \
+--target_dataset=mydataset \
+--display_name='My Transfer' \
+--data_source=google_cloud_storage --params='{"data_path_template":"gs://raw-data/311data_{run_time-24h|\"%Y%m%d\"}.json","destination_table_name_template":"DATA","file_format":"JSON"}'
+```
+
+## List transfer configurations 
+```
+bq ls --transfer_config --transfer_location {location i.e. us}
+```
+
+## Sample setup for transferring data from cloud storage to BigQuery via data transfer service
+[https://cloud.google.com/bigquery/docs/cloud-storage-transfer#setting_up_a_cloud_storage_transfer](https://cloud.google.com/bigquery/docs/cloud-storage-transfer#setting_up_a_cloud_storage_transfer)
+```
+# Create cloud storage bucket
+gsutil mb gs://${DEVSHELL_PROJECT_ID}
+
+# Create dataset 'bq_transfer'
+bq mk bq_transfer
+
+# Create table 'book' with schema
+bq mk bq_transfer.book Author:string,Title:string
+
+# Setup transfer configuration
+bq mk --transfer_config \
+--target_dataset=bq_transfer \
+--display_name='book transfer' \
+--data_source=google_cloud_storage --params='{"data_path_template":"gs://{BUCKET_NAME}/*.csv","destination_table_name_template":"book","file_format":"CSV"}'
+
+# Follow the prompt to register an authentication code
+
+# Verify configuration is setup
+bq ls --transfer_config --transfer_location us
+
+# List the transfer configuration name
+bq ls --transfer_config --transfer_location us
+
+# Remove transfer configuration (name obtained from configuration listing)
+bq rm --transfer_config {TRANSFER_CONFIG_NAME}
 ```
