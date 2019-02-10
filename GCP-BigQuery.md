@@ -120,3 +120,4 @@ bq ls --transfer_config --transfer_location us
 # Remove transfer configuration (name obtained from configuration listing)
 bq rm --transfer_config {TRANSFER_CONFIG_NAME}
 ```
+![](https://github.com/dennisholee/notes/blob/master/BigQuery%20Data%20Transfer%20Service%20Job.png)
