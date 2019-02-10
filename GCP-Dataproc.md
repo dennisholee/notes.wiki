@@ -24,6 +24,7 @@ gcloud dataproc clusters create {CLUSTER_NAME} \
   --image-version {IMAGE_VERSION}
   --scopes https://www.googleapis.com/auth/cloud-platform # enables all API scopes
 ```
+Note: For list of scopes see [https://cloud.google.com/sdk/gcloud/reference/compute/instances/create](https://cloud.google.com/sdk/gcloud/reference/compute/instances/create).
 
 Image version: [https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions](https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions)
 
