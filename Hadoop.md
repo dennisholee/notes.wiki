@@ -254,6 +254,10 @@ sbin/start-dfs.sh
 jps # Check NameNode is running
 netstat -tulpn | grep 9000 # Confirm port is opened. Netstat command may differ according to distro
 ```
+### Yarn auxi
+```
+Container launch failed for container_1549731309824_0001_01_000002 : org.apache.hadoop.yarn.exceptions.InvalidAuxServiceException: The auxService:mapreduce_shuffle does not exist
+```
 
 ## Spark Installation
 1. Install Scala
