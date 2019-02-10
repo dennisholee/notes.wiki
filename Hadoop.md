@@ -254,9 +254,18 @@ sbin/start-dfs.sh
 jps # Check NameNode is running
 netstat -tulpn | grep 9000 # Confirm port is opened. Netstat command may differ according to distro
 ```
-### Yarn auxi
+
+### Yarn auxiliary shuffle configuration undefined
 ```
 Container launch failed for container_1549731309824_0001_01_000002 : org.apache.hadoop.yarn.exceptions.InvalidAuxServiceException: The auxService:mapreduce_shuffle does not exist
+```
+
+Add implementation to $HADOOP_HOME/etc/hadoop/yarn-site.xml
+```
+ <property>
+    <name>yarn.nodemanager.aux-services</name>
+    <value>mapreduce_shuffle</value>
+  </property>
 ```
 
 ## Spark Installation
