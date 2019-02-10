@@ -22,6 +22,7 @@ gcloud dataproc clusters create {CLUSTER_NAME} \
   --bucket ${BUCKET} \
   --tags {NETWORK_TAG} \ # Network firewall for restricted access
   --image-version {IMAGE_VERSION}
+  --scopes https://www.googleapis.com/auth/cloud-platform # enables all API scopes
 ```
 
 Image version: [https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions](https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions)
