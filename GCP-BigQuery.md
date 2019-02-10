@@ -136,5 +136,5 @@ w
 ```
 2. Execute query to confirm view created successfully
 ```
-bq query --nouse_legacy_sql 'SELECT Author FROM `freeradicals123.bq_transfer.author_view`  LIMIT 1000'
+bq query --nouse_legacy_sql 'SELECT Author FROM `{PROJECT}.bq_transfer.author_view`  LIMIT 1000'
 ```
