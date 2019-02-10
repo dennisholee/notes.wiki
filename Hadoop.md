@@ -3,6 +3,10 @@
 ## Hadoop Pseudo Distribute Installation (all in one setup)
 [https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html](https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html)
 
+Configuration overview:
+
+![https://github.com/dennisholee/notes/blob/master/hadoop_config.svg](https://github.com/dennisholee/notes/blob/master/hadoop_config.svg)
+
 The exercise was done on a CentOS environment.
 
 1. Install JDK
