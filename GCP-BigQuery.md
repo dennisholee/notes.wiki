@@ -51,6 +51,27 @@ bq load --autodetect --time_partitioning_type DAY {dataset}.{table} gs://{bucket
 bq query 'select _PARTITIONTIME AS pt, string_field_0 , string_field_1 ol2, string_field_2 ol3 from mydataset.sample'
 ```
 
+## Federated Queries - enable queries on files located in cloud storage
+```
+# Define file schema
+cat fileSchema.json
+[
+      {
+        "mode": "REQUIRED",
+        "name": "AUTHOR",
+        "type": "STRING"
+      },
+      {
+        "mode": "REQUIRED",
+        "name": "TITLE",
+        "type": "STRING"
+      }
+]
+
+# Link cloud storage file to BigQuery - CSV Data format
+bq mk --external_table_definition fileSchema.json@CSV=gs://{BUCKET}/{FILE} {DATASET}.{TABLE}
+```
+
 ## Expiration
 ### Table expiration
 ```
