@@ -1,3 +1,14 @@
+# Queries
+
+## Metadata queries
+### List tables in a given dataset
+```
+SELECT * 
+FROM `bigquery-samples.airline_ontime_data.__TABLES__`
+```
+
+
+
 # Access Control
 Three types of resources
 1. organisations
