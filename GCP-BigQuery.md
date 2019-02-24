@@ -48,7 +48,52 @@ bq load --autodetect --time_partitioning_type DAY {dataset}.{table} gs://{bucket
 bq load --source_format={CSV|NEWLINE_DELIMITED_JSON|DATASTORE_BACKUP|AVRO|PARQUET|ORC} {dataset}.{table} gs://{bucket_name}/{data_file} {schema_file}
 ```
 
+### Repeated Values
+1. Create data file containing JSON records (one record per line)
+```
+# cat data.json
+{"name": "John","children":[{"name": "adamn"},{"name": "brian"}]}
+```
+2. Upload file to bucket
+```
+gsutil mb gs://${DEVSHELL_PROJECT_ID}
+gsutil cp data.json gs://${DEVSHELL_PROJECT_ID}
+```
 
+3. Upload to BigQuery
+```
+bq mk dataset
+bq mk testset.testtable
+bq load --autodetect --source_format NEWLINE_DELIMITED_JSON testset.testtable gs://${DEVSHELL_PROJECT_ID}/data.json
+```
+
+4. Verify schema
+```
+bq show --schema --format=prettyjson testset.testtable
+```
+
+Sample output:
+```
+[
+  {
+    "fields": [
+      {
+        "mode": "NULLABLE",
+        "name": "name",
+        "type": "STRING"
+      }
+    ],
+    "mode": "REPEATED",
+    "name": "children",
+    "type": "RECORD"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "name",
+    "type": "STRING"
+  }
+]
+```
 ## Query table
 ```
 bq query 'select _PARTITIONTIME AS pt, string_field_0 , string_field_1 ol2, string_field_2 ol3 from mydataset.sample'
