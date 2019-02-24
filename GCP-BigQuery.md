@@ -42,9 +42,12 @@ bq show {dataset}.{table}
 
 ## Loading data
 ```
-bq load --autodetect {dataset}.{table} gs://{bucket_name}/{data_file}`
+bq load --autodetect {dataset}.{table} gs://{bucket_name}/{data_file}
 bq load --autodetect --time_partitioning_type DAY {dataset}.{table} gs://{bucket_name}/{data_file}
+
+bq load --source_format={CSV|NEWLINE_DELIMITED_JSON|DATASTORE_BACKUP|AVRO|PARQUET|ORC} {dataset}.{table} gs://{bucket_name}/{data_file} {schema_file}
 ```
+
 
 ## Query table
 ```
