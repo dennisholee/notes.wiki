@@ -131,3 +131,19 @@ Events:
   Normal   BackOff                5m (x47 over 15m)   kubelet, gke-ktest-tnodepool-134abd2d-bxxm  Back-off pulling image "gcr.io/nginx:v1"
   Warning  Failed                 22s (x69 over 15m)  kubelet, gke-ktest-tnodepool-134abd2d-bxxm  Error: ImagePullBackOff
 ```
+
+## Build Container image
+
+Based on the following tutorial [https://github.com/meteatamel/istio-on-gke-tutorial](https://github.com/meteatamel/istio-on-gke-tutorial)
+1. Login to docker
+```
+docker login
+gcloud auth configure-docker
+```
+
+2. Build and push docker image
+[https://cloud.google.com/container-registry/docs/pushing-and-pulling?hl=en_US&_ga=2.34561256.-897601027.1546532291](https://cloud.google.com/container-registry/docs/pushing-and-pulling?hl=en_US&_ga=2.34561256.-897601027.1546532291)
+```
+docker build -t asia.gcr.io/{project_name}/istio-helloworld-csharp:v1 .
+docker push asia.gcr.io/{project_name}/istio-helloworld-csharp:v1
+```
