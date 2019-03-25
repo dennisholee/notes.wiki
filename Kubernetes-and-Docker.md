@@ -12,6 +12,11 @@
 ```
 # Get the container name
 docker container ls
+
+# Start container
+docker container start <container name>
+
+# Open bash 
 docker exec -it <container name> /bin/bash
 ```
 
