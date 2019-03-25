@@ -8,6 +8,13 @@
 **Publish Docker image**
 `docker push`
 
+**Docker containers**
+```
+# Get the container name
+docker container ls
+docker exec -it <container name> /bin/bash
+```
+
 # Kubernetes
 **Deploy Docker image**
 `kubectl run hello-web --image=gcr.io/${PROJECT_ID}/hello-app:v1 --port 8080`
