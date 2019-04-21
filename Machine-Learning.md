@@ -71,3 +71,14 @@ Import the BigQuery library to Anaconda
 ```
 conda install -c conda-forge google-cloud-bigquery
 ```
+
+# Glossary
+* Batch size - Number of training examples utilised in one iteration. The batch size can be one of three options: 
+    1. batch mode: where the batch size is equal to the total dataset thus making the iteration and epoch values 
+    2. mini-batch mode: where the batch size is greater than one but less than the total dataset size. Usually, a number that can be divided into the total dataset size.
+    3. stochastic mode: where the batch size is equal to one. Therefore the gradient and the neural network parameters are updated after each sample.
+*Epoch
+*Evaluation
+*Gradient descent
+*Training
+*Weights
