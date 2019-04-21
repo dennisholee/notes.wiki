@@ -75,10 +75,15 @@ conda install -c conda-forge google-cloud-bigquery
 # Glossary
 * Batch size - Number of training examples utilised in one iteration. The batch size can be one of three options: 
     1. batch mode: where the batch size is equal to the total dataset thus making the iteration and epoch values 
-    2. mini-batch mode: where the batch size is greater than one but less than the total dataset size. Usually, a number that can be divided into the total dataset size.
-    3. stochastic mode: where the batch size is equal to one. Therefore the gradient and the neural network parameters are updated after each sample.
-*Epoch
-*Evaluation
-*Gradient descent
-*Training
-*Weights
+    2. mini-batch mode: 
+        * Where the batch size is greater than one but less than the total dataset size. Usually, a number that can be divided into the total dataset size. 
+        * Training on a part of the overall examples.
+    3. stochastic mode: 
+        * Where the batch size is equal to one. Therefore the gradient and the neural network parameters are updated after each sample. 
+        * Performing training on one randomly selected example at a time
+* Epoch
+* Evaluation
+* Gradient descent
+* Stochastic - Having a random probability distribution or pattern that may be analysed statistically but may not be predicted precisely.
+* Training
+* Weights
