@@ -10,3 +10,9 @@ pip install -U pip
 pip -V
 sudo pip install apache_beam
 ```
+
+DirectRunner
+
+```shell
+--DataFlowRunner
+```
