@@ -21,6 +21,13 @@ gcloud spanner instances describe {instance_name}
 gcloud spanner databases create {database_name} --instance {instance_name}
 ```
 
+## DML
+
+### Create table
+```bash
+gcloud spanner databases ddl update {database_name} --instance {instance_name} --ddl 'create table student(name string(100)) PRIMARY KEY(name);
+```
+
 # Interleaving tables
 
 Interleaving means creating a parent child relationship between two tables.
