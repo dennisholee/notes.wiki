@@ -3,6 +3,10 @@ Use Spanner over Cloud SQL for the following reasons:
 * Heavy usage, with QPS (queries per second) exceeding 5K
 * Users in multiple regions (spanner has replication across regions, Cloud SQL is regional)
 
+
+Data within each Cloud Spanner replica is organized into two levels of physical hierarchy: database splits, then blocks. Splits hold contiguous ranges of rows, and are the unit by which Cloud Spanner distributes your database across compute resources. Over time, splits may be broken into smaller parts, merged, or moved to other nodes in your instance to increase parallelism and allow your application to scale. Operations that span splits are more expensive than equivalent operations that do not, due to increased communication. This is true even if those splits happen to be served by the same node.
+[https://cloud.google.com/spanner/docs/whitepapers/optimizing-schema-design](https://cloud.google.com/spanner/docs/whitepapers/optimizing-schema-design)
+
 # GCloud Commands
 
 ## Instance management
@@ -32,6 +36,12 @@ gcloud spanner databases create {database_name} --instance {instance_name}
 ```bash
 gcloud spanner databases ddl update {database_name} --instance {instance_name} --ddl 'create table student(name string(100)) PRIMARY KEY(name);
 ```
+
+# Table Types
+
+Two types of tables in Cloud Spanner: 
+* root tables 
+* interleaved tables
 
 # Interleaving tables
 
