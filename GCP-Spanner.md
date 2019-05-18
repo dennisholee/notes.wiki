@@ -31,3 +31,4 @@ gcloud spanner databases ddl update {database_name} --instance {instance_name} -
 # Interleaving tables
 
 Interleaving means creating a parent child relationship between two tables.
+Identical to referencial integrity (PK, FK).
