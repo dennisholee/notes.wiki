@@ -7,6 +7,9 @@ Use Spanner over Cloud SQL for the following reasons:
 Data within each Cloud Spanner replica is organized into two levels of physical hierarchy: database splits, then blocks. Splits hold contiguous ranges of rows, and are the unit by which Cloud Spanner distributes your database across compute resources. Over time, splits may be broken into smaller parts, merged, or moved to other nodes in your instance to increase parallelism and allow your application to scale. Operations that span splits are more expensive than equivalent operations that do not, due to increased communication. This is true even if those splits happen to be served by the same node.
 [https://cloud.google.com/spanner/docs/whitepapers/optimizing-schema-design](https://cloud.google.com/spanner/docs/whitepapers/optimizing-schema-design)
 
+Rows with the same primary key (which are the most related ones in most cases of transactional applications) are brought together and converted into a new entity called a split. Each split is replicated multiple times over failure independent zones, which mostly removes the probability of data loss and also achieves geo-redundancy by default.
+[https://learning.oreilly.com/library/view/google-cloud-platform/9781788834308/430ab19b-5ed3-4fb7-bb97-217938d480e8.xhtml](https://learning.oreilly.com/library/view/google-cloud-platform/9781788834308/430ab19b-5ed3-4fb7-bb97-217938d480e8.xhtml)
+
 # GCloud Commands
 
 ## Instance management
