@@ -1,9 +1,9 @@
-# GCloud Commands
-
 Use Spanner over Cloud SQL for the following reasons:
 * Data sizes exceeding 10 TB
 * Heavy usage, with QPS (queries per second) exceeding 5K
 * Users in multiple regions (spanner has replication across regions, Cloud SQL is regional)
+
+# GCloud Commands
 
 ## Instance management
 ### Create a new instance
