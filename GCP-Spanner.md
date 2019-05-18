@@ -34,7 +34,12 @@ gcloud spanner databases create {database_name} --instance {instance_name}
 
 ### Create table
 ```bash
-gcloud spanner databases ddl update {database_name} --instance {instance_name} --ddl 'create table student(name string(100)) PRIMARY KEY(name);
+gcloud spanner databases ddl update {database_name} --instance {instance_name} --ddl 'create table student(name string(100)) PRIMARY KEY(name);'
+
+gcloud spanner databases ddl update mydb --instance myspanner --ddl 'create table class(subject string(100)) PRIMARY KEY(subject);'
+
+# TODO: Doesn't support multiple interleaves ...
+gcloud spanner databases ddl update mydb --instance myspanner --ddl 'create table lessons(subject string(100), name string(100)) primary key(subject, name), interleave in parent student, interleave in parent class;'
 ```
 
 # Table Types
