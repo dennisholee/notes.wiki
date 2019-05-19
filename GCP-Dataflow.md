@@ -24,3 +24,9 @@ DirectRunner
 
 * Watermark is a threshold to specify how long the system waits for late events.
 * Constrain the system to prevent aggregates to be kept indefinitely, which causes the memory usage to grow to indefinitely
+
+Low Watermark
+![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20Low%20watermark.png)
+Src: [https://www.youtube.com/watch?v=TWxSLmkWPm4](https://www.youtube.com/watch?v=TWxSLmkWPm4)
+
+* Refer to the oldest work not complete i.e. "Oldest unprocessed data" point
