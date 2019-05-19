@@ -30,3 +30,7 @@ Low Watermark
 Src: [https://www.youtube.com/watch?v=TWxSLmkWPm4](https://www.youtube.com/watch?v=TWxSLmkWPm4)
 
 * Refer to the oldest work not complete i.e. "Oldest unprocessed data" point
+
+* Input Low Watermark: oldest work not yet sent to the streaming stage
+* Output Low Watermark: oldest work not yet completed by the streaming stage
+
