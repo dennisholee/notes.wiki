@@ -20,3 +20,5 @@ DirectRunner
 # Watermark
 
 ![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20watermark.png)
+
+Watermark is a threshold to specify how long the system waits for late events
