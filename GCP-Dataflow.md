@@ -47,3 +47,10 @@ Src: [https://www.youtube.com/watch?v=TWxSLmkWPm4](https://www.youtube.com/watch
 * Input Low Watermark: oldest work not yet sent to the streaming stage
 * Output Low Watermark: oldest work not yet completed by the streaming stage
 ![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20watermark%20boundaries.png)
+
+# Apache Beam
+
+* Pipeline - encapsulates your entire data processing task, from start to finish
+* PCollection - represents a distributed data set that your Beam pipeline operates on
+* PTransform - epresents a data processing operation, or a step, in your pipeline
+* ParDO - considers each element in the input PCollection, performs some processing function on that element, and emits zero, one, or multiple elements
