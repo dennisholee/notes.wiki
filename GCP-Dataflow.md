@@ -16,3 +16,7 @@ DirectRunner
 ```shell
 --DataFlowRunner
 ```
+
+# Watermark
+
+![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20watermark.png)
