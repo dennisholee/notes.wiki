@@ -22,6 +22,10 @@ DirectRunner
 * Event time, which is the time at which events actually occurred.
 * Processing time, which is the time at which events are observed in the system.
 
+* Windowing (i.e., partitioning a data set along temporal boundaries), which is a common approach used to cope with the fact that unbounded data sources technically may never end
+* Triggers: A trigger is a mechanism for declaring when the output for a window should be materialized relative to some external signal
+* Accumulation: An accumulation mode specifies the relationship between multiple results that are observed for the same window. 
+
 The Google Dataflow model encourages users to ask four questions in order to understand the approach required when processing data: 
 1. What are you computing? 
 2. Where in event time? 
