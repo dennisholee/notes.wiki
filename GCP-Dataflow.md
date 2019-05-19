@@ -33,4 +33,4 @@ Src: [https://www.youtube.com/watch?v=TWxSLmkWPm4](https://www.youtube.com/watch
 
 * Input Low Watermark: oldest work not yet sent to the streaming stage
 * Output Low Watermark: oldest work not yet completed by the streaming stage
-
+![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20watermark%20boundaries.png)
