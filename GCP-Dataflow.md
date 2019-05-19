@@ -16,14 +16,27 @@ DirectRunner
 ```shell
 --DataFlowRunner
 ```
-# Out-of-Order Processing (OOP)
 
-## Watermark
+# Concepts
+
+The Google Dataflow model encourages users to ask four questions in order to understand the approach required when processing data: 
+1. What are you computing? 
+2. Where in event time? 
+3. When in processing time? 
+4. How do refinements relate?
+[https://www.infoq.com/articles/dataflow-apache-beam](https://www.infoq.com/articles/dataflow-apache-beam)
+
+## Out-of-Order Processing (OOP)
+
+### Watermark
 
 ![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20watermark.png)
 
 * Watermark is a threshold to specify how long the system waits for late events.
 * Constrain the system to prevent aggregates to be kept indefinitely, which causes the memory usage to grow to indefinitely
+* Address the issue of late-arriving data. 
+* When the data-processing system receives a watermark timestamp, it assumes that it is not going to see any message older than that timestamp.
+
 
 Low Watermark
 ![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20Low%20watermark.png)
