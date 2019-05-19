@@ -19,6 +19,9 @@ DirectRunner
 
 # Concepts
 
+* Event time, which is the time at which events actually occurred.
+* Processing time, which is the time at which events are observed in the system.
+
 The Google Dataflow model encourages users to ask four questions in order to understand the approach required when processing data: 
 1. What are you computing? 
 2. Where in event time? 
