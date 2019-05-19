@@ -43,6 +43,11 @@ How do refinements of results relate? This question is answered by the type of a
 
 [https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102)
 
+### Types of Windows
+* Fixed
+* Sliding
+* Data dependent
+
 ## Out-of-Order Processing (OOP)
 
 ### Watermark
