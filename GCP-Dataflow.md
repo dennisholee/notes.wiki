@@ -16,9 +16,11 @@ DirectRunner
 ```shell
 --DataFlowRunner
 ```
+# Out-of-Order Processing (OOP)
 
-# Watermark
+## Watermark
 
 ![](https://github.com/dennisholee/notes/blob/master/Dataflow%20-%20watermark.png)
 
-Watermark is a threshold to specify how long the system waits for late events
+* Watermark is a threshold to specify how long the system waits for late events.
+* Constrain the system to prevent aggregates to be kept indefinitely, which causes the memory usage to grow to indefinitely
