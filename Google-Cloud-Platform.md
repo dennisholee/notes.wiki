@@ -731,6 +731,29 @@ chmod +x cloud_sql_proxy
 ```
 mysql -u root -p -h 127.0.0.1
 ```
+
+Read Replicas:
+```shell
+gcloud sql instances describe {instance}
+gcloud sql instances patch --enable-bin-log {instance}
+gcloud sql instances create {instance}-replica-0 --master-instance-name={instance}
+```
+
+Failover Replicas:
+
+External Replicas:
+
+External Masters:
+
+
+### PostgresSQL
+
+#### Create instane
+```shell
+gcloud sql instances create myinstance --database-version POSTGRES_9_6 --zone asia-east2-a --cpu=2 --memory=7680MiB
+```
+
+
 ## Cloud DataStore
 
 ### Managing indexes
