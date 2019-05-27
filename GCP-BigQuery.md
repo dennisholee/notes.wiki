@@ -1,5 +1,7 @@
 # Queries
 
+[Google Cloud Public Datasets](https://cloud.google.com/public-datasets/)
+
 ## Metadata queries
 ### List tables in a given dataset
 ```
@@ -218,3 +220,10 @@ w
 ```
 bq query --nouse_legacy_sql 'SELECT Author FROM `{PROJECT}.bq_transfer.author_view`  LIMIT 1000'
 ```
+
+# Streaming Data
+
+[https://cloud.google.com/bigquery/streaming-data-into-bigquery](https://cloud.google.com/bigquery/streaming-data-into-bigquery)
+
+* Data can take up to 90 minutes to become available for copy and export operations.
+* Use insertId property to de-duplicate data on a best effort basis
