@@ -238,10 +238,10 @@ Src: [https://panoply.io/data-warehouse-guide/bigquery-architecture/](https://pa
 3. Dremel jobs read data from Google’s Colossus file systems using Jupiter network, perform various SQL operations and return results to the client. 
 
 ## Capacitor and Colossus
-* BigQuery stores data in a columnar format known as Capacitor. 
+* BigQuery stores data in a columnar format known as **Capacitor**. 
 * Each field of BigQuery table i.e. column is stored in a separate Capacitor file which enables BigQuery to achieve very high compression ratio and scan throughput.
 * BigQuery encodes every column separately into Capacitor format. Once all column data is encoded, it’s written back to Colossus
-* Colossus handles cluster-wide replication, recovery and distributed management.
+* **Colossus** handles cluster-wide replication, recovery and distributed management.
 * When writing data to Colossus, BigQuery makes some decision about initial sharding strategy which evolves based on the query and access patterns.
 
 Colossus allows splitting of the data into multiple partitions to enable blazing fast parallel read whereas Capacitor reduces requires scan throughput.
@@ -253,3 +253,24 @@ Queries against the following:
 * Google Drive
 
 BigQuery performs on-the-fly loading of data into Dremel engine
+
+## Query Execution
+![](https://github.com/dennisholee/notes/blob/master/bigquery-architecture-2.png)
+* Dremel engine uses a multi-level serving tree for scaling out SQL queries.
+* Root server receives incoming queries from clients and routes the queries to the next level
+* Leaf nodes reads the data from Colossus and performing filters and partial aggregation
+  * To parallelize the query, each serving level performs (Root and Mixers) query rewrite
+    1.  Query is modified to include horizontal partitions of the table, i.e. **shards**
+    2. Certain SQL clause can be stripped out before sending to leaf nodes
+* Each leaf node provides execution thread or number of processing units often called as **slots**
+
+### Shuffling
+
+[https://cloud.google.com/blog/products/data-analytics/how-distributed-shuffle-improves-scalability-and-performance-cloud-dataflow-pipelines](https://cloud.google.com/blog/products/data-analytics/how-distributed-shuffle-improves-scalability-and-performance-cloud-dataflow-pipelines)
+
+* Co-locating all key-value pairs related to a specific key on a particular worker node, and then perform the grouping. 
+* key-value pairs need to be physically moved between processing nodes in a process that is called a “shuffle.”
+* Takes advantage of Google’s Jupiter network to move data extremely rapidly from one place to another
+
+![](https://github.com/dennisholee/notes/blob/master/bigquery-shuffle.png)
+BigQuery recommends trimming the data as early in the query as possible so that shuffling due to your operations is applied to a limited data set
