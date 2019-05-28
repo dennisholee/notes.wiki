@@ -274,6 +274,16 @@ BigQuery performs on-the-fly loading of data into Dremel engine
 
 ![](https://github.com/dennisholee/notes/blob/master/bigquery-shuffle.png)
 
+## Table Partitioning
+Two types of table partitioning in BigQuery:
+1. Tables partitioned by ingestion time: Tables partitioned based on the data's ingestion (load) date or arrival date.
+2. Partitioned tables: Tables that are partitioned based on a TIMESTAMP or DATE column.
+
+## Partitioning versus Sharding
+
+* Shard tables using a time-based naming approach such as [PREFIX]_YYYYMMDD (i.e. date-sharded tables)
+* Partitioned tables perform better than tables sharded by date. 
+
 
 ## Optimization
 * Trim the data as early in the query as possible so that shuffling is applied to a limited data set
