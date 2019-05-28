@@ -237,3 +237,11 @@ Src: [https://panoply.io/data-warehouse-guide/bigquery-architecture/](https://pa
 2. Borg allocates the compute capacity for the Dremel jobs. 
 3. Dremel jobs read data from Google’s Colossus file systems using Jupiter network, perform various SQL operations and return results to the client. 
 
+## Capacitor and Colossus
+* BigQuery stores data in a columnar format known as Capacitor. 
+* Each field of BigQuery table i.e. column is stored in a separate Capacitor file which enables BigQuery to achieve very high compression ratio and scan throughput.
+* BigQuery encodes every column separately into Capacitor format. Once all column data is encoded, it’s written back to Colossus
+* Colossus handles cluster-wide replication, recovery and distributed management.
+* When writing data to Colossus, BigQuery makes some decision about initial sharding strategy which evolves based on the query and access patterns.
+
+Colossus allows splitting of the data into multiple partitions to enable blazing fast parallel read whereas Capacitor reduces requires scan throughput.
