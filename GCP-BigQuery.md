@@ -273,4 +273,10 @@ BigQuery performs on-the-fly loading of data into Dremel engine
 * Takes advantage of Google’s Jupiter network to move data extremely rapidly from one place to another
 
 ![](https://github.com/dennisholee/notes/blob/master/bigquery-shuffle.png)
-BigQuery recommends trimming the data as early in the query as possible so that shuffling due to your operations is applied to a limited data set
+
+
+## Optimization
+* Trim the data as early in the query as possible so that shuffling is applied to a limited data set
+* Avoid scanning too much or too frequently i.e. partitioning tables by date
+* Query only the columns that are need
+* Denormalize data to take full advantage of nested and repeated fields offered by BigQuery data structure
