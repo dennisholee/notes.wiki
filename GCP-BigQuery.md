@@ -245,3 +245,11 @@ Src: [https://panoply.io/data-warehouse-guide/bigquery-architecture/](https://pa
 * When writing data to Colossus, BigQuery makes some decision about initial sharding strategy which evolves based on the query and access patterns.
 
 Colossus allows splitting of the data into multiple partitions to enable blazing fast parallel read whereas Capacitor reduces requires scan throughput.
+
+## Federated data source
+Queries against the following:
+* Google Cloud Bigtable
+* Google Cloud Storage
+* Google Drive
+
+BigQuery performs on-the-fly loading of data into Dremel engine
