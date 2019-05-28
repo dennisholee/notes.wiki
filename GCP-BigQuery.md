@@ -293,11 +293,22 @@ Available options:
 ### Table Partitioning
 Two types of table partitioning in BigQuery:
 1. Tables partitioned by ingestion time: Tables partitioned based on the data's ingestion (load) date or arrival date.
+```sql
+SELECT name, birth_place
+FROM person
+WHERE _PARTITIONTIME BETWEEN TIMESTAMP(‘2001–09–24’) AND TIMESTAMP(‘2001–09–25’)
+```
 2. Partitioned tables: Tables that are partitioned based on a TIMESTAMP or DATE column.
 
-### Partitioning versus Sharding
+### Sharding
 
 * Shard tables using a time-based naming approach such as [PREFIX]_YYYYMMDD (i.e. date-sharded tables)
+```sql
+SELECT name, birth_place
+FROM person_20010924, person_20010925
+```
+### Partitioning versus Sharding
+
 * Partitioned tables perform better than tables sharded by date. 
 
 
