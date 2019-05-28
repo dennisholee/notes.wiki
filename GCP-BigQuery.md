@@ -274,12 +274,28 @@ BigQuery performs on-the-fly loading of data into Dremel engine
 
 ![](https://github.com/dennisholee/notes/blob/master/bigquery-shuffle.png)
 
-## Table Partitioning
+## Partitioning
+
+![](https://github.com/dennisholee/notes/blob/master/1_uaKLDjjgq_ZF-qHb_hGjqw.jpeg)
+
+Src: [https://medium.com/@doctusoft/how-to-boost-bigquery-performance-33e952971760](https://medium.com/@doctusoft/how-to-boost-bigquery-performance-33e952971760)
+
+* Divide datasets by frequency using filtered attributes. 
+* BQ is a columnar database without indexes so it always does a full table scan on the required columns. 
+* If the dataset is broken down into smaller parts, BQ has less data to read, which leads to faster and cheaper queries.
+
+Available options:
+1. Sharded tables	
+2. Ingestion-time partitioned tables
+3. Partitioned tables
+
+
+### Table Partitioning
 Two types of table partitioning in BigQuery:
 1. Tables partitioned by ingestion time: Tables partitioned based on the data's ingestion (load) date or arrival date.
 2. Partitioned tables: Tables that are partitioned based on a TIMESTAMP or DATE column.
 
-## Partitioning versus Sharding
+### Partitioning versus Sharding
 
 * Shard tables using a time-based naming approach such as [PREFIX]_YYYYMMDD (i.e. date-sharded tables)
 * Partitioned tables perform better than tables sharded by date. 
