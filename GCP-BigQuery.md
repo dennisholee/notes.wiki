@@ -227,3 +227,13 @@ bq query --nouse_legacy_sql 'SELECT Author FROM `{PROJECT}.bq_transfer.author_vi
 
 * Data can take up to 90 minutes to become available for copy and export operations.
 * Use insertId property to de-duplicate data on a best effort basis
+
+# Architecture
+![](https://github.com/dennisholee/notes/blob/master/bigquery-architecture-1.png)
+
+Src: [https://panoply.io/data-warehouse-guide/bigquery-architecture/](https://panoply.io/data-warehouse-guide/bigquery-architecture/)
+
+1. BigQuery client (typically BigQuery Web UI or bg command-line tool or REST APIs) interact with Dremel engine via a client interface. 
+2. Borg allocates the compute capacity for the Dremel jobs. 
+3. Dremel jobs read data from Google’s Colossus file systems using Jupiter network, perform various SQL operations and return results to the client. 
+
