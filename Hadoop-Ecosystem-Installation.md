@@ -1,5 +1,7 @@
 # Installation Guideline
 
+![](https://github.com/dennisholee/notes/blob/master/Hadoop-2.0-Intro-Blog2.jpg)
+
 ## Hadoop Pseudo Distribute Installation (all in one setup)
 [https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html](https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html)
 
