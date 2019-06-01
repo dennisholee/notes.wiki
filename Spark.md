@@ -1,6 +1,10 @@
-# Spark ML
+# Spark
+
+## SparkContext
 
 ![](https://github.com/dennisholee/notes/blob/master/sparkcontext-services.png)
+
+Src: [https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-SparkContext.html](https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-SparkContext.html)
 
 # Execution Error
 
