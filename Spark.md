@@ -6,6 +6,10 @@
 
 Src: [https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-SparkContext.html](https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-SparkContext.html)
 
+### Reading Files
+
+[https://stackoverflow.com/questions/52665353/difference-between-sc-textfile-and-spark-read-text-in-spark](https://stackoverflow.com/questions/52665353/difference-between-sc-textfile-and-spark-read-text-in-spark)
+
 # Execution Error
 
 ## Pyspark exit code 13
