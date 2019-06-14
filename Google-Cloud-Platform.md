@@ -204,6 +204,8 @@ gcloud auth configure-docker
 
 # Compute Engine
 
+* Enabling IP forwarding for instances `--can-ip-forward`
+
 ### Summary of Disk Option
 ![](https://github.com/dennisholee/notes/blob/master/Summary%20of%20Disk%20Options.png)
 
@@ -865,6 +867,10 @@ gcloud compute networks create {network_name} --subnet-mode=custom
 ```shell
 gcloud compute networks subnets create privatesubnet --network {network_name} --region us-central1 --range 10.0.0.0/24 --enable-private-ip-google-access --help
 ```
+
+## VPC Service Controls
+
+* VPC Service Controls improves your ability to mitigate the risk of data exfiltration from Google-managed services like Cloud Storage and BigQuery.
 
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
