@@ -854,6 +854,18 @@ expand-ip-range {SUBNET_NAME}  \
 --region {Region}
 ```
 
+## Private VPC
+* No public IP address assigned
+```shell
+gcloud compute networks create {network_name} --subnet-mode=custom
+```
+
+### Private Google Access
+* Enables VM instances with only internal (private) IP addresses (no external IP addresses) to reach the public IP addresses of Google APIs and services.
+```shell
+gcloud compute networks subnets create privatesubnet --network {network_name} --region us-central1 --range 10.0.0.0/24 --enable-private-ip-google-access --help
+```
+
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
 
