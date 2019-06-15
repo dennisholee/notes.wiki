@@ -872,8 +872,18 @@ gcloud compute networks subnets create privatesubnet --network {network_name} --
 
 * VPC Service Controls improves your ability to mitigate the risk of data exfiltration from Google-managed services like Cloud Storage and BigQuery.
 
+## Create a new VPC network
+
+```console
+# Create network
+gcloud compute networks create foonet --subnet-mode auto
+# Enable SSH to VPC
+gcloud compute firewall-rules create foonet-ssh --action allow --direction ingress --rules tcp:22 --network foonet
+```
+
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
+
 
 # Deployment Manager
 
