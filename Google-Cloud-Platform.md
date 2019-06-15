@@ -887,6 +887,9 @@ gcloud compute firewall-rules create foonet-ssh --action allow --direction ingre
 gcloud compute networks create foonet --subnet-mode custom
 gcloud compute networks subnets create foonet-subnet-asia --network foonet --region asia-east2 --range 10.130.0.0/20 
 gcloud compute networks subnets list --filter '(foonet)'
+
+# Create VM in subnet
+gcloud compute instances create foo-vm --network foonet --subnet foonet-subnet-asia --machine-type n1-standard-1 --zone asia-east2-a
 ```
 gcloud compute firewall-rules create <FIREWALL_NAME> --network management --allow tcp:22,tcp:3389,icmp
 
