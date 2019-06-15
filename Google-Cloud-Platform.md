@@ -874,6 +874,7 @@ gcloud compute networks subnets create privatesubnet --network {network_name} --
 
 ## Create a new VPC network
 
+### Subnet mode : Auto
 ```console
 # Create network
 gcloud compute networks create foonet --subnet-mode auto
@@ -881,6 +882,12 @@ gcloud compute networks create foonet --subnet-mode auto
 gcloud compute firewall-rules create foonet-ssh --action allow --direction ingress --rules tcp:22 --network foonet
 ```
 
+### Subnet mode : custom
+```
+gcloud compute networks create foonet --subnet-mode custom
+gcloud compute networks subnets create foonet-subnet-asia --network foonet --region asia-east2 --range 10.130.0.0/20 
+gcloud compute networks subnets list --filter '(foonet)'
+```
 gcloud compute firewall-rules create <FIREWALL_NAME> --network management --allow tcp:22,tcp:3389,icmp
 
 # Authentication 
