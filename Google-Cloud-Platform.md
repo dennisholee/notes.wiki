@@ -881,6 +881,8 @@ gcloud compute networks create foonet --subnet-mode auto
 gcloud compute firewall-rules create foonet-ssh --action allow --direction ingress --rules tcp:22 --network foonet
 ```
 
+gcloud compute firewall-rules create <FIREWALL_NAME> --network management --allow tcp:22,tcp:3389,icmp
+
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
 
