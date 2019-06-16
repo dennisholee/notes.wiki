@@ -893,6 +893,28 @@ gcloud compute instances create foo-vm --network foonet --subnet foonet-subnet-a
 ```
 gcloud compute firewall-rules create <FIREWALL_NAME> --network management --allow tcp:22,tcp:3389,icmp
 
+## VPC Peering
+
+```console
+# Create 1st leg
+gcloud compute networks peerings create peering-1-2 --network mynetwork --peer-network privatenet
+
+# Create 2nd leg
+gcloud compute networks peerings create peering-2-1 --network privatenet --peer-network mynetwork --auto-create-routes
+
+# List network peerings
+gcloud compute networks peerings list
+
+# List routes
+gcloud compute routes list --filter '(peering)'
+gcloud compute routes list --filter '(peering-2-3)'
+gcloud compute routes list --filter '(peering-2-1)'
+
+# List subnets
+gcloud compute networks subnets list --filter '(privatenet)'
+gcloud compute networks subnets list --filter '(mynetwork)'
+```
+
 # Authentication 
 ![](https://raw.githubusercontent.com/dennisholee/notes/master/Authentication%20Options.png)
 
