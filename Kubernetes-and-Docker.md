@@ -9,6 +9,8 @@ Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-ku
 2. Install Kubernetes Admin `kubeadm` [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 3. Setup cluster [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 
 
+![](https://vocon-it.com/wp-content/uploads/2018/11/2018-11-30-18_08_28-Minikube-and-Kubeadm-Google-Pr%C3%A4sentationen.png)
+
 # Docker 
 
 **Build Docker Image**
