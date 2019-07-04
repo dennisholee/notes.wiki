@@ -13,6 +13,12 @@ Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-ku
 
 # Docker 
 
+## Concepts
+
+* Containers uses two features of the Linux kernel:
+  * namespaces
+  * cgroups
+
 **Build Docker Image**
 `docker build -t .`
 
@@ -35,6 +41,18 @@ docker exec -it <container name> /bin/bash
 ```
 
 # Kubernetes
+
+## Concepts
+
+### Pods
+* The applications in a Pod all use the same network namespace (same IP and port space), and can thus “find” each other and communicate using localhost.
+* Applications in a Pod must coordinate their usage of ports. 
+* Each Pod has an IP address in a flat shared networking space that has full communication with other physical computers and Pods across the network.
+
+Multiple pods running across multiple nodes of the cluster can be exposed as a service. This is an essential building block of microservices. The service manifest has the right labels and selectors to identify and group multiple pods that act as a microservice.
+
+
+
 **Deploy Docker image**
 `kubectl run hello-web --image=gcr.io/${PROJECT_ID}/hello-app:v1 --port 8080`
 
