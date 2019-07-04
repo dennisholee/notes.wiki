@@ -1,4 +1,9 @@
 # Docker 
+
+![](https://dzone.com/storage/temp/10561745-kubernetes-figure3.jpg)
+Src: [https://dzone.com/articles/docker-containers-and-kubernetes-an-architectural](https://dzone.com/articles/docker-containers-and-kubernetes-an-architectural)
+
+
 **Build Docker Image**
 `docker build -t .`
 
