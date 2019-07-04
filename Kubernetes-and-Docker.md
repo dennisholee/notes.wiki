@@ -3,6 +3,8 @@ Src: [https://dzone.com/articles/docker-containers-and-kubernetes-an-architectur
 
 # Kubernetes Installation
 ![](https://vocon-it.com/wp-content/uploads/2018/12/pre-ccm-arch.png)
+Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-kubeadm-kubernetes-series-3/](https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-kubeadm-kubernetes-series-3/)
+
 1. Install Docker [https://docs.docker.com/install/linux/docker-ce/ubuntu/](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
 2. Install Kubernetes Admin `kubeadm` [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 3. Setup cluster [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 
