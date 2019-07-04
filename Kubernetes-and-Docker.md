@@ -51,8 +51,10 @@ docker exec -it <container name> /bin/bash
 
 Multiple pods running across multiple nodes of the cluster can be exposed as a service. This is an essential building block of microservices. The service manifest has the right labels and selectors to identify and group multiple pods that act as a microservice.
 
+![](https://matthewpalmer.net/kubernetes-app-developer/articles/service-annotated.png)
+Src: https://matthewpalmer.net/kubernetes-app-developer/articles/service-kubernetes-example-tutorial.html
 
-
+## Command Lines
 **Deploy Docker image**
 `kubectl run hello-web --image=gcr.io/${PROJECT_ID}/hello-app:v1 --port 8080`
 
