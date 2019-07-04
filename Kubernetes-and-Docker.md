@@ -1,6 +1,11 @@
 ![](https://dzone.com/storage/temp/10561745-kubernetes-figure3.jpg)
 Src: [https://dzone.com/articles/docker-containers-and-kubernetes-an-architectural](https://dzone.com/articles/docker-containers-and-kubernetes-an-architectural)
 
+# Kubernetes Installation
+1. Install Docker [https://docs.docker.com/install/linux/docker-ce/ubuntu/](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+2. Install Kubernetes Admin `kubeadm` [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+3. Setup cluster [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 
+
 # Docker 
 
 **Build Docker Image**
