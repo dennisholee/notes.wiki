@@ -57,6 +57,7 @@ Src: https://matthewpalmer.net/kubernetes-app-developer/articles/service-kuberne
 ### Namespace
 
 `kubectl get namespaces`
+`kubectl create ns {Namespace name}`
 
 ### Service
 Services in Kubernetes expose their endpoint using a common DNS pattern. It looks like this:
