@@ -54,6 +54,15 @@ Multiple pods running across multiple nodes of the cluster can be exposed as a s
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/service-annotated.png)
 Src: https://matthewpalmer.net/kubernetes-app-developer/articles/service-kubernetes-example-tutorial.html
 
+### Namespace
+
+`kubectl get namespaces`
+
+### Service
+Services in Kubernetes expose their endpoint using a common DNS pattern. It looks like this:
+`<Service Name>.<Namespace Name>.svc.cluster.local`
+
+
 ## Command Lines
 **Deploy Docker image**
 `kubectl run hello-web --image=gcr.io/${PROJECT_ID}/hello-app:v1 --port 8080`
