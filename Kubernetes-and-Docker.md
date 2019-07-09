@@ -56,8 +56,23 @@ Src: https://matthewpalmer.net/kubernetes-app-developer/articles/service-kuberne
 
 ### Namespace
 
-`kubectl get namespaces`
-`kubectl create ns {Namespace name}`
+``kubectl get namespaces``
+``kubectl create ns {Namespace name}``
+
+```
+apiVersion: vl 
+kind: Pod 
+metadata: 
+  name: my-ns-pod 
+  namespace: my-ns 
+  labels: 
+    app: myapp 
+spec : 
+  containers: 
+    name: myapp-container 
+    image: busybox 
+    command: I ' sh ' . ' -c ' , ' echo Hello Kubernetes! 
+```
 
 ### Service
 Services in Kubernetes expose their endpoint using a common DNS pattern. It looks like this:
