@@ -17,7 +17,7 @@ Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-ku
 sudo yum remove docker docker-common docker-selinux docker-engine-selinux docker-engine docker-ce
 
 # Install prerequisite packages
-sudo yum install -y yum-utils device-mapper-persistent-data lvm2
+sudo yum install -y yum-utils device-mapper-persistent-data lvm2 container-selinux
 
 # Add docker community edition repo
 sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
