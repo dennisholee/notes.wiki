@@ -12,7 +12,7 @@ Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-ku
 
 ## Redhat
 
-Copy the below script to `k8-install.sh` and run from `sudo`
+Copy the below script to `docker-install.sh` and run from `sudo`
 
 ```shell
 #!/usr/bin/bash
@@ -33,9 +33,55 @@ yum install docker-ce
 systemctl enable docker.service
 
 # To execute:
-# chmod u+x k8-install.sh
-# sudo ./k8-install.sh
+# chmod u+x docker-install.sh
+# sudo ./docker-install.sh
 ```
+
+Install kubernetes
+
+Src: [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+```
+cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+EOF
+
+# Set SELinux in permissive mode (effectively disabling it)
+setenforce 0
+sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+
+yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+
+systemctl enable --now kubelet
+```
+
+Install kubeadm kubectl and kubelet
+
+```
+cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+EOF
+
+# Set SELinux in permissive mode (effectively disabling it)
+setenforce 0
+sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+
+yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+
+systemctl enable --now kubelet
+```
+
 Src: [https://www.cyberciti.biz/faq/install-use-setup-docker-on-rhel7-centos7-linux/](https://www.cyberciti.biz/faq/install-use-setup-docker-on-rhel7-centos7-linux/)
 
 Note:
