@@ -12,22 +12,40 @@ Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-ku
 
 ## Redhat
 
+Copy the below script to `k8-install.sh` and run from `sudo`
+
 ```shell
+#!/usr/bin/bash
+
 # Remove files
-sudo yum remove docker docker-common docker-selinux docker-engine-selinux docker-engine docker-ce
+yum remove docker docker-common docker-selinux docker-engine-selinux docker-engine docker-ce
 
 # Install prerequisite packages
-sudo yum install -y yum-utils device-mapper-persistent-data lvm2 container-selinux
+yum install -y yum-utils device-mapper-persistent-data lvm2 http://mirror.centos.org/centos/7/extras/x86_64/Packages/container-selinux-2.95-2.el7_6.noarch.rpm
 
 # Add docker community edition repo
-sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 
 # Install docker community edition package
-sudo yum install docker-ce
+yum install docker-ce
 
 # Enable docker service
-sudo systemctl enable docker.service
+systemctl enable docker.service
+
+# To execute:
+# chmod u+x k8-install.sh
+# sudo ./k8-install.sh
 ```
+
+Note:
+Install selinux-container to resolve this error:
+```
+Error: Package: containerd.io-1.2.6-3.3.el7.x86_64 (docker-ce-stable)
+           Requires: container-selinux >= 2:2.74
+Error: Package: 3:docker-ce-18.09.7-3.el7.x86_64 (docker-ce-stable)
+           Requires: container-selinux >= 2.9
+```
+Src: [https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-container-selinux-2-9/45287245](https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-container-selinux-2-9/45287245)
 
 ![](https://vocon-it.com/wp-content/uploads/2018/11/2018-11-30-18_08_28-Minikube-and-Kubeadm-Google-Pr%C3%A4sentationen.png)
 
