@@ -5,9 +5,29 @@ Src: [https://dzone.com/articles/docker-containers-and-kubernetes-an-architectur
 ![](https://vocon-it.com/wp-content/uploads/2018/12/pre-ccm-arch.png)
 Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-kubeadm-kubernetes-series-3/](https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-kubeadm-kubernetes-series-3/)
 
+## Ubuntu
 1. Install Docker [https://docs.docker.com/install/linux/docker-ce/ubuntu/](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
 2. Install Kubernetes Admin `kubeadm` [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 3. Setup cluster [https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 
+
+## Redhat
+
+```shell
+# Remove files
+sudo yum remove docker docker-common docker-selinux docker-engine-selinux docker-engine docker-ce
+
+# Install prerequisite packages
+sudo yum install -y yum-utils device-mapper-persistent-data lvm2
+
+# Add docker community edition repo
+sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+
+# Install docker community edition package
+sudo yum install docker-ce
+
+# Enable docker service
+sudo systemctl enable docker.service
+```
 
 ![](https://vocon-it.com/wp-content/uploads/2018/11/2018-11-30-18_08_28-Minikube-and-Kubeadm-Google-Pr%C3%A4sentationen.png)
 
