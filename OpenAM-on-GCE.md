@@ -84,3 +84,7 @@ Output
     }
 ]
 ```
+
+# Useful Links
+* https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
+* https://www.jsonschemavalidator.net/
