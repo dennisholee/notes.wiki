@@ -52,7 +52,7 @@ connect -i http://openam.local:8080/AM-6.5.2
 
 ## Create Realm
 ```sh
-create Realms --global --body { \"name\" : \"SMEP\", \"active\" : true, \"parentPath\" : \"\/\", \"aliases\" : [\"smep.local\"]  }
+create Realms --global --body "{ \"name\" : \"SMEP\", \"active\" : true, \"parentPath\" : \"\/\", \"aliases\" : [\"smep.local\"]  }"
 ```
 
 To verify
