@@ -243,6 +243,73 @@ http://openam.internal:8080/AM-6.5.2/json/realms/SMEP/selfservice/userRegistrati
 ```
 </details>
 
+**Verify user is created successfully**
+```ssh
+ldapsearch -h openam.internal -p 50389 -D "cn=Directory Manager" -b "dc=openam,dc=forgerock,dc=org" "(uid=*)" -w password
+```
+
+<details>
+  <summary>Output</summary>
+
+```ldap
+dn: uid=demo,ou=people,dc=openam,dc=forgerock,dc=org
+objectclass: iplanet-am-managed-person
+objectclass: inetuser
+objectclass: sunFederationManagerDataStore
+objectclass: sunFMSAML2NameIdentifier
+objectclass: inetorgperson
+objectclass: sunIdentityServerLibertyPPService
+objectclass: devicePrintProfilesContainer
+objectclass: iplanet-am-user-service
+objectclass: iPlanetPreferences
+objectclass: pushDeviceProfilesContainer
+objectclass: forgerock-am-dashboard-service
+objectclass: organizationalperson
+objectclass: top
+objectclass: kbaInfoContainer
+objectclass: person
+objectclass: sunAMAuthAccountLockout
+objectclass: oathDeviceProfilesContainer
+objectclass: webauthnDeviceProfilesContainer
+objectclass: iplanet-am-auth-configuration-service
+cn: demo
+inetuserstatus: Active
+sn: demo
+uid: demo
+userpassword:: e1NTSEE1MTJ9YzVZY2FuZlVNb09WSTcwa29vV2ZBNHhGaXhLVmRJZDFmNGxZVU4
+ za1JDS1Vvc2JqVlppVG1tVkg4YnI5NmFPdTB5L0g0bW94dWE5bGNvODFpVmZRSXI5dndVZVl2WEc3
+
+dn: uid=dennislee,ou=people,dc=openam,dc=forgerock,dc=org
+objectclass: iplanet-am-managed-person
+objectclass: inetuser
+objectclass: sunFederationManagerDataStore
+objectclass: sunFMSAML2NameIdentifier
+objectclass: inetorgperson
+objectclass: sunIdentityServerLibertyPPService
+objectclass: devicePrintProfilesContainer
+objectclass: iplanet-am-user-service
+objectclass: iPlanetPreferences
+objectclass: pushDeviceProfilesContainer
+objectclass: forgerock-am-dashboard-service
+objectclass: organizationalperson
+objectclass: top
+objectclass: kbaInfoContainer
+objectclass: person
+objectclass: sunAMAuthAccountLockout
+objectclass: oathDeviceProfilesContainer
+objectclass: webauthnDeviceProfilesContainer
+objectclass: iplanet-am-auth-configuration-service
+cn: dennislee
+givenName: Dennis Lee
+inetuserstatus: Active
+mail: dennislee@example.com
+sn: User
+uid: dennislee
+userpassword:: e1NTSEE1MTJ9U1lUSjdZMmxFNFdTVHVDQTF5aHN6Wkdva3kraFlaSUxwcEFsSjJ
+ 6RmkrM3FqcnZkWklVc0dSKzRuQnNEOEpDWmlZUC8waDNRTFdSdUx6TTBYS0lsR3p2Rjc1K3hUcVhW
+```
+</details>
+
 ## Get OpenDJ Configuration
 
 ```sh
@@ -465,6 +532,8 @@ query OpenDJ --realm SMEP --filter true
 ]
 ```
 </details>
+
+
 
 # Useful Links
 * https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
