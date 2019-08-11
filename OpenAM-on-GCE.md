@@ -50,7 +50,7 @@ connect -i http://openam.local:8080/AM-6.5.2
 
 # Configuration
 
-**Create Realm**
+## Create Realm
 ```sh
 create Realms --global --body { \"name\" : \"SMEP\", \"active\" : true, \"parentPath\" : \"\/\", \"aliases\" : [\"smep.local\"]  }
 ```
@@ -59,7 +59,10 @@ To verify
 ```sh
 query Realms --global
 ```
-Output
+
+<details>
+  <summary>Output</summary>
+
 ```
 ===> [
     {
@@ -84,6 +87,11 @@ Output
     }
 ]
 ```
+</details>
+
+## User Self Service
+
+[https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice](https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice)
 
 # Useful Links
 * https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
