@@ -197,6 +197,51 @@ create UserSelfService --realm SMEP --body "{ \"generalConfig\" : {  \"signingSe
 ```
 </details>
 
+### Register new user
+
+```sh
+curl \
+--header "Accept-API-Version: resource=1.0, protocol=1.0" \
+http://openam.internal:8080/AM-6.5.2/json/realms/SMEP/selfservice/userRegistration
+```
+
+<details>
+  <summary>Output</summary>
+
+```
+{"type":"userDetails","tag":"initial","requirements":{"$schema":"http://json-schema.org/draft-04/schema#","description":"New user details","type":"object","required":["user"],"properties":{"user":{"description":"User details","type":"object"}}}}
+```
+</details>
+
+
+```sh
+curl \
+--header "Accept-API-Version: resource=1.0, protocol=1.0" \
+--request POST \
+--header "Content-Type: application/json" \
+--data \
+'{
+    "input": {
+       "user": {
+         "username": "dennislee",
+         "givenName": "Dennis Lee",
+         "sn": "User",
+         "mail":"dennislee@example.com",
+         "userPassword": "forgerock",
+         "inetUserStatus": "Active"
+       }
+    }
+}' \
+http://openam.internal:8080/AM-6.5.2/json/realms/SMEP/selfservice/userRegistration?_action=submitRequirements
+```
+
+<details>
+  <summary>Output</summary>
+
+```
+{"type":"activityAuditStage","tag":"end","status":{"success":true},"additions":{}}
+```
+</details>
 
 # Useful Links
 * https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
