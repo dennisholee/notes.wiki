@@ -93,6 +93,111 @@ query Realms --global
 
 [https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice](https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice)
 
+```sh
+create UserSelfService --realm SMEP --body "{ \"generalConfig\" : { \"signingSecretKeyAlias\" : \"selfservicesigntest\", \"encryptionKeyPairAlias\" : \"selfserviceenctest\" } }"
+```
+
+<details>
+  <summary>Output</summary>
+
+```
+===> {
+    "generalConfig": {
+        "encryptionKeyPairAlias": "selfserviceenctest",
+        "signingSecretKeyAlias": "selfservicesigntest",
+        "captchaVerificationUrl": "https://www.google.com/recaptcha/api/siteverify",
+        "kbaQuestions": [
+            "4|en|What is your mother's maiden name?",
+            "3|en|What was the name of your childhood pet?",
+            "2|en|What was the model of your first car?",
+            "1|en|What is the name of your favourite restaurant?"
+        ],
+        "minimumAnswersToDefine": 1,
+        "minimumAnswersToVerify": 1,
+        "validQueryAttributes": [
+            "uid",
+            "mail",
+            "givenName",
+            "sn"
+        ]
+    },
+    "userRegistration": {
+        "userRegistrationEnabled": false,
+        "userRegistrationCaptchaEnabled": false,
+        "userRegistrationEmailVerificationEnabled": true,
+        "userRegistrationEmailVerificationFirstEnabled": false,
+        "userRegistrationKbaEnabled": false,
+        "userRegistrationTokenTTL": 300,
+        "userRegistrationEmailSubject": [
+            "en|Registration email"
+        ],
+        "userRegistrationEmailBody": [
+            "en|<h2>Click on this <a href=\"%link%\">link</a> to register.</h2>"
+        ],
+        "userRegistrationValidUserAttributes": [
+            "userPassword",
+            "mail",
+            "kbaInfo",
+            "givenName",
+            "inetUserStatus",
+            "sn",
+            "username"
+        ],
+        "userRegisteredDestination": "default"
+    },
+    "forgottenPassword": {
+        "forgottenPasswordEnabled": false,
+        "forgottenPasswordCaptchaEnabled": false,
+        "forgottenPasswordEmailVerificationEnabled": true,
+        "forgottenPasswordKbaEnabled": false,
+        "numberOfAttemptsEnforced": false,
+        "numberOfAllowedAttempts": 1,
+        "forgottenPasswordTokenTTL": 300,
+        "forgottenPasswordEmailSubject": [
+            "en|Forgotten password email"
+        ],
+        "forgottenPasswordEmailBody": [
+            "en|<h2>Click on this <a href=\"%link%\">link</a> to reset your password.</h2>"
+        ]
+    },
+    "forgottenUsername": {
+        "forgottenUsernameEnabled": false,
+        "forgottenUsernameCaptchaEnabled": false,
+        "forgottenUsernameKbaEnabled": false,
+        "forgottenUsernameEmailUsernameEnabled": true,
+        "forgottenUsernameShowUsernameEnabled": false,
+        "forgottenUsernameTokenTTL": 300,
+        "forgottenUsernameEmailSubject": [
+            "en|Forgotten username email"
+        ],
+        "forgottenUsernameEmailBody": [
+            "en|<h2>Your username is <span style=\"color:blue\">%username%</span>.</h2>"
+        ]
+    },
+    "profileManagement": {
+        "profileProtectedUserAttributes": [
+            
+        ]
+    },
+    "advancedConfig": {
+        "userRegistrationConfirmationUrl": "http://openam.internal:8080/AM-6.5.2/XUI/?realm=${realm}#register/",
+        "forgottenPasswordConfirmationUrl": "http://openam.internal:8080/AM-6.5.2/XUI/?realm=${realm}#passwordReset/",
+        "userRegistrationServiceConfigClass": "org.forgerock.openam.selfservice.config.flows.UserRegistrationConfigProvider",
+        "forgottenPasswordServiceConfigClass": "org.forgerock.openam.selfservice.config.flows.ForgottenPasswordConfigProvider",
+        "forgottenUsernameServiceConfigClass": "org.forgerock.openam.selfservice.config.flows.ForgottenUsernameConfigProvider"
+    },
+    "_rev": "-787143176",
+    "_type": {
+        "_id": "selfService",
+        "name": "User Self-Service",
+        "collection": false
+    },
+    "_id": ""
+}
+```
+</details>
+
+
 # Useful Links
 * https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
 * https://www.jsonschemavalidator.net/
