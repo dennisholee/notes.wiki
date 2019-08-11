@@ -94,7 +94,7 @@ query Realms --global
 [https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice](https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice)
 
 ```sh
-create UserSelfService --realm SMEP --body "{ \"generalConfig\" : { \"signingSecretKeyAlias\" : \"selfservicesigntest\", \"encryptionKeyPairAlias\" : \"selfserviceenctest\" } }"
+create UserSelfService --realm SMEP --body "{ \"generalConfig\" : {  \"signingSecretKeyAlias\" : \"selfservicesigntest\", \"encryptionKeyPairAlias\" : \"selfserviceenctest\"  }, \"userRegistration\" : { \"userRegistrationEnabled\" : true, \"userRegisteredDestination\" : \"default\", \"userRegistrationEmailVerificationEnabled\" : false } }"
 ```
 
 <details>
@@ -122,9 +122,9 @@ create UserSelfService --realm SMEP --body "{ \"generalConfig\" : { \"signingSec
         ]
     },
     "userRegistration": {
-        "userRegistrationEnabled": false,
+        "userRegistrationEnabled": true,
         "userRegistrationCaptchaEnabled": false,
-        "userRegistrationEmailVerificationEnabled": true,
+        "userRegistrationEmailVerificationEnabled": false,
         "userRegistrationEmailVerificationFirstEnabled": false,
         "userRegistrationKbaEnabled": false,
         "userRegistrationTokenTTL": 300,
@@ -186,7 +186,7 @@ create UserSelfService --realm SMEP --body "{ \"generalConfig\" : { \"signingSec
         "forgottenPasswordServiceConfigClass": "org.forgerock.openam.selfservice.config.flows.ForgottenPasswordConfigProvider",
         "forgottenUsernameServiceConfigClass": "org.forgerock.openam.selfservice.config.flows.ForgottenUsernameConfigProvider"
     },
-    "_rev": "-787143176",
+    "_rev": "-787143084",
     "_type": {
         "_id": "selfService",
         "name": "User Self-Service",
