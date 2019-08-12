@@ -533,8 +533,76 @@ query OpenDJ --realm SMEP --filter true
 ```
 </details>
 
+## Register OAuth2 Client
 
+[https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-oauth2clients-realm-ops-create](https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-oauth2clients-realm-ops-create)
+
+```bash
+create OAuth2Clients --realm SMEP --id id --body "..."
+```
+Replace to body content with the following extract (escaped characters needed):
+<details>
+  <summary>Body content</summary>
+
+```json
+{
+  "coreOAuth2ClientConfig" : {
+    "userpassword" : "",
+    "redirectionUris": {
+      "inherited" : true,
+      "value": []
+    },
+    "status": {
+      "inherited" : true,
+      "value": "true"
+    },
+    "refreshTokenLifetime": {
+      "inherited" : true,
+      "value": 1800,
+    },
+    "clientType" : {
+      "inherited" : true,
+      "value" : "Confidential"
+    },
+    "scopes" : {
+      "inherited" : true,
+      "value" : ["profile", "OIDC"]
+    }
+  },
+  "advancedOAuth2ClientConfig" : {
+    "tokenEndpointAuthMethod" : {
+      "inherited" : true,
+      "value" : ""
+    },
+    "grantTypes": {
+      "inherited" : true,
+      "value" : ["AUTHORIZATION_CODE", ""]
+    },
+    "responseTypes": {
+      "inherited" : true,
+      "value" : ["", ""]
+    } 
+  },
+  "signEncOAuth2ClientConfig": {
+    "tokenEndpointAuthSigningAlgorithm": {
+      "inherited" : true,
+      "value" : ""
+    },
+    "userinfoResponseFormat": {
+      "inherited" : true,
+      "value" : ""
+    },
+    "clientJwtPublicKey": {
+      "inherited" : true,
+      "value" : ""
+    }
+  }
+    
+}
+```
+</details>
 
 # Useful Links
 * https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
 * https://www.jsonschemavalidator.net/
+* https://www.freeformatter.com/json-escape.html
