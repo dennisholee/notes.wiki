@@ -181,6 +181,9 @@ kubectl get pods
 
 # Open shell to specified container 
 kubectl exec -t -i {container} bash
+
+# Examples
+kubectl exec -ti busybox -- nslookup {service_name}
 ```
 
 ## Horizontal Pod Auto-scaling
