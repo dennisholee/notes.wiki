@@ -174,6 +174,15 @@ Services in Kubernetes expose their endpoint using a common DNS pattern. It look
 **Delete deployment**
 `kubectl delete deployment {deployment_name}`
 
+**To get a Shell in a Container**
+```
+# Get list of pods to connect to
+kubectl get pods
+
+# Open shell to specified container 
+kubectl exec -t -i {container} bash
+```
+
 ## Horizontal Pod Auto-scaling
 Sample configuration script
 [https://cloud.google.com/kubernetes-engine/docs/tutorials/external-metrics-autoscaling](https://cloud.google.com/kubernetes-engine/docs/tutorials/external-metrics-autoscaling)
