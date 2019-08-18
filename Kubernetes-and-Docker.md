@@ -105,7 +105,16 @@ Src: [https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-co
   * cgroups
 
 **Build Docker Image**
-`docker build -t .`
+```
+docker build -t .
+```
+
+**Build Docker Image and publish to Google Container Registry**
+```
+gcloud auth configure-docker
+docker build -t gcr.io/{project}/{image_name} .
+docker push asia.gcr.io/{project}/{image_name}
+```
 
 **List Docker images**
 `docker images`
