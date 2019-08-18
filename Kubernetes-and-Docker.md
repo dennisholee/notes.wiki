@@ -171,6 +171,13 @@ Services in Kubernetes expose their endpoint using a common DNS pattern. It look
 **Docker instance**
 `kubectl get pods`
 
+### Deployments
+
+**Edit deployment**
+```
+kubectl edit deployment {deployment_name} -n {namespace}
+```
+
 **Delete deployment**
 `kubectl delete deployment {deployment_name}`
 
