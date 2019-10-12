@@ -9,8 +9,6 @@ SELECT *
 FROM `bigquery-samples.airline_ontime_data.__TABLES__`
 ```
 
-
-
 # Access Control
 Three types of resources
 1. organisations
@@ -43,6 +41,8 @@ bq show {dataset}.{table}
 ```
 
 ## Loading data
+> **_NOTE:_**
+Currently, you can load data into BigQuery only from Cloud Storage or a readable data source (such as your local machine).
 ```
 bq load --autodetect {dataset}.{table} gs://{bucket_name}/{data_file}
 bq load --autodetect --time_partitioning_type DAY {dataset}.{table} gs://{bucket_name}/{data_file}
