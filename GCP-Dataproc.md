@@ -1,7 +1,6 @@
 # Web portals
 
 * Hadoop cluster `http://{MASTER_VM_IP}:8088`
-
 * Hadoop Administration interface `http://{MASTER_VM_IP}:9870`
 
 # Command Lines
@@ -66,3 +65,6 @@ gcloud compute firewall-rules create {FIREWALL_RULE_NAME} --direction ingress --
 ```
 gcloud compute firewall-rules describe {FIREWALL_RULE_NAME}
 ```
+
+# Useful Links
+* [https://www.inovex.de/blog/findings-in-running-google-dataproc/](https://www.inovex.de/blog/findings-in-running-google-dataproc/)
