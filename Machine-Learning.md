@@ -64,6 +64,11 @@ Notes
 |---------------------------------------|---------|
 |LinearRegression vs LogisticRegression |         |
 
+# Classification
+
+## Confusion Matrix
+
+
 # Big Query with SciKit Learn
 
 Import the BigQuery library to Anaconda
