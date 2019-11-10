@@ -1,3 +1,31 @@
+# GCP Services
+
+List services along with status
+```sh
+gcloud services list --available --format 'table(config.name,config.title,state)' 
+```
+<details>
+  <summary></summary>
+  <pre>
+gcloud services list --available --format 'table(config.name,config.title,state)' | head
+NAME                                                  TITLE                                               STATE
+abusiveexperiencereport.googleapis.com                Abusive Experience Report API                       DISABLED
+acceleratedmobilepageurl.googleapis.com               Accelerated Mobile Pages (AMP) URL API              DISABLED
+accessapproval.googleapis.com                         Access Approval API                                 DISABLED
+accesscontextmanager.googleapis.com                   Access Context Manager API                          DISABLED
+actions.googleapis.com                                Actions API                                         DISABLED
+adexchangebuyer-json.googleapis.com                   Ad Exchange Buyer API                               DISABLED
+adexchangebuyer.googleapis.com                        Ad Exchange Buyer API II                            DISABLED
+adexchangeseller.googleapis.com                       Ad Exchange Seller API                              DISABLED
+adexperiencereport.googleapis.com                     Ad Experience Report API                            DISABLED
+  </pre>
+</details>
+
+Enable services
+```sh
+gcloud services enable {config.name}
+```
+
 # Computing
 ![](https://github.com/dennisholee/notes/blob/master/Compute%20Options.png)
 
