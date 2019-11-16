@@ -783,6 +783,12 @@ External Masters:
 gcloud sql instances create myinstance --database-version POSTGRES_9_6 --zone asia-east2-a --cpu=2 --memory=7680MiB
 ```
 
+### External Application Connectivity
+
+Register application's IP address in the authorized networks.
+![https://github.com/dennisholee/notes/blob/master/External%20APP%20Cloud%20SQL.png](https://github.com/dennisholee/notes/blob/master/External%20APP%20Cloud%20SQL.png)
+
+
 
 ## Cloud DataStore
 
