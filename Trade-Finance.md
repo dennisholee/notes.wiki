@@ -60,3 +60,5 @@ A bond to cover any advance an exporter may receive from its customer. Usually t
 to buy materials to get prepared for a job. 
 
 ![](https://miro.medium.com/max/7915/1*yQywJXflQpxH4D5Ml6IooQ.png)
+
+[https://www.ledgerinsights.com/blockchain-trade-finance-voltron-hsbc-letter-of-credit/](https://www.ledgerinsights.com/blockchain-trade-finance-voltron-hsbc-letter-of-credit/)
