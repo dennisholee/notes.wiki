@@ -1,3 +1,5 @@
+[https://101blockchains.com/trade-finance-blockchain/](https://101blockchains.com/trade-finance-blockchain/)
+
 
 Src: [https://sbci.gov.ie/wp-content/uploads/2015/03/TradeFinanceProducts.pdf](https://sbci.gov.ie/wp-content/uploads/2015/03/TradeFinanceProducts.pdf)
 ## Letter of Credit
