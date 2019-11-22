@@ -58,3 +58,5 @@ receive financial compensation.
 ## Advance Payment/Advance Payment Bonds
 A bond to cover any advance an exporter may receive from its customer. Usually the advance is used
 to buy materials to get prepared for a job. 
+
+![](https://miro.medium.com/max/7915/1*yQywJXflQpxH4D5Ml6IooQ.png)
