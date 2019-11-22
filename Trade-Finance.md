@@ -64,3 +64,6 @@ to buy materials to get prepared for a job.
 [https://www.ledgerinsights.com/blockchain-trade-finance-voltron-hsbc-letter-of-credit/](https://www.ledgerinsights.com/blockchain-trade-finance-voltron-hsbc-letter-of-credit/)
 
 ![](https://miro.medium.com/max/960/1*qQlo_UvfJTKFKhYm8LmLcg.png)
+
+Src: [https://medium.com/@dynamicdhiraj/trade-finance-i-e-5251f9f8be6a](https://medium.com/@dynamicdhiraj/trade-finance-i-e-5251f9f8be6a)
+Trade Finance i.e. lending and issuance of Letter of credit(Loc) accounts for approximately 10–20% of the 18.2 trillion$ cross-border trade. The remaining 80–90% of the cross-border trade is settled through open account terms meaning that the importer receives the shipment before paying the exporter.
