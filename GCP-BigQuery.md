@@ -320,12 +320,12 @@ FROM person_20010924, person_20010925
 
 # Data Warehouse migration
 [https://cloud.google.com/solutions/migration/dw2bq/dw-bq-migration-overview](https://cloud.google.com/solutions/migration/dw2bq/dw-bq-migration-overview)
-> Offload migration
+> ## Offload migration
 > A migration strategy that aims either to get the use case working for the end user in the new environment as > > quickly as possible, or to take advantage of extra capacity available in the new environment. Use cases are > > offloaded by doing the following:
 > Copying and then synchronizing the schema and data from the legacy data warehouse.
 > Migrating the downstream scripts, procedures, and business applications.
 > Migration offloading can increase the complexity and work involved in migrating data pipelines.
-
-> Full migration
+>
+> ## Full migration
 > A migration approach like an offload migration, but instead of copying and then synchronizing the schema and 
 > data, you configure the migration to ingest data directly into the new cloud data warehouse from the upstream > source systems. In other words, the data pipelines required for the use case are also migrated.
