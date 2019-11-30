@@ -9,6 +9,17 @@ SELECT *
 FROM `bigquery-samples.airline_ontime_data.__TABLES__`
 ```
 
+## Analytical Functions
+[https://cloud.google.com/bigquery/docs/reference/standard-sql/analytic-function-concepts](https://cloud.google.com/bigquery/docs/reference/standard-sql/analytic-function-concepts)
+```
+analytic_function_name ( [ argument_list ] )
+  OVER (
+    [ PARTITION BY partition_expression_list ]
+    [ ORDER BY expression [{ ASC | DESC }] [, ...] ]
+    [ window_frame_clause ]
+  )
+```
+
 # Access Control
 Three types of resources
 1. organisations
