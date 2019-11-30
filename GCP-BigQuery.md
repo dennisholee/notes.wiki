@@ -331,3 +331,6 @@ FROM person_20010924, person_20010925
 > ## Full migration
 > A migration approach like an offload migration, but instead of copying and then synchronizing the schema and 
 > data, you configure the migration to ingest data directly into the new cloud data warehouse from the upstream > source systems. In other words, the data pipelines required for the use case are also migrated.
+> 
+> [https://cloud.google.com/solutions/migration/dw2bq/dw-bq-migration-overview](https://cloud.google.com/solutions/migration/dw2bq/dw-bq-migration-overview)
+> ![](https://cloud.google.com/solutions/images/dw-bq-migration-overview-iteration.svg)
