@@ -20,11 +20,27 @@ analytic_function_name ( [ argument_list ] )
   )
 ```
 
+## Performance Optimization
+[https://cloud.google.com/bigquery/docs/best-practices-performance-patterns](https://cloud.google.com/bigquery/docs/best-practices-performance-patterns)
+
+### Miscellaneous SQL Examples
+```sql
+# User defined function
+create temp function celcius2fahrenheit(x FLOAT64) as ((x-32)*5/9);
+select postal_code, celcius2fahrenheit(avg_of__daily_min_temperature_air_f) as min_temp
+from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`;
+
+```
+
 # Access Control
 Three types of resources
 1. organisations
 2. projects
 3. datasets
+
+## Authorized views
+
+
 
 # Command Lines
 ## Create data set and table
