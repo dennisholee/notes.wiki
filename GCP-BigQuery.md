@@ -24,6 +24,13 @@ analytic_function_name ( [ argument_list ] )
 [https://cloud.google.com/bigquery/docs/best-practices-performance-patterns](https://cloud.google.com/bigquery/docs/best-practices-performance-patterns)
 
 ### Miscellaneous SQL Examples
+
+1. Create dataset in local project
+```
+bq mk pub_weather_data_samples
+```
+
+2. Copy public table to local project
 ```sql
 # User defined function
 create temp function celcius2fahrenheit(x FLOAT64) as ((x-32)*5/9);
