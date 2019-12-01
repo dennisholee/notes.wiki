@@ -46,7 +46,7 @@ select postal_code, celcius2fahrenheit(avg_of__daily_min_temperature_air_f) as m
 from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`;
 ```
 
-<img src="https://github.com/dennisholee/notes/blob/master/bigquery-destinationtable.png" width="150">
+<img src="https://github.com/dennisholee/notes/blob/master/bigquery-destinationtable.png" width="150" />
 
 3. Create a second dataset
 
@@ -65,6 +65,8 @@ select postal_code, min_temp
 from `playground-s-11-60d131.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`
 where postal_code like 'A%';
 ```
+
+<img src="https://github.com/dennisholee/notes/blob/master/bigquery-createview.png" width="150" />
 
 
 
