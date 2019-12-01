@@ -25,21 +25,6 @@ analytic_function_name ( [ argument_list ] )
 
 ### Miscellaneous SQL Examples
 
-1. Create dataset in local project
-```
-bq mk pub_weather_data_samples
-```
-
-2. Copy public table to local project
-```sql
-# User defined function
-create temp function celcius2fahrenheit(x FLOAT64) as ((x-32)*5/9);
-select postal_code, celcius2fahrenheit(avg_of__daily_min_temperature_air_f) as min_temp
-from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`;
-```
-
-<img src="https://github.com/dennisholee/notes/blob/master/bigquery-destinationtable.png" width="150">
-
 # Access Control
 Three types of resources
 1. organisations
@@ -47,6 +32,39 @@ Three types of resources
 3. datasets
 
 ## Authorized views
+
+1. Create dataset in local project
+```
+bq mk pub_weather_data_samples
+```
+
+2. Construct the new sql and save result to destination table
+```sql
+# User defined function to create a new query
+create temp function celcius2fahrenheit(x FLOAT64) as ((x-32)*5/9);
+select postal_code, celcius2fahrenheit(avg_of__daily_min_temperature_air_f) as min_temp
+from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`;
+```
+
+<img src="https://github.com/dennisholee/notes/blob/master/bigquery-destinationtable.png" width="150">
+
+3. Create a second dataset
+
+[https://cloud.google.com/bigquery/docs/authorized-views](https://cloud.google.com/bigquery/docs/authorized-views)
+> When you create the view, it must be created in a dataset separate from the source data queried by the view. 
+> Because you can assign access controls only at the dataset level, if the view is created in the same dataset 
+> as the source data, your users would have access to both the view and the data.
+
+```sh
+bq mk pri_weather_data_samples
+```
+
+4. Create a view
+```sql
+select postal_code, min_temp
+from `playground-s-11-60d131.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`
+where postal_code like 'A%';
+```
 
 
 
