@@ -36,8 +36,9 @@ bq mk pub_weather_data_samples
 create temp function celcius2fahrenheit(x FLOAT64) as ((x-32)*5/9);
 select postal_code, celcius2fahrenheit(avg_of__daily_min_temperature_air_f) as min_temp
 from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`;
-
 ```
+
+<img src="https://github.com/dennisholee/notes/blob/master/bigquery-destinationtable.png" width="150">
 
 # Access Control
 Three types of resources
