@@ -70,7 +70,7 @@ from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britai
 bq mk pri_weather_data_samples
 ```
 
-4. Create a view
+4. Create a view in the new dataset
 ```sql
 select postal_code, min_temp
 from `playground-s-11-60d131.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`
@@ -79,7 +79,7 @@ where postal_code like 'A%';
 
 <img src="https://github.com/dennisholee/notes/blob/master/bigquery-createview.png" width="150" />
 
-
+5. Update IAM setting for the dataset thereby add access control to the view contained within.
 
 # Command Lines
 ## Create data set and table
