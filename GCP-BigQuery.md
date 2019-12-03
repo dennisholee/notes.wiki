@@ -9,9 +9,10 @@ SELECT *
 FROM `bigquery-samples.airline_ontime_data.__TABLES__`
 ```
 
-COUNT(DISTINCT <expr>) is exact and scalable, providing the accuracy of 
-EXACT_COUNT_DISTINCT without its limitations
-SELECT COUNT(*) FROM x GROUP BY
+## Count distinct options
+* COUNT(DISTINCT <expr>)  -  statistical approximation and is not guaranteed to be exact
+* COUNT(DISTINCT <expr>, n) - forces BigQuery to return an exact count for any number at or below that threshold n
+* EXACT_COUNT_DISTINCT - returns the exact quantities
 
 ## Analytical Functions
 [https://cloud.google.com/bigquery/docs/reference/standard-sql/analytic-function-concepts](https://cloud.google.com/bigquery/docs/reference/standard-sql/analytic-function-concepts)
