@@ -2,6 +2,25 @@
 
 [Google Cloud Public Datasets](https://cloud.google.com/public-datasets/)
 
+## Arrays
+```sql
+select * from unnest(['a', 'b', 'c'])
+```
+| Row | f0_ |
+|-----|-----|
+| 1   | a   |
+| 2   | b   |
+| 3   | c   |
+
+```sql
+select ['a', 'b', 'c'];
+```
+| Row | f0_ |
+|-----|-----|
+| 1   | a   |
+|     | b   |
+|     | c   |
+
 ## Metadata queries
 ### List tables in a given dataset
 ```
