@@ -75,6 +75,8 @@ where postal_code like 'A%';
 ```
 bq mk {dataset}
 bq mk {dataset}.{table}
+
+bq mk --location asia-east2 --dataset --default_table_expiration 7200 --default_partition_expiration 3600 pub_weather_data_samples
 ```
 
 ## Delete data set and table
