@@ -39,6 +39,8 @@ bq mk pub_weather_data_samples
 ```
 
 2. Construct the new sql and save result to destination table
+Console
+
 ```sql
 # User defined function to create a new query
 create temp function celcius2fahrenheit(x FLOAT64) as ((x-32)*5/9);
@@ -47,6 +49,15 @@ from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britai
 ```
 
 <img src="https://github.com/dennisholee/notes/blob/master/bigquery-destinationtable.png" width="150" />
+
+CLI
+```bash
+bq --location=us query \
+--destination_table playground-s-11-ed0924:pub_weather_data_samples_us.sample_climatology_great_britain_postalcode_daily_january \
+--use_legacy_sql=false 'create temp function celcius2fahrenheit(x FLOAT64) as ((x-32)*5/9);
+select postal_code, celcius2fahrenheit(avg_of__daily_min_temperature_air_f) as min_temp
+from `weathersource-com.pub_weather_data_samples.sample_climatology_great_britain_postalcode_daily_january`;'
+```
 
 3. Create a second dataset
 
