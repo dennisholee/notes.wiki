@@ -92,9 +92,12 @@ bq update --schema name:STRING {dataset}.{table}
 ```
 
 ## Describe table
-```
+```bash
 bq show --schema {dataset}.{table}
 bq show {dataset}.{table}
+
+bq show --format prettyjson weathersource-com:pub_weather_data_samples
+# Useful for finding location for copying data to a different place.
 ```
 
 ## Loading data
