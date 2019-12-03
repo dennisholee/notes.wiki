@@ -689,6 +689,29 @@ gcloud sql database create my-database --instance my-instance
 gcloud sql users set-password root --host=% --instance={INSTANCE_NAME} --prompt-for-password
 `
 
+### Export Database
+[https://cloud.google.com/sql/docs/mysql/import-export/creating-sqldump-csv#std](https://cloud.google.com/sql/docs/mysql/import-export/creating-sqldump-csv#std)
+```bash
+mysqldump 
+--databases [DATABASE_NAME] \
+-h [INSTANCE_IP] \
+-u [USERNAME] -p \
+--hex-blob \ # Export binary
+--skip-triggers \ # Ignore trigger
+--single-transaction 
+--set-gtid-purged=OFF \ # Global transaction ID 
+--ignore-table [VIEW_NAME1] [...] \
+--default-character-set=utf8mb4 > [SQL_FILE].sql
+```
+
+[https://www.slideshare.net/MyDBOPS/mysql-gtid-concepts-implementation-and-troubleshooting](https://www.slideshare.net/MyDBOPS/mysql-gtid-concepts-implementation-and-troubleshooting)
+
+Global Transaction Identifier (GTID) is a unique identified created for each transaction committed on the server. This identifier is unique not only to the server on which it originated but is unique across all servers in a given replication cluster.
+
+GTID = Server_uuid:transaction_id
+
+
+
 ### Import SQL Files to Cloud SQL
 ```
 # Create bucket and update SQL file
@@ -775,6 +798,13 @@ External Replicas:
 
 External Masters:
 
+### Requirements for point-in-time recovery
+
+[https://cloud.google.com/sql/docs/mysql/backup-recovery/restore](https://cloud.google.com/sql/docs/mysql/backup-recovery/restore)
+
+> To perform a point-in-time recovery, your source instance must have Automate backups and 
+> Enable binary logging selected. In addition, your instance must have a backup that was taken 
+> before the event you want to recover from, as well as continuous binary logs from the time that backup was taken.
 
 ### PostgresSQL
 
