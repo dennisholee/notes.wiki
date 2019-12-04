@@ -15,6 +15,20 @@ Src: [https://cloud.google.com/bigtable/docs/schema-design](https://cloud.google
 
 <img src="https://github.com/dennisholee/notes/blob/master/bigtable-design.png" width="400"></img>
 
+# Command Lines
+
+```bash
+cbt createinstance instance "instance" instance-c1 asia-east2-a 1 HDD
+```
+
+Define `cbt` default settings
+```bash
+# ~/.cbtrc
+project = playground-s-11-d40072
+instance = instance
+```
+
+
 ## Monitoring
 
 [https://cloud.google.com/bigtable/docs/monitoring-instance#disk](https://cloud.google.com/bigtable/docs/monitoring-instance#disk)
