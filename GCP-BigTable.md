@@ -1,6 +1,6 @@
 * Originally used by Google for web search index.
 
-![](https://dpzbhybb2pdcj.cloudfront.net/geewax2/Figures/07fig04_alt.jpg)
+<img src="https://github.com/dennisholee/notes/blob/master/bigtable-design.png" width="400" />
 
 ## Monitoring
 
