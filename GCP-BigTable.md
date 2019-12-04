@@ -1,5 +1,15 @@
 * Originally used by Google for web search index.
 
+Src: [https://cloud.google.com/bigtable/docs/schema-design](https://cloud.google.com/bigtable/docs/schema-design)
+> * Each table has only one index, the row key.
+> * Rows are sorted lexicographically by row key
+> * Columns are grouped by column family and sorted in lexicographic order within the column family.
+> * All operations are atomic at the row level.
+> * Ideally, both reads and writes should be distributed evenly
+> * Related entities should be stored in adjacent rows
+> * Cloud Bigtable tables are sparse
+> * It's better to have a few large tables than many small tables.
+
 <img src="https://github.com/dennisholee/notes/blob/master/bigtable-instanceclusters.jpg" width="400"></img>
 
 
