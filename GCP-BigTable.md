@@ -28,6 +28,19 @@ project = playground-s-11-d40072
 instance = instance
 ```
 
+Create table `cbt createtable <table_name>`
+
+Create family `cbt createfamily <table_name> <column_family>`
+
+Add row `cbt set <table_name> <row_identifier> <column_family>:<column_name>=<value>`
+
+List tables `cbt ls`
+
+List table's family `cbt ls tbl`
+
+
+
+
 
 ## Monitoring
 
