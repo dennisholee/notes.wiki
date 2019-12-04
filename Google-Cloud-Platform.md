@@ -673,6 +673,8 @@ Make sure the logging bucket exists and defined in the CLI argument.
 ## Cloud SQL
 ![](https://github.com/dennisholee/notes/blob/master/Choosing%20Cloud%20SQL.png)
 
+To enable Cloud SQL API `gcloud services enable sqladmin.googleapis.com`
+
 ### Create SQL instance
 ```
 gcloud sql instances create my-instance --tier db-f1-micro --region east-asia2
@@ -839,6 +841,14 @@ indexes:
 `
 gcloud datastore indexes create index.yaml
 `
+
+# Data Storage Matrix
+
+|              | Cloud Storage | Cloud SQL | Spanner | Datastore | BigTable | BigQuery |
+|--------------|---------------|-----------|---------|-----------|----------|----------|
+| Backup       |               | Scheduled Job or on Demand | Avro or CSV to Cloud Storage | Self managed via scripts and schedule job | | |
+| Transfer     | GSUtil for on prem. Storage Transfer Service for online. | Dataflow | 
+| 
 
 # IAM 
 ![](https://github.com/dennisholee/notes/blob/master/sa-flowchart.png)
