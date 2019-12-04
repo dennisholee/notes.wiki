@@ -1,6 +1,9 @@
 * Originally used by Google for web search index.
 
-<img src="https://github.com/dennisholee/notes/blob/master/bigtable-design.png" width="400" />
+<img src="https://github.com/dennisholee/notes/blob/master/bigtable-instanceclusters.jpg" width="400"></img>
+
+
+<img src="https://github.com/dennisholee/notes/blob/master/bigtable-design.png" width="400"></img>
 
 ## Monitoring
 
