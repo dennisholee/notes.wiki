@@ -846,7 +846,7 @@ gcloud datastore indexes create index.yaml
 
 |              | Cloud Storage | Cloud SQL | Spanner | Datastore | BigTable | BigQuery |
 |--------------|---------------|-----------|---------|-----------|----------|----------|
-| Backup       |               | Scheduled Job or on Demand | Avro or CSV to Cloud Storage | Self managed via scripts and schedule job | | |
+| Backup       |               | Scheduled Job or on Demand | Avro or CSV to Cloud Storage | Self managed via scripts and schedule job | Google Cloud Dataproc | |
 | Transfer     | GSUtil for on prem. Storage Transfer Service for online. | Dataflow | 
 | 
 
