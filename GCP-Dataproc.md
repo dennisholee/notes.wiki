@@ -8,7 +8,7 @@
 * List clusters `cloud dataproc clusters list --region {REGION_NAME}`
 
 * Create Dataproc cluster
-```
+```sh
 gcloud dataproc clusters create {CLUSTER_NAME} \ 
   --region ${MYREGION} \
   --zone ${MYZONE} \
@@ -23,6 +23,14 @@ gcloud dataproc clusters create {CLUSTER_NAME} \
   --image-version {IMAGE_VERSION}
   --scopes https://www.googleapis.com/auth/cloud-platform # enables all API scopes
 ```
+
+Dataproc HA (High Availability)
+
+```sh
+# Additional resiliency on the master node
+gcloud dataproc clusters create cluster-name --num-masters 3
+```
+
 Note: For list of scopes see [https://cloud.google.com/sdk/gcloud/reference/compute/instances/create](https://cloud.google.com/sdk/gcloud/reference/compute/instances/create).
 
 Image version: [https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions](https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-versions)
