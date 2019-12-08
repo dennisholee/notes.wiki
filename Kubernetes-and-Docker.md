@@ -104,6 +104,10 @@ Src: [https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-co
   * namespaces
   * cgroups
 
+### Network
+
+<image src="http://2.bp.blogspot.com/-4CmWzGymKDA/V8nN5fnp4_I/AAAAAAAAAe0/6D_AtV9sElsgzaaX9nIlw82Gs1SFIfp3QCK4B/s1600/Docker%2BHost%2BNetworking.jpg" width="400"></image>
+
 **Build Docker Image**
 ```
 docker build -t .
