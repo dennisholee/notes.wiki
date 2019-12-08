@@ -1,8 +1,10 @@
-![](https://dzone.com/storage/temp/10561745-kubernetes-figure3.jpg)
+<img src="https://dzone.com/storage/temp/10561745-kubernetes-figure3.jpg" width="400"></img>
+
 Src: [https://dzone.com/articles/docker-containers-and-kubernetes-an-architectural](https://dzone.com/articles/docker-containers-and-kubernetes-an-architectural)
 
 # Kubernetes Installation
-![](https://vocon-it.com/wp-content/uploads/2018/12/pre-ccm-arch.png)
+<img src="https://vocon-it.com/wp-content/uploads/2018/12/pre-ccm-arch.png" width="400"></img>
+
 Src: [https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-kubeadm-kubernetes-series-3/](https://vocon-it.com/2018/12/03/how-to-create-a-kubernetes-cluster-with-kubeadm-kubernetes-series-3/)
 
 ## Ubuntu
@@ -94,7 +96,7 @@ Error: Package: 3:docker-ce-18.09.7-3.el7.x86_64 (docker-ce-stable)
 ```
 Src: [https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-container-selinux-2-9/45287245](https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-container-selinux-2-9/45287245)
 
-![](https://vocon-it.com/wp-content/uploads/2018/11/2018-11-30-18_08_28-Minikube-and-Kubeadm-Google-Pr%C3%A4sentationen.png)
+<img src="https://vocon-it.com/wp-content/uploads/2018/11/2018-11-30-18_08_28-Minikube-and-Kubeadm-Google-Pr%C3%A4sentationen.png" width="400"></img>
 
 # Docker 
 
@@ -106,7 +108,9 @@ Src: [https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-co
 
 ### Network
 
-<image src="http://2.bp.blogspot.com/-4CmWzGymKDA/V8nN5fnp4_I/AAAAAAAAAe0/6D_AtV9sElsgzaaX9nIlw82Gs1SFIfp3QCK4B/s1600/Docker%2BHost%2BNetworking.jpg" width="400"></image>
+<img src="http://2.bp.blogspot.com/-4CmWzGymKDA/V8nN5fnp4_I/AAAAAAAAAe0/6D_AtV9sElsgzaaX9nIlw82Gs1SFIfp3QCK4B/s1600/Docker%2BHost%2BNetworking.jpg" width="400"></img>
+
+Src: [http://www.abusedbits.com/2016/09/docker-host-networking-modes.html](http://www.abusedbits.com/2016/09/docker-host-networking-modes.html)
 
 **Build Docker Image**
 ```
@@ -149,7 +153,8 @@ docker exec -it <container name> /bin/bash
 
 Multiple pods running across multiple nodes of the cluster can be exposed as a service. This is an essential building block of microservices. The service manifest has the right labels and selectors to identify and group multiple pods that act as a microservice.
 
-![](https://matthewpalmer.net/kubernetes-app-developer/articles/service-annotated.png)
+<img src="https://matthewpalmer.net/kubernetes-app-developer/articles/service-annotated.png" width="400"></img>
+
 Src: https://matthewpalmer.net/kubernetes-app-developer/articles/service-kubernetes-example-tutorial.html
 
 ### Namespace
