@@ -112,6 +112,10 @@ Src: [https://stackoverflow.com/questions/45272827/docker-ce-on-rhel-requires-co
 
 Src: [http://www.abusedbits.com/2016/09/docker-host-networking-modes.html](http://www.abusedbits.com/2016/09/docker-host-networking-modes.html)
 
+List docker network `docker network ls`
+
+Inspect docker network `docker network inspect {NETWORK}`
+
 **Build Docker Image**
 ```
 docker build -t .
