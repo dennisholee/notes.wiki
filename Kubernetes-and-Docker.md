@@ -139,6 +139,15 @@ docker push asia.gcr.io/{project}/{image_name}
 # Get the container name
 docker container ls
 
+# Builds a new image from the source code.
+docker build -t {REPOSITORY}:{TAG} .
+
+# Creates a writeable container from the image and prepares it for running.
+Docker create 
+
+# Creates the container (same as docker create) and runs it.
+docker run -d -p {HOST_PORT}:{CONTAINER_PORT} -v {HOST_PATH}:{CONTAINER_PATH} --net {NETWORK} {IMAGE} 
+
 # Start container
 docker container start <container name>
 
