@@ -48,3 +48,9 @@ networks:
 ```
 
 Spin up the environment `docker-compose up`
+
+# Grafana
+
+Default credentials
+* Username: admin
+* Password: admin
