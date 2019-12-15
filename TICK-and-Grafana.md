@@ -64,3 +64,5 @@ Default credentials
 * Password: admin
 
 ## Register Influx DB
+
+<img src="https://github.com/dennisholee/notes/blob/master/Grafana-Register%20InfluxDB.png" width="400"></img>
