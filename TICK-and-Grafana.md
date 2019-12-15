@@ -43,6 +43,14 @@ services:
     - '8888:8888'
     networks:
     - share_ride_network
+  grafana:
+    image: grafana/grafana
+    volumes:
+    - ./grafana:/app
+    ports:
+    - '4000:3000'
+    networks:
+    - share_ride_network
 networks:
   share_ride_network:
 ```
@@ -54,3 +62,5 @@ Spin up the environment `docker-compose up`
 Default credentials
 * Username: admin
 * Password: admin
+
+## Register Influx DB
