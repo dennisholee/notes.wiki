@@ -8,6 +8,16 @@
 
 ## Docker setup
 
+Prepare configuration files for the respective components.
+
+```
+influxdb/
+telegraf/
+```
+
+Define Docker setup.
+
+```yaml
 version: '3' 
 services:
   influxdb:
@@ -35,3 +45,6 @@ services:
     - share_ride_network
 networks:
   share_ride_network:
+```
+
+Spin up the environment `docker-compose up`
