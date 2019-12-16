@@ -364,4 +364,6 @@ apt update -y
 apt-get install -y software-properties-common
 apt-add-repository ppa:ansible/ansible
 apt install -y ansible
+
+ansible-inventory -i /kube-cluster/ --list
 ```
