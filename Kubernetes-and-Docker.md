@@ -353,3 +353,15 @@ gcloud auth configure-docker
 docker build -t asia.gcr.io/{project_name}/istio-helloworld-csharp:v1 .
 docker push asia.gcr.io/{project_name}/istio-helloworld-csharp:v1
 ```
+
+# Build Kubernetes cluster via Ansible
+
+## Create Ansible Docker Image
+
+```
+docker run -it ubuntu bash
+apt update -y
+apt-get install -y software-properties-common
+apt-add-repository ppa:ansible/ansible
+apt install -y ansible
+```
