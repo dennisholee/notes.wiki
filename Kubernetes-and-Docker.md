@@ -365,5 +365,11 @@ apt-get install -y software-properties-common
 apt-add-repository ppa:ansible/ansible
 apt install -y ansible
 
+# Add host (clients)
+
+
+# For each host copy your working compute environment's public key for future SSH connectivity
+ssh-copy-id <host IP address>
+
 ansible-inventory -i /kube-cluster/ --list
 ```
