@@ -202,6 +202,92 @@ Services in Kubernetes expose their endpoint using a common DNS pattern. It look
 **Docker instance**
 `kubectl get pods`
 
+**Filter data**
+<details>
+<summary>kubectl get svc -o json</summary>
+
+```
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2020-01-15T13:58:33Z",
+                "labels": {
+                    "component": "apiserver",
+                    "provider": "kubernetes"
+                },
+                "name": "kubernetes",
+                "namespace": "default",
+                "resourceVersion": "149",
+                "selfLink": "/api/v1/namespaces/default/services/kubernetes",
+                "uid": "1e8645fe-379f-11ea-979c-025000000001"
+            },
+            "spec": {
+                "clusterIP": "10.96.0.1",
+                "ports": [
+                    {
+                        "name": "https",
+                        "port": 443,
+                        "protocol": "TCP",
+                        "targetPort": 6443
+                    }
+                ],
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2020-01-16T15:01:29Z",
+                "labels": {
+                    "run": "mynode"
+                },
+                "name": "mynode",
+                "namespace": "default",
+                "resourceVersion": "15816",
+                "selfLink": "/api/v1/namespaces/default/services/mynode",
+                "uid": "139fda6c-3871-11ea-979c-025000000001"
+            },
+            "spec": {
+                "clusterIP": "10.104.138.145",
+                "ports": [
+                    {
+                        "port": 3000,
+                        "protocol": "TCP",
+                        "targetPort": 3000
+                    }
+                ],
+                "selector": {
+                    "run": "mynode"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": "",
+        "selfLink": ""
+    }
+}
+```
+</details>
+
+```bash
+kubectl get svc -o jsonpath='{range .items[*]} {.spec.type } {range .spec.ports[*]} {"-> "}{.port} {"\n" }'
+```
 ### Deployments
 
 **Edit deployment**
