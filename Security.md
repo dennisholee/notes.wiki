@@ -23,3 +23,6 @@ Advanced Persistent Threat (APT)
 computer incident response team (CIRT)
 Tactics, Techniques and Procedures (TTP)
 Control Objectives for Information and Related Technology (COBIT)
+
+
+<img src="https://github.com/dennisholee/notes/blob/master/threat%20modeling.png" width="400"/>
