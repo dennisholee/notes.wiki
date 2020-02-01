@@ -48,6 +48,10 @@ Control Objectives for Information and Related Technology (COBIT)
    * Impact assessment
    * Resource prioritisation
 3. Continuity planning
-4. Approval and implementation
+   * Strategy development
+   * Provisions and processes
+   * Plan approval
+   * Plan implementation
    * Training and education
+4. Approval and implementation
    * BCP documentation
