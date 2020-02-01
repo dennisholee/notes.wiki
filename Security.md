@@ -48,3 +48,5 @@ Control Objectives for Information and Related Technology (COBIT)
    * Failure and recovery metrics
 3. Continuity planning
 4. Approval and implementation
+   * Training and education
+   * BCP documentation
