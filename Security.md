@@ -13,6 +13,10 @@ AAA
 * Auditing
 * Accounting / accountability
 
+* Auditing - internal process of providing a manual or systematic measurable technical assessment.
+* Accounting - logging of access and use of information resources. 
+* Accountability - the process of tracing actions to the source.
+
 # Network Security
 
 * NAC - Network Admission Control
@@ -55,3 +59,8 @@ Control Objectives for Information and Related Technology (COBIT)
    * Training and education
 4. Approval and implementation
    * BCP documentation
+
+# Law
+## Criminal law 
+## Civil law
+## Administrative law
