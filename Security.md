@@ -42,10 +42,11 @@ Control Objectives for Information and Related Technology (COBIT)
    * Resource requirements
    * Legal and regulatory requirements
 2. Business impact assessment
-   * Identify critical assets
+   * Identify priorities / critical assets
    * Conduct risk assessment
-   * Determine maximum tolerable downtime (MTD)
-   * Failure and recovery metrics
+   * Likelihood assessment
+   * Impact assessment
+   * Resource prioritisation
 3. Continuity planning
 4. Approval and implementation
    * Training and education
