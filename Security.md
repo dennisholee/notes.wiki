@@ -31,5 +31,20 @@ Control Objectives for Information and Related Technology (COBIT)
 >
 > src: https://digitalguardian.com/blog/what-data-classification-data-classification-definition
 
-# Thread Modeling
+# Threat Modelling
 <img src="https://github.com/dennisholee/notes/blob/master/threat%20modeling.png" width="500"/>
+
+# Business Continuity Planning Process
+
+1. Project scope and planning
+   * Business organisation analysis
+   * BCP team selection
+   * Resource requirements
+   * Legal and regulatory requirements
+2. Business impact assessment
+   * Identify critical assets
+   * Conduct risk assessment
+   * Determine maximum tolerable downtime (MTD)
+   * Failure and recovery metrics
+3. Continuity planning
+4. Approval and implementation
