@@ -13,9 +13,9 @@ AAA
 * Auditing
 * Accounting / accountability
 
-* Auditing - internal process of providing a manual or systematic measurable technical assessment.
-* Accounting - logging of access and use of information resources. 
-* Accountability - the process of tracing actions to the source.
+Auditing - internal process of providing a manual or systematic measurable technical assessment.
+Accounting - logging of access and use of information resources. 
+Accountability - the process of tracing actions to the source.
 
 # Network Security
 
