@@ -132,3 +132,7 @@ PASTA threat modeling works best for organizations that wish to align threat mod
 ## Criminal law 
 ## Civil law
 ## Administrative law
+
+Data at Rest
+Data in Transit / Motion
+Data in Use
