@@ -14,6 +14,15 @@ Security Controls
 * Access Control
 * Steganography - A method of hiding a secret message inside of other data.
 
+## Integrity
+Prevention of unauthorised alterations to data
+
+Security Controls
+* Hashing
+
+## Availability
+
+
 Operational Technology (OT)
 * Supervisory Control and Data Acquisition (SCADA)
 * Distributed Control Systems (DCS)
@@ -30,6 +39,26 @@ AAA
 Auditing - internal process of providing a manual or systematic measurable technical assessment.
 Accounting - logging of access and use of information resources. 
 Accountability - the process of tracing actions to the source.
+
+
+
+> Describes the Attack:
+> 
+> * **Attack Vector**: the 'route' by which an attack was carried out. SQLi is typically carried out using a browser 
+> client to the web application. The web application is the attack vector (possibly also the Internet, the 
+> client application, etc.; it depends on your focus).
+> * **Exploit**: the method of taking advantage of a vulnerability. The code used to send SQL commands to a web 
+> application in order to take advantage of the unsanitized user inputs is an 'exploit'.
+>
+> Describes the Target:
+> 
+> * **Attack Surface**: describes how exposed one is to attacks. Without a firewall to limit how many ports are 
+> blocked, then your 'attack surface' is all the ports. Blocking all ports but port 80 reduces your 'attack 
+> surface' to a single port.
+> * **Vulnerability**: a weakness that exposes risk. Unsantitized user inputs can pose a 'vulnerability' by a SQL
+> method.
+>
+> Src: https://security.stackexchange.com/questions/90842/attack-vector-attack-surface-vulnerability-exploit-where-is-the-difference
 
 # Network Security
 
@@ -51,6 +80,31 @@ Control Objectives for Information and Related Technology (COBIT)
 
 # Threat Modelling
 <img src="https://github.com/dennisholee/notes/blob/master/threat%20modeling.png" width="500"/>
+
+## Trike Threat Modeling 
+** Acceptable Risk Focused
+
+## Process of Attack Simulation and Threat Analysis (PASTA)
+** Attacker Focused
+
+The PASTA threat modeling methodology combines an attacker-centric perspective on potential threats with risk and impact analysis. The outputs are asset-centric. Also, the risk and business impact analysis of the method elevates threat modeling from a “software development only” exercise to a strategic business exercise by involving key decision makers in the process.
+
+PASTA threat modeling works best for organizations that wish to align threat modeling with strategic objectives because it incorporates business impact analysis as an integral part of the process and expands cybersecurity responsibilities beyond the IT department.
+
+## STRIDE Threat Modeling
+** Developer Focused
+
+|#| Risk                   | Concerns         | Mitigation                   |
+|-|------------------------|------------------|------------------------------|
+|1| Spoofing               | Authenticity     | Authentication               |
+|2| Tampering              | Integrity        | Validation, Supply Chain     |
+|3| Repudiation            | Non-repudiation  | Auditing, digital signatures |
+|4| Information disclosure | Confidentiality  | Encryption                   |
+|5| Denial of service      | Availability     |                              |
+|6| Elevation of privilege | Authorization    | Access controls              |
+
+## VAST Threat Modeling
+** Enterprise Focused
 
 # Business Continuity Planning Process
 
