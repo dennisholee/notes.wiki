@@ -133,6 +133,24 @@ PASTA threat modeling works best for organizations that wish to align threat mod
 ## Civil law
 ## Administrative law
 
+## Regulatory
+### General Data Protection Regulation (GDPR)
+* European Union (EU) has a new data protection law
+* Replaces EU Data Protection Directive
+* Applies to all organisations that process personal data and operate within, or sell goods to, the EU
+* Personal data shall be:
+  * Processed lawfully, fairly and in a transparent manner
+  * Collected for specified, explicit and legitimate purposes
+  * Adequate, relevant and limited to what is necessary
+  * Accurate and, where necessary, kept up to date
+  * Retained only for as long as necessary
+  * Processed in an appropriate manner to maintain security
+
+Data Controller & Data Processor
+**Data controller** is the person (or business) who determines the purposes for which, and the way in which, personal data is processed.
+**Data processor** is anyone who processes personal data on behalf of the data controller (excluding the data controller’s own employees).
+
+
 Data at Rest
 Data in Transit / Motion
 Data in Use
