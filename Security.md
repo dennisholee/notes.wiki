@@ -1,4 +1,15 @@
-Confidentiality
+## Confidentiality
+
+* Sensitivity
+* Discretion
+* Criticality
+* Concealment
+* Secrecy
+* Privacy
+* Seclusion
+* Isolation
+
+Security Controls
 * Encryption
 * Access Control
 * Steganography - A method of hiding a secret message inside of other data.
