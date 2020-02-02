@@ -1,4 +1,7 @@
-Steganography - A method of hiding a secret message inside of other data.
+Confidentiality
+* Encryption
+* Access Control
+* Steganography - A method of hiding a secret message inside of other data.
 
 Operational Technology (OT)
 * Supervisory Control and Data Acquisition (SCADA)
