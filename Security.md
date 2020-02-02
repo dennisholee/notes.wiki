@@ -71,7 +71,24 @@ computer incident response team (CIRT)
 Tactics, Techniques and Procedures (TTP)
 Control Objectives for Information and Related Technology (COBIT)
 
-# Data Classification
+# Assets
+* Sensitive data
+* Hardware
+* Storage media
+
+## Sensitive Data
+* Personally Identifiable Information (PII)
+* Protected health information (PHI)
+* Proprietary Data
+
+## Data classification
+* Assign a value to information assets based on its sensitivity to loss or disclosure.
+* US Government / Military:
+  1. Top secret
+  2. Secret
+  3. Confidential
+  4. Unclassified
+
 > * **Content-based** classification inspects and interprets files looking for sensitive information
 > * **Context-based** classification looks at application, location, or creator among other variables as indirect indicators of sensitive information
 > * **User-based** classification depends on a manual, end-user selection of each document. User-based classification relies on user knowledge and discretion at creation, edit, review, or dissemination to flag sensitive documents.
@@ -154,3 +171,4 @@ Data Controller & Data Processor
 Data at Rest
 Data in Transit / Motion
 Data in Use
+
