@@ -1,5 +1,9 @@
 # Setup user accounts
 
+## Create DevOps Group
+
+Assign permission to group: AliyunRAMFullAccess
+
 ## Initialize aliyun cli
 ```
 liyun configure --mode AK --profile dennisAK
