@@ -2,7 +2,9 @@
 
 ## Create DevOps Group
 
-Assign permission to group: AliyunRAMFullAccess
+Assign permission to group: 
+* AliyunRAMFullAccess
+* AliyunVPCFullAccess
 
 ## Initialize aliyun cli
 ```
