@@ -46,8 +46,19 @@ ssh -A root ${ECS_IP}
 
 # VPC
 
+## Create VPC
+```
+aliyun vpc CreateVpc --RegionId cn-hongkong --CidrBlock "192.168.0.0/24" --VpcName edmz
+```
+
 ## Delete VPC
 ```
 # Detach VPC from Cloud Enterprise Network (CEN)
 aliyun vpc RevokeInstanceFromCen --CenId {CEN_ID} --InstanceType vpc --InstanceId {VPC_ID} 
+```
+
+## Create 2 Tier Network
+```
+# Add NAT gateway
+aliyun vpc CreateNatGateway --RegionId cn-hongkong --VpcId vpc-j6ckjk3fyvn1j45iguxa3
 ```
