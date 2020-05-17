@@ -43,3 +43,11 @@ eval `ssh-agent`
 ssh-add ${PEM_KEY_FILE}
 ssh -A root ${ECS_IP}
 ```
+
+# VPC
+
+## Delete VPC
+```
+# Detach VPC from Cloud Enterprise Network (CEN)
+aliyun vpc RevokeInstanceFromCen --CenId {CEN_ID} --InstanceType vpc --InstanceId {VPC_ID} 
+```
