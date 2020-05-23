@@ -2,6 +2,9 @@
 
 
 Src: [https://sbci.gov.ie/wp-content/uploads/2015/03/TradeFinanceProducts.pdf](https://sbci.gov.ie/wp-content/uploads/2015/03/TradeFinanceProducts.pdf)
+
+![](https://www.wsj.com/adimg/sas-managingrisk-chart.gif)
+
 ## Letter of Credit
 A letter of credit is a document from an exporter’s bank to an importer’s bank whereby an exporter
 will receive payment as long as certain delivery conditions have been met. When an importer accepts
