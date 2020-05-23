@@ -5,6 +5,32 @@ Src: [https://sbci.gov.ie/wp-content/uploads/2015/03/TradeFinanceProducts.pdf](h
 
 ![](https://www.wsj.com/adimg/sas-managingrisk-chart.gif)
 
+Src: https://ctmfile.com/sections/background/trade-finance
+![](https://ctmfile.com/assets/ugc/images/FinancingINfsc.png)
+
+There are two types of trade finance: supplier-centric and buyer-centric.
+
+## Supplier-Centric Finance
+The main types of supplier-centric financing include:
+
+* inventory finance
+* pre-shipment financing:
+  * for letters of credit, acceptances, bills, evidentiary, e.g. bills of lading
+  * payment guarantees
+  * Purchase Order finance
+* in-transit/warehouse financing
+* receivables finance including forfaiting and export factoring
+* post-shipment financing - upon shipment of the goods, suppliers provide the bank with invoice information so loan can be converted into post-shipment financing (sponsored by the buyer).
+
+Many governments also offer programmes that guarantee export working capital facilities to their exporters. With these programmes, the exporters are able to obtain needed facilities from commercial lenders when financing is not available or when their borrowing capacity needs to be extended.
+
+## Buyer-Centric Finance
+The main types of buyer-centric finance include:
+
+* payables finance/post acceptance financing - covers the period between the creation of a payment obligation by the buyer and the maturity of the payment
+* reverse factoring / supply chain finance from banks and the specialist financing platforms
+* distributor finance programmes to ensure that distributors can purchase the exporter's goods.
+
 ## Letter of Credit
 A letter of credit is a document from an exporter’s bank to an importer’s bank whereby an exporter
 will receive payment as long as certain delivery conditions have been met. When an importer accepts
