@@ -8,6 +8,9 @@
   * Basis of competition
 * Strategy is about what we are going to do now in order to shape the future to our advantage.
 
+## Competition
+* Low end, other start-ups may be launching their own version of your product or service and trying to achieve scale in the market before you. 
+* High end, established brands are figuring out how to leverage their own assets to own part or all of your space
 
 ## Blitzscaling
 [https://hbr.org/2016/04/blitzscaling](https://hbr.org/2016/04/blitzscaling)
