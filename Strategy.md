@@ -1,0 +1,21 @@
+# Strategy
+
+[https://hbr.org/2019/04/5-myths-about-strategy](https://hbr.org/2019/04/5-myths-about-strategy)
+* It is precisely when long-held assumptions about an industry are challenged that strategic changes happen.
+* Strategy is not about the long term or the short term, but about the fundamentals of how the business works: 
+  * Sources of value creation
+  * Drivers of the cost to deliver it
+  * Basis of competition
+* Strategy is about what we are going to do now in order to shape the future to our advantage.
+
+
+## Blitzscaling
+[https://hbr.org/2016/04/blitzscaling](https://hbr.org/2016/04/blitzscaling)
+* Blitzscaling is what you do when you need to grow really, really quickly.
+* Software has a natural affinity with blitzscaling, because the marginal costs of serving any size market are virtually zero.
+* _Blitzkrieg_ is you carried only what is absolutely needed so that you could move very, very fast, surprise your enemies, and win.
+* Three kinds of scale:
+  * Growing revenue
+  * Growing customer base
+  * Scaling the organization
+
