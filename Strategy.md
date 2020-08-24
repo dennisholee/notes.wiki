@@ -22,3 +22,5 @@
   * Growing customer base
   * Scaling the organization
 
+[https://www.valuer.ai/blog/blitzscaling-the-ultimate-guide-to-startup-growth-and-scaling](https://www.valuer.ai/blog/blitzscaling-the-ultimate-guide-to-startup-growth-and-scaling)
+<img src="https://www.valuer.ai/hs-fs/hubfs/5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg?width=1148&name=5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg" width="400px" />
