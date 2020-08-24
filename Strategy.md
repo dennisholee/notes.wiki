@@ -1,5 +1,11 @@
 # Strategy
 
+[https://www.isc.hbs.edu/strategy/creating-a-successful-strategy/pages/unique-value-proposition.aspx](https://www.isc.hbs.edu/strategy/creating-a-successful-strategy/pages/unique-value-proposition.aspx)
+* Value chain focuses internally on operations
+* Value proposition is the element of strategy that looks outward at customers, at the demand side of the business
+
+<img src="https://www.isc.hbs.edu/Style%20Library/hbs/images/strategy/unique-value-propositioning.png" width="500px" />
+
 [https://hbr.org/2019/04/5-myths-about-strategy](https://hbr.org/2019/04/5-myths-about-strategy)
 * It is precisely when long-held assumptions about an industry are challenged that strategic changes happen.
 * Strategy is not about the long term or the short term, but about the fundamentals of how the business works: 
@@ -23,4 +29,5 @@
   * Scaling the organization
 
 [https://www.valuer.ai/blog/blitzscaling-the-ultimate-guide-to-startup-growth-and-scaling](https://www.valuer.ai/blog/blitzscaling-the-ultimate-guide-to-startup-growth-and-scaling)
+
 <img src="https://www.valuer.ai/hs-fs/hubfs/5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg?width=1148&name=5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg" width="400px" />
