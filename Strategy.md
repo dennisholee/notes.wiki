@@ -31,3 +31,16 @@
 [https://www.valuer.ai/blog/blitzscaling-the-ultimate-guide-to-startup-growth-and-scaling](https://www.valuer.ai/blog/blitzscaling-the-ultimate-guide-to-startup-growth-and-scaling)
 
 <img src="https://www.valuer.ai/hs-fs/hubfs/5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg?width=1148&name=5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg" width="400px" />
+
+# Cost Structure
+
+[http://www.ecommerce-digest.com/cost-structure.html](http://www.ecommerce-digest.com/cost-structure.html)
+* Cost Driven - Focuses on minimizing costs. Low price value proposition, maximum automation, outsourcing
+* Value Driven - Focuses on premium proposition. Personalized solution.
+
+Characteristics
+* Fixed Costs
+* Variable Costs
+* Economies of Scale
+* Exconomies of Scope
+
