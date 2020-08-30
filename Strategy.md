@@ -32,7 +32,24 @@
 
 <img src="https://www.valuer.ai/hs-fs/hubfs/5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg?width=1148&name=5-STAGES-OF-BLITZSCALING-1-1303x1050.jpg" width="400px" />
 
-# Cost Structure
+## Industry Lifecycle
+
+[https://strategyforexecs.com/industry-life-cycle/](https://strategyforexecs.com/industry-life-cycle/)
+
+Emergence Phase -> "Annealing" -> Growth Phase -> "shakeout" -> Mature Phase
+
+
+## Disruptive Innovation
+
+Disruption Can Be Low-End or New-Market
+
+Disruption can come in different varieties: Low-end disruption and new-market disruption.
+
+Low-end disruption refers to businesses that come in at the bottom of the market and serve customers in a way that is "good enough." These are generally the lower profit markets for the incumbent and thus, when these new businesses enter, the incumbents move further "upstream." In other words, they put their focus on where the greater profit margins are.
+
+New-market disruption refers to businesses that compete against non-consumption in lower margin sectors of an industry. Similar to low-end disruption, the products offered are generally seen as "good enough," and the emerging business is profitable at these lower prices.
+
+## Cost Structure
 
 [http://www.ecommerce-digest.com/cost-structure.html](http://www.ecommerce-digest.com/cost-structure.html)
 * Cost Driven - Focuses on minimizing costs. Low price value proposition, maximum automation, outsourcing
@@ -43,4 +60,5 @@ Characteristics
 * Variable Costs
 * Economies of Scale
 * Exconomies of Scope
+
 
