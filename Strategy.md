@@ -1,5 +1,11 @@
 # Strategy
 
+1. How does this idea or action affect the business?
+2. How does this idea or action add value?
+3. Will this idea minimize risk while maximizing profit or streamlining processes?
+4. Will current contracts or products need to be phased out?
+5. How does this idea or action effect the bottom line? Can this be demonstrated?
+
 [https://www.isc.hbs.edu/strategy/creating-a-successful-strategy/pages/unique-value-proposition.aspx](https://www.isc.hbs.edu/strategy/creating-a-successful-strategy/pages/unique-value-proposition.aspx)
 * Value chain focuses internally on operations
 * Value proposition is the element of strategy that looks outward at customers, at the demand side of the business
