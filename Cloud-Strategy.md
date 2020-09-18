@@ -17,3 +17,13 @@ Gartner: Cloud Adoption Strategy Guidance Framework
 [https://www.blendedperspectives.com/7-tips-on-a-successful-server-to-cloud-migration/](https://www.blendedperspectives.com/7-tips-on-a-successful-server-to-cloud-migration/)
 
 <img src="https://www.blendedperspectives.com/wp-content/uploads/2019/08/Migrationjourney.jpeg" width="500" />
+
+# Cloud Native
+
+1. Containerization
+2. Backing Service
+3. Microservices
+4. Automation
+5. Orchestration
+
+CAMBO
