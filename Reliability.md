@@ -4,11 +4,38 @@ Security - Design for adversary trying to make things go wrong
 
 Redundancy - Increases reliability but also increases the attack surface
 
+To address component failures, the system design should incorporate redundancy and distinct failure domains so that you can limit the impact of failures by rerouting requests.
+
+Defense in depth is the application of multiple, sometimes redundant, defense mechanisms. 
+Distinct failure domains limit the “blast radius” of a failure and therefore also increase reliability.
+
+# Tactics, Techniques and Procedures (TTPs)
 
 
 # Strategies
 
+## Safe Proxies
+
+* Provide a way to address new reliability and security requirements without requiring substantial changes to deployed systems
+* Framework that allows authorized persons to access or modify the state of physical servers, virtual machines, or particular applications.
+* Is a single point of entry between users or automation tools and the target system that enables the following:
+  * Fine grained access controls
+  * Policy enforcements
+  * Audit each action
+  * Mitigate human mistakes by employing multi-party authorization, etc.
+
+
+## Compartmentalizing Permissions
+
+## Restring the Scope of Credentials
+
+## Multi-Party Authorization
+
 ## Load Balancing
+
+## Principle of Least Privilege
+
+## Independent Encryption Layers for Sensitive Data
 
 ## Load Shedding
 * Maximum connections concept too imprecise
@@ -16,3 +43,10 @@ Redundancy - Increases reliability but also increases the attack surface
 * The goal of load shedding is to keep latency low for the requests that the server decides to accept so that the service replies before the client times out
 
 https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
+
+# Incident Management
+
+US Government's Incident Command System (ICS)
+
+Disaster Recovery Testing Program (DiRT)
+* simulates various internal system failures
