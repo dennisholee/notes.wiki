@@ -9,6 +9,11 @@ To address component failures, the system design should incorporate redundancy a
 Defense in depth is the application of multiple, sometimes redundant, defense mechanisms. 
 Distinct failure domains limit the “blast radius” of a failure and therefore also increase reliability.
 
+Development efficiency and velocity
+
+Deployment velocity
+
+
 # Tactics, Techniques and Procedures (TTPs)
 
 
