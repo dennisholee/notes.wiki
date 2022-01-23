@@ -10,9 +10,12 @@ Defense in depth is the application of multiple, sometimes redundant, defense me
 Distinct failure domains limit the “blast radius” of a failure and therefore also increase reliability.
 
 Development efficiency and velocity
+* How efficiently can developers iterate on new features?
+* How efficiently can developers understand and modify or debug existing
+code?
 
 Deployment velocity
-
+* How long does it take from the time a feature is developed to the time this feature is available to users/customers?
 
 # Tactics, Techniques and Procedures (TTPs)
 
