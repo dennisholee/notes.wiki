@@ -177,3 +177,24 @@ Data in Use
 Advanced Persistent Threat
 
 
+
+• Penetration Testing & Red-team (Pen Test)
+• Identity and Access Management (IAM)
+• Network Security Assessment (Network Security)
+• Security Logging and Monitoring onboarding (SIEM)
+• Privileged Access Management (PAM)
+• Cryptography governance and Key Management frameworks (Cryptography) 
+• Governance and Management Advisory on (Privacy)
+• ICS and Privacy Contractual requirements
+Privacy Impact Assessments (PIA)
+• SOC (SOC & Incident Management)
+• Data Loss Prevention (DLP)
+• Vulnerability testing and Assessments (VM)
+• E-Discovery and E-Forensics (Investigations)
+• Threat Intelligence (Intelligence)
+. Cyber incident management & Cyber incident prevention (IM)
+. Phishing and Email hygiene (Email Security)
+• Secure Code Scanning (SecDev)
+• Technology Risk Review (TR)
+• Customer Security Enquiries (Customer Sec) 
+• Security Design Review (SecArch)
