@@ -47,6 +47,21 @@ The IT risk management program should be:
 • Up to date (current with changing business processes, technologies and laws)
 • Managed (adequately resourced, with oversight and support)
 
+# Risk Register
+
+Common elements in a Risk Register:
+
+1. Risk identification ID: A name or ID number to identify the risk.
+2. Risk description: A brief explanation of the risk.
+3. Risk breakdown structure: A risk breakdown structure is a chart that allows you to identify all your project risks and categorize them.
+4. Risk categories: There are many risk categories that can impact a project such as a schedule, budget, technical and external risks.
+5. Risk analysis: The purpose of risk analysis is to determine the probability and impact of a risk. You can either do a qualitative risk analysis or a quantitative risk analysis.
+6. Risk probability: You’ll need to estimate the likelihood of each risk and assign a qualitative or quantitative value.
+7. Risk priority: The risk priority is determined by assigning a risk score to each risk, which is obtained by multiplying the risk impact and probability values. If you’re using qualitative measurements, you’ll need to prioritize risks with the highest impact and highest probability.
+8. Risk response: Each risk needs a risk response to mitigate its effect on your project. Those risk responses are also documented in a risk response plan.
+9. Risk Ownership: Each risk needs to be assigned to a team member who becomes a risk owner. The risk owner is responsible for deploying the appropriate response and supervising it.
+
+Src: [https://www.projectmanager.com/blog/guide-using-risk-register](https://www.projectmanager.com/blog/guide-using-risk-register)
 
 
 
