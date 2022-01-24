@@ -25,10 +25,6 @@ risk.
 IT risk management is the implementation of a risk strategy that reflects the culture, appetite and tolerance
 levels of organizational management.
 
-IT Risk Identification - risk context, risk framework, the process of identifying and documenting risk
-IT Risk Assessment - assess and prioritize risks
-Risk Response and Mitigation - seek and implement cost-effective ways to address the risk
-Risk and Control Monitoring and Reporting
 
 Business continuity is concerned with the preservation of critical business functions and the ability of the organization to survive an adverse event that may impact the ability of the organization to meet its mission and goals.
 
@@ -47,12 +43,47 @@ The IT risk management program should be:
 • Up to date (current with changing business processes, technologies, and laws)
 • Managed (adequately resourced, with oversight and support)
 
-# Risk Register
+# Risk Lifecycle Management
+
+IT Risk Identification - risk context, risk framework, the process of identifying and documenting risk
+IT Risk Assessment - assess and prioritize risks
+Risk Response and Mitigation - seek and implement cost-effective ways to address the risk
+Risk and Control Monitoring and Reporting
+
+## IT Risk Identification
+
+### Develop Risk Scenarios
+
+* Is a technique for assessing business risk.
+* Risk register's potential threats help develop a risk scenario.
+* Threat and vulnerability assessment uses risk scenarios to estimate the likelihood and impact of the risk.
+
+<img src="https://github.com/dennisholee/notes/blob/master/Risk_Scenarios_statements.jpeg" width="400"></img>
+
+Src: [https://www.isaca.org/resources/news-and-trends/newsletters/atisaca/2021/volume-31/how-to-write-strong-risk-scenarios-and-statements](https://www.isaca.org/resources/news-and-trends/newsletters/atisaca/2021/volume-31/how-to-write-strong-risk-scenarios-and-statements)
+
+|Component|Descriptions|
+|-|-|
+|Actor|Actor is the element that generates the threat. Actor can be internal or external to the organization.|
+|Threat Type|Type of threat i.e. natural, system failure, external attack, accidental etc.|
+|Threat Event|Nature of the incident i.e. data leakage, system down, theft etc.|
+|Asset|Asset that is being impacted i.e. IT infrastructure, organization’s reputation, data compromised etc.|
+|Time|Impact on the basis of time element i.e. immediate impact of network failure, long term impact of system unavailability etc.|
+
+#### Risk Statement (OpenFAIR compatible)
+
+|||
+|-|-|
+|Threat actor| Describes the individual or group that can act against an asset. A threat actor can be an individual internal to the organization, like an employee. It can also be external, such as a cybercriminal organization. The intent is usually defined here, for example, malicious, unintentional, or accidental actions. Force majeure events are also considered threat actors.|
+|Asset| An asset is anything of value to the organization, tangible or intangible. For example, people, money, physical equipment, intellectual property, data and reputation.|
+|Effect| Typically, in technology risk, an adverse event can affect the confidentiality, integrity, availability, or privacy of an asset. The effect could extend beyond these into enterprise risk, operational risk and other areas.|
+|Method| If appropriate to the risk scenario, a method can also be defined. For example, if the risk analysis is specifically scoped to malicious hacking via SQL injection, SQL injection can be included as the method.|
+
+### Establish Risk Register
 
 * Prepare the risk register at the risk Identification phase.
 * The risk register should be centrally kept.
 * Risk registers help drive the risk response plan and improve decision-making for risk.
-
 
 Common elements in a Risk Register:
 
@@ -72,6 +103,15 @@ Src:
 * [https://www.projectmanager.com/blog/guide-using-risk-register](https://www.projectmanager.com/blog/guide-using-risk-register)
 * [https://www.logicgate.com/blog/simple-steps-for-setting-up-a-project-risk-register/#:~:text=You'll%20notice%20that%20the,(4)%20solutions%20and%20monitoring.](https://www.logicgate.com/blog/simple-steps-for-setting-up-a-project-risk-register/#:~:text=You'll%20notice%20that%20the,(4)%20solutions%20and%20monitoring.)
 
+### Identify Risk Appetite and Tolerance
+
+|Parameter|Descriptions|
+|-|-|
+|Risk Capacity|Maximum risk an organization can afford to take.|
+|Risk Tolerance|Risk tolerance levels are acceptable deviations from risk appetite. They are always lower than risk capacity.|
+|Risk Appetite|Amount of risk an organization is willing to take.|
+
+Src: [http://www.criscexamstudy.com/2020/10/11-risk-capacity-risk-appetite-and-risk.html](http://www.criscexamstudy.com/2020/10/11-risk-capacity-risk-appetite-and-risk.html)
 
 # Risk Response Strategy
 
