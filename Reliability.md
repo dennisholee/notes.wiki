@@ -17,10 +17,24 @@ code?
 Deployment velocity
 * How long does it take from the time a feature is developed to the time this feature is available to users/customers?
 
+
 # Tactics, Techniques and Procedures (TTPs)
 
 
 # Strategies
+
+## Zero Trust Networking
+
+## Zero Trust Zero Touch
+
+* Zero Trust Workforce: Authenticate users and continuously monitor and govern their access and privileges
+* Zero Trust Workloads: Enforce controls across the entire application stack, especially connections between containers or hypervisors in the public cloud
+* Zero Trust Data: Secure and manage data, categorize, and develop data classification schema, and encrypt data at rest and in transit
+[https://ironsphere.com/2020/06/zero-trust-plus-zero-touch-equals-exponential-benefits/](https://ironsphere.com/2020/06/zero-trust-plus-zero-touch-equals-exponential-benefits/)
+
+* Automation
+* APIs
+* Multi-party approval
 
 ## Safe Proxies
 
