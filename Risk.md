@@ -1,0 +1,52 @@
+Risk is the combination of the probability of an event and its consequence.
+Governance is the accountability for the protection of the assets of an organization.
+
+Directors are accountable for governance.
+The senior management team is responsible for managing the day-to-day operations.
+
+the objective of a governance system is to enable organizations to create value for their stakeholders or to
+promote value creation
+
+Governance answers four questions:
+1. Are we doing the right things?
+2. Are we doing them the right way?
+3. Are we getting them done well?
+4. Are we getting the benefits?
+
+Four Objectuves
+1. Establish and maintain a common risk view
+2. Integrate risk management into the enterprise
+3. Make risk-aware business decisions
+4. Ensure that risk management controls are implemented and operating correctly
+
+Risk management is defined as the coordinated activities to direct and control an enterprise with regard to
+risk.
+
+IT risk management is the implementation of a risk strategy that reflects the culture, appetite and tolerance
+levels of organizational management.
+
+IT Risk Identification - risk context, risk framework, process of identifying and documenting risk
+IT Risk Assessment - assess and priorize risks
+Risk Response and Mitigation - seek and implement cost-effective ways to address the risk
+Risk and Control Monitoring and Reporting
+
+Business continuity is concerned with the preservation of critical business functions and the ability of the organization to survive an adverse event that may impact the ability of the organization to meet its mission and goals.
+
+Audit provides management with assurance regarding the effectiveness of the control framework, IT risk management program and compliance.
+
+Risk controls is chosen to mitigate a risk, but if the control is not operating correctly then the control may not prevent a failure or compromise.
+
+The IT risk management program should be:
+• Comprehensive (thorough, detailed)
+• Complete (carried through to the end)
+• Auditable (reviewable by an independent third party)
+• Justifiable (based on sound reasoning)
+• Compliant (with policy, laws and/or regulations)
+• Monitored (subject to review and accountability)
+• Enforced (consistent, mandated and required)
+• Up to date (current with changing business processes, technologies and laws)
+• Managed (adequately resourced, with oversight and support)
+
+
+
+
