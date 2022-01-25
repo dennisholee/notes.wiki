@@ -22,6 +22,22 @@ Security Controls
 
 ## Availability
 
+Access Controls
+
+# Types of Controls
+
+|Types of Controls|Description|Example|
+|-|-|-|
+|Administrative / Management|Implemented as policies, procedures, rules and regulations, and other types of directives or governance.|Personnel policies|
+|Technical / Operational|Most often associated with security professionals.|Firewalls, proxy servers, virtual private network (VPN) concentrators, encryption techniques, file and folder permissions, and so on.|
+|Physical|Protect people, equipment, and facilities.|Fences, closed-circuit television cameras, guards, gates, and restricted areas.|
+
+|#|Control|Description|Guidance|Family|Class|ISO 17799|COBIT|PCI-DSS|
+|-|-|-|-|-|-|-|-|
+|AC-03|Access Enforcement|The information system enforces assigned authorizations for controlling access to the system in accordance with the applicable policy.|Access Control Policies, |Access Control|Technical|11.2.4, 11.4.5|PO2.3, AI2.4, DS11.6| 7.1.4|
+
+Src: [https://www.opensecurityarchitecture.org/cms/library/0802control-catalogue](https://www.opensecurityarchitecture.org/cms/library/0802control-catalogue)
+
 
 Operational Technology (OT)
 * Supervisory Control and Data Acquisition (SCADA)
