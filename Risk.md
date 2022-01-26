@@ -1,3 +1,8 @@
+1. Vulnerabilities
+2. Threats and threat agents
+3. Impact
+4. Likelihood
+
 Risk is the combination of the probability of an event and its consequence.
 Governance is the accountability for the protection of the assets of an organization.
 
@@ -19,11 +24,25 @@ Four Objectives
 3. Make risk-aware business decisions
 4. Ensure that risk management controls are implemented and operating correctly
 
+# Risk Management Framework
+
 Risk management is defined as the coordinated activities to direct and control an enterprise with regard to
 risk.
 
 IT risk management is the implementation of a risk strategy that reflects the culture, appetite and tolerance
 levels of organizational management.
+
+## NIST Risk Management Framework
+
+|#|Step|
+|-|-|
+|1|Categorize Information System|
+|2|Select Security Controls|
+|3|Implement Security Controls|
+|4|Assess Security Controls|
+|5|Authorize Information Systems|
+|6|Monitor Security Controls|
+
 
 
 Business continuity is concerned with the preservation of critical business functions and the ability of the organization to survive an adverse event that may impact the ability of the organization to meet its mission and goals.
