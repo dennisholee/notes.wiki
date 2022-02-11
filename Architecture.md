@@ -1,9 +1,11 @@
 
+## Mapping Table: Enterprise Goals—Alignment Goals
 ![](https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Enterprise%20to%20Alignment%20Goal%20Mapping.png)
 
+## Alignment Goals—Governance and Management Objectives
 ![](https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Alignment%20Goal%20to%20Process%20Mapping.png)
 
-## The process supports the achievement of a set of IT-related goals, which support the achievement of a set of enterprise goals:
+### The process supports the achievement of a set of IT-related goals, which support the achievement of a set of enterprise goals:
 |Ref|IT-Related Goal|P/S|Related Metrics|
 |-|-|-|-|
 |01|Alignment of IT and business Strategy|P|<UL><LI>Percent enterprise strategic goals and requirements supported by IT strategic goals <LI>Stakeholder satisfaction with the scope of the planned portfolio of programmes and services</LI> <LI>Percent IT value drivers mapped to business value drivers</LI></UL>|
@@ -11,7 +13,7 @@
 |04|Managed IT-related business risks|S|<UL><LI>Percent critical business processes, IT services and IT-enabled business programmes covered by risk assement</LI><LI>Number of significant IT-related incidents that were not identified in risk assessment</LI><LI>Percent enterprise risk assessments including IT-related risks</LI><LI>Update frequency of risk profile</LI></UL>|
 |05|Realised benefits from IT-enabled investments and services portfolio|S|<UL><LI>Percent IT-enabled investments where benefit realisation monitored through full economic life cycle</LI><LI>Percent IT services where expected benefits realised</LI><LI>Percent IT-enabled investments where claimed benefits met or execeeded</LI></UL>|
 
-## Process Goals and Metrics
+### Process Goals and Metrics
 |Ref|Process Goal|Related Metrics|
 |-|-|-|
 |1|An enterprise-appropriate and sustainable enterprise architecture capability is in place|<UL><LI>Number of exceptions to architecture standards and baselines applied for and granted</LI><LI>Architecture customer feedback</LI><LI>Project benefits realised that can be traced back to architecture involvement (e.g., cost reduction through re-use)</LI></UL>|
@@ -22,5 +24,6 @@
 Src: [https://opengroup.co.za/sites/default/files/presentations/SM%20-%20presentation_0.pdf](https://opengroup.co.za/sites/default/files/presentations/SM%20-%20presentation_0.pdf)
 
 # Useful Link
+* [https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Framework%20Governance%20and%20Management%20Objectives.pdf](https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Framework%20Governance%20and%20Management%20Objectives.pdf)
 * [https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf](https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf)
 * [https://github.com/dennisholee/notes/blob/master/COBIT%204.1.pdf](https://github.com/dennisholee/notes/blob/master/COBIT%204.1.pdf)
