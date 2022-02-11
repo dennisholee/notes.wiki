@@ -18,3 +18,4 @@ Src: [https://opengroup.co.za/sites/default/files/presentations/SM%20-%20present
 
 # Useful Link
 * [https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf](https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf)
+* [https://github.com/dennisholee/notes/blob/master/COBIT%204.1.pdf](https://github.com/dennisholee/notes/blob/master/COBIT%204.1.pdf)
