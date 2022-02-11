@@ -1,3 +1,8 @@
+
+![](https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Enterprise%20to%20Alignment%20Goal%20Mapping.png)
+
+![](https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Alignment%20Goal%20to%20Process%20Mapping.png)
+
 ## The process supports the achievement of a set of IT-related goals, which support the achievement of a set of enterprise goals:
 |Ref|IT-Related Goal|P/S|Related Metrics|
 |-|-|-|-|
