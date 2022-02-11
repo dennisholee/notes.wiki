@@ -15,3 +15,6 @@
 |4|A common enterprise architecture framework and methodology as well as an integrated architecture repository are used to enable re-use efficiencies across the enterprise.|<UL><LI>Percent projects that utilize the framework and methodology to re-use defined components</LI><LI>Number of people trained in the methodology and tool set</LI><LI>Number of exceptions to architecture standards and baselines applied for and granted</LI></UL>|
 
 Src: [https://opengroup.co.za/sites/default/files/presentations/SM%20-%20presentation_0.pdf](https://opengroup.co.za/sites/default/files/presentations/SM%20-%20presentation_0.pdf)
+
+# Useful Link
+* [https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf](https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf)
