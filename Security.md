@@ -33,7 +33,7 @@ Access Controls
 |Physical|Protect people, equipment, and facilities.|Fences, closed-circuit television cameras, guards, gates, and restricted areas.|
 
 |#|Control|Description|Guidance|Family|Class|ISO 17799|COBIT|PCI-DSS|
-|-|-|-|-|-|-|-|-|
+|-|-|-|-|-|-|-|-|-|
 |AC-03|Access Enforcement|The information system enforces assigned authorizations for controlling access to the system in accordance with the applicable policy.|Access Control Policies, |Access Control|Technical|11.2.4, 11.4.5|PO2.3, AI2.4, DS11.6| 7.1.4|
 
 Src: [https://www.opensecurityarchitecture.org/cms/library/0802control-catalogue](https://www.opensecurityarchitecture.org/cms/library/0802control-catalogue)
@@ -214,3 +214,20 @@ Advanced Persistent Threat
 * Technology Risk Review 
 * Customer Security Enquiries 
 * Security Design Review 
+
+
+# Authenticator Type
+
+[https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf)
+
+|#|Type of Authenticator||
+|-|-|-|
+|1|Memorized secrets||
+|2|Look-up secrets||
+|3| Out-of-band authenticator||
+|4|Single Factor OTP Device||
+|5|Multi Factor OTP Device||
+|6|Single Factor Cryptographic Software||
+|7|Single Factor Cryptographic Device||
+|8|Multi Factor Cryptographic Software||
+|9|Multi Factor Cryptographic Device||
