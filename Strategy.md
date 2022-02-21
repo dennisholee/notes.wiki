@@ -68,3 +68,10 @@ Characteristics
 * Exconomies of Scope
 
 
+
+# Structuring Programmes
+1. Policies
+2. Standards
+3. Guidelines
+4. Procedures
+5. Baselines
