@@ -60,6 +60,10 @@
 
 API Catalogue (API Portal)
 
+<img src="https://uploads-ssl.webflow.com/5eebed4f86986c7148161d11/5f4fe3fea0c2b917ca3298c6_soa-api-layer-768x434.png" />
+
+[https://www.sensedia.com/post/api-architecture-maturity-model](https://www.sensedia.com/post/api-architecture-maturity-model)
+
 Idempotent REST APIs
 
 ### Content Negotiation
@@ -81,6 +85,13 @@ Accept-Encoding
 Content-Encoding
 
 ### Versioning
+
+### Payload Encryption
+Envelope
+Key exchange
+
+# JWT Generation
+
 
 Firewall - PUT etc.
 
