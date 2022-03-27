@@ -1,3 +1,29 @@
+# Information Security
+
+Information security is defined as the protection of information and information systems from unauthorized access, use, disclosure, disruption, modification, or destruction in order to provide confidentiality, integrity, and availability.
+
+|#|Principles|Description|
+|-|-|-|
+|1.| Confidentiality|Information should only be accessed or disclosed to authorized individuals, entities or processes.|
+|2.| Integrity|Safeguarding the accuracy and completeness of assets.|
+|3.| Availability|Accessible and usable upon demand by an authorized entity.|
+|4.| Non-Repudiation|Ability to prove the occurrence of an action in such a way that the action cannot be repudiated later.|
+|5.| Accountability|Ensure the identity of the individual, with any type of action, in the information system can be traced.|
+|6.| Authenticity|Entities such as users, processes, systems, and information.|
+|7.| Reliability|Consistency in the intended behaviors and results.|
+
+# Cybersecurity
+
+Ability to protect or defend cyberspace users from cyberattacks.
+
+Cyber Resiliency
+
+Identity
+Protect
+Detect
+Respond
+Recover
+
 ## Confidentiality
 
 * Sensitivity
