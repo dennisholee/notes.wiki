@@ -257,3 +257,18 @@ Advanced Persistent Threat
 |7|Single Factor Cryptographic Device||
 |8|Multi Factor Cryptographic Software||
 |9|Multi Factor Cryptographic Device||
+
+
+
+# DNS
+
+|#|Threat|Attack|Likelihood|Consequence|Mitigation|
+|-|-|-|-|-|-|
+|1|DNS Flooding|DNS flood aimed at the DNS Server.|Significant|Denial of Service.|Rate Limit. Anti-spoofing rules.|
+|2|DNS Flooding|Internal host performing DNS flood against an external victim.|Low|Denial of Service.||
+|3|DNS Flooding|External host performing a DNS flood using our DNS server to attack a victim.|Significant|Denial of Service.||
+|4|DNS Cache Poisoning|DNS cache poisoning effecting sites internal users visit when recursion is turned off or restricted|Significant|||
+|5|DNS Cache Poisoning|DNS cache poisoning effecting sites internal users visit when recursion is turned and on not restricted|High|||
+|6|DNS Cache Poisoning|DNS cache poisoning effecting external users visiting our site when referencing our DNS server|Low|||
+
+Src:[https://www.giac.org/paper/gsna/88/auditing-bind-dns-server-administrators-perspective/105172](https://www.giac.org/paper/gsna/88/auditing-bind-dns-server-administrators-perspective/105172)
