@@ -58,3 +58,10 @@ SSH tunnel to access remote Airflow Web `ssh {username}@{host} -L 8080:{host}:80
 # Airflow Configuration
 
 * `scheduler_heartbeat_sec`
+
+### Bootstrap Issues
+
+`Can't connect to ('::', 8793)`
+
+1. Check port isn't used by another service `netstat -tulpn`
+2. Change the worker port in airflow.cfg `worker_log_server_port = 8794`
