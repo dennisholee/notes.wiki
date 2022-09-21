@@ -12,6 +12,7 @@ Src: [https://towardsdatascience.com/airflow-schedule-interval-101-bbdda31cc463]
 ## Installation
 ```
 apt update
+apt install sqlite3
 apt install python3-pip
 pip install apache-airflow
 ```
