@@ -1,11 +1,11 @@
 
-* Airflow scheduler follows the heartbeat interval and iterate through all DAGs and calculates their next schedule time and compare with wall clock time to examine whether a given DAG should be triggered or not.
+* Airflow scheduler follows the heartbeat interval and iterates through all DAGs and calculates their next scheduled time and compares it with wall clock time to examine whether a given DAG should be triggered or not.
 * `start_date` is simply the date a DAG should be included in the eyes of the Airflow scheduler
 
 Src: [https://towardsdatascience.com/airflow-schedule-interval-101-bbdda31cc463](https://towardsdatascience.com/airflow-schedule-interval-101-bbdda31cc463)
 
 * backfilling allows you to execute a new DAG for historical schedule intervals that occurred in the past
-
+* Airflow will schedule the first execution of our DAG to run at the first scheduled interval after the start date (start + interval)
 
 # Development
 
