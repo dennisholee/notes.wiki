@@ -50,7 +50,9 @@ Get list of task under a DAG `airflow tasks list {DAG_ID}`
 
 Test DAG's task `airflow tasks test {DAG_ID} {TASK_ID} now` or `airflow tasks test {DAG_ID} {TASK_ID} {YYYY-MM-DD}`
 
+## Development Environment
 
+SSH tunnel to access remote Airflow Web `ssh {username}@{host} -L 8080:{host}:8080 -N`
 
 # Airflow Configuration
 
