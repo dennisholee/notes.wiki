@@ -1,3 +1,13 @@
+# Online User Registration
+
+Open AM 7.2
+
+Global Setting: Configure -> Global Service -> User Self-Service -> User Registration -> Enable
+
+Realm Setting: {Realm} -> Services -> Add a Service -> User Self-Service -> User Registration -> User registration -> Enable
+
+
+
 # OpenAM on GCE
 
 Following exercise was conducted on Google Cloud Platform
