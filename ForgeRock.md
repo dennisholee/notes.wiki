@@ -1,3 +1,5 @@
+# OpenAM on GCE
+
 Following exercise was conducted on Google Cloud Platform
 
 
@@ -7,7 +9,7 @@ Following exercise was conducted on Google Cloud Platform
 | Tomcat   | 9.0.22  |
 | Amster   | 6.5.2   |
 
-# Environment Setup
+## Environment Setup
 ```terraform
 resource "google_compute_instance" "bastion" {
   name = "bastion-host"
@@ -37,7 +39,7 @@ resource "google_compute_instance" "bastion" {
 
 ```
 
-# OpenAM Installation
+## OpenAM Installation
 ```sh
 ./amster
 ```
@@ -48,9 +50,9 @@ install-openam --serverUrl http://openam.local:8080/AM-6.5.2 --adminPwd password
 connect -i http://openam.local:8080/AM-6.5.2
 ```
 
-# Configuration
+## Configuration
 
-## Create Realm
+### Create Realm
 ```sh
 create Realms --global --body "{ \"name\" : \"SMEP\", \"active\" : true, \"parentPath\" : \"\/\", \"aliases\" : [\"smep.local\"]  }"
 ```
@@ -89,7 +91,7 @@ query Realms --global
 ```
 </details>
 
-## User Self Service
+### User Self Service
 
 [https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice](https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice)
 
@@ -197,7 +199,7 @@ create UserSelfService --realm SMEP --body "{ \"generalConfig\" : {  \"signingSe
 ```
 </details>
 
-### Register new user
+#### Register new user
 
 ```sh
 curl \
@@ -310,7 +312,7 @@ userpassword:: e1NTSEE1MTJ9U1lUSjdZMmxFNFdTVHVDQTF5aHN6Wkdva3kraFlaSUxwcEFsSjJ
 ```
 </details>
 
-## Get OpenDJ Configuration
+### Get OpenDJ Configuration
 
 ```sh
 query OpenDJ --realm SMEP --filter true
@@ -533,7 +535,7 @@ query OpenDJ --realm SMEP --filter true
 ```
 </details>
 
-## Register OAuth2 Client
+### Register OAuth2 Client
 
 [https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-oauth2clients-realm-ops-create](https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-oauth2clients-realm-ops-create)
 
@@ -602,7 +604,7 @@ Replace to body content with the following extract (escaped characters needed):
 ```
 </details>
 
-# Useful Links
+## Useful Links
 * https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
 * https://www.jsonschemavalidator.net/
 * https://www.freeformatter.com/json-escape.html
