@@ -1,3 +1,14 @@
+# Open AM
+
+## Session
+
+Authentication session
+
+Session storage location options:
+1. Server side - Core Token Service (CTS) token store
+2. Client side - JWT
+3. In-Memory
+
 # Online User Registration
 
 Open AM 7.2
