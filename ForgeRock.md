@@ -629,3 +629,13 @@ Replace to body content with the following extract (escaped characters needed):
 * https://backstage.forgerock.com/docs/amster/6.5/entity-reference/
 * https://www.jsonschemavalidator.net/
 * https://www.freeformatter.com/json-escape.html
+
+# Identity Gateway (IG)
+
+## Useful Links
+* Download site: https://backstage.forgerock.com/downloads/browse/ig/featured
+* Installation: https://backstage.forgerock.com/docs/ig/7.2/getting-started/start-product.html#starting-tomcat
+
+
+
+
