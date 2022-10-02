@@ -9,7 +9,14 @@ Session storage location options:
 2. Client side - JWT
 3. In-Memory
 
-# Online User Registration
+
+## Intelligent Authentication
+
+https://openam.forest.io:8443/openam/XUI/?realm=worksite&service=myCredentialLogin#login/
+
+
+
+## Online User Registration
 
 Open AM 7.2
 
@@ -19,7 +26,7 @@ Realm Setting: {Realm} -> Services -> Add a Service -> User Self-Service -> User
 
 
 
-# OpenAM on GCE
+## OpenAM on GCE
 
 Following exercise was conducted on Google Cloud Platform
 
@@ -30,7 +37,7 @@ Following exercise was conducted on Google Cloud Platform
 | Tomcat   | 9.0.22  |
 | Amster   | 6.5.2   |
 
-## Environment Setup
+### Environment Setup
 ```terraform
 resource "google_compute_instance" "bastion" {
   name = "bastion-host"
@@ -60,7 +67,7 @@ resource "google_compute_instance" "bastion" {
 
 ```
 
-## OpenAM Installation
+### OpenAM Installation
 ```sh
 ./amster
 ```
@@ -71,9 +78,9 @@ install-openam --serverUrl http://openam.local:8080/AM-6.5.2 --adminPwd password
 connect -i http://openam.local:8080/AM-6.5.2
 ```
 
-## Configuration
+### Configuration
 
-### Create Realm
+#### Create Realm
 ```sh
 create Realms --global --body "{ \"name\" : \"SMEP\", \"active\" : true, \"parentPath\" : \"\/\", \"aliases\" : [\"smep.local\"]  }"
 ```
@@ -112,7 +119,7 @@ query Realms --global
 ```
 </details>
 
-### User Self Service
+#### User Self Service
 
 [https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice](https://backstage.forgerock.com/docs/amster/6.5/entity-reference/#sec-amster-entity-userselfservice)
 
