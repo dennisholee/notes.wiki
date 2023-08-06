@@ -1,4 +1,6 @@
-# Terraform Setup
+# Terraform
+
+## Setup CLI
 
 Run the following from the working directory.
 
@@ -24,4 +26,14 @@ curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
 # Install Terraform
 # Follow instructions in https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli
+```
+
+## Login to Azure via Command Line
+
+`az login`
+
+## Initialize Terraform
+
+```
+terraform init
 ```
