@@ -65,6 +65,10 @@ Tags
 
 ## Conditional Access Policy
 
+Conditional Access:
+* Grant - https://docs.microsoft.com/en-us/azure/active-directory/conditional-access/concept-conditional-access-grant
+* Session - https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/concept-conditional-access-session
+
 
 ## Azure Device Identities:
 
