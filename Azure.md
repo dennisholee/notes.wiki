@@ -92,3 +92,10 @@ Conditional Access:
    * Typical use case:
      * User login using organization's Windows AD
 
+
+# Virtual Machines
+
+## First time bootstrap
+
+Cloud-Init
+Azure Linux Agent (WALA)
