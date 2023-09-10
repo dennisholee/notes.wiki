@@ -93,6 +93,18 @@ Conditional Access:
      * User login using organization's Windows AD
 
 
+## Multi Factor Authentication
+
+Usage Model:
+* Per Authentication: 
+  * Purchasing model that charges per authentication. 
+  * Typically used for scenarios that use Azure Multi-Factor Authentication in a consumer-facing application
+* Per Enabled User:
+  * Purchasing model that charges per enabled user.
+  * Typically used for employee access to applications such as Office 365.
+
+Src: https://github.com/toddkitta/azure-content/blob/master/articles/multi-factor-authentication/multi-factor-authentication-get-started-cloud.md
+
 # Virtual Machines
 
 ## First time bootstrap
