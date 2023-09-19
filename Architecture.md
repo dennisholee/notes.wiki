@@ -51,6 +51,22 @@ Speed of delivery goes up as the system matures and more components are build th
 
 Src: [http://www.waynecliffordbarker.co.za/2019/03/23/volatility-based-decomposition-for-microservices/](http://www.waynecliffordbarker.co.za/2019/03/23/volatility-based-decomposition-for-microservices/)
 
+
+# Technology Strategy Gaps
+
+Things you need to do in the future to successfully implement your strategies.
+
+1. Develop a clear and unambiguous understanding of the current state
+2. Define the desired end state
+3. Conduct a Gap Analysis exercise
+4. Prioritize the findings from the Gap Analysis exercise into a series of gap closure strategies
+5. Discover the optimum sequence of actions (recognizing predecessor – successor relationships)
+6. Develop and Publish the Road Map
+
+Src: https://pragmaticarchitect.wordpress.com/2013/06/11/how-to-build-a-roadmap-gap-analysis/
+
+
+
 # Useful Link
 * [https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Framework%20Governance%20and%20Management%20Objectives.pdf](https://github.com/dennisholee/notes/blob/master/COBIT%202019%20-%20Framework%20Governance%20and%20Management%20Objectives.pdf)
 * [https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf](https://github.com/dennisholee/notes/blob/master/The%20European%20Foundational%20ICT%20Body%20of%20Knowledge%201.0.pdf)
