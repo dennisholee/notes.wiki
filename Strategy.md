@@ -75,3 +75,23 @@ Characteristics
 3. Guidelines
 4. Procedures
 5. Baselines
+
+Operating Gaps - Things you currently do not do well.
+Strategic Gaps - Things you need to to in the future to successfully implement your strategies.
+
+Playbook
+
+Purpose
+* Determine goals
+* Create activities list
+* Use 80 / 20 where 20 % of the effort solves 80% of the problem
+* Break down large task
+* Say NO to non-essential task
+
+Priority
+
+People
+
+Productivity
+
+Mindset
