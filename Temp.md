@@ -1,32 +1,3 @@
-Architecture
-The Channel Component is structured as a distributed system with the following sub-components:
-Message Broker: Handles asynchronous communication by queuing or streaming payloads (e.g., Kafka, RabbitMQ, AWS SQS).
-
-API Gateway: Manages synchronous communication via REST or gRPC APIs for real-time interactions.
-
-Payload Validator: Validates payload formats and schemas to ensure compatibility with downstream systems.
-
-Transport Manager: Coordinates payload delivery based on the communication mode (synchronous or asynchronous) and destination requirements.
-
-Observability Agent: Collects metrics, logs, and traces for data flows and transport events.
-
-Configuration Interface: Allows the Operations Team to configure transport settings (e.g., queue priorities, API timeouts).
-
-High-Level Architecture Diagram (Text-Based):
-
-[Data Orchestration Layer / Routing Engine]
-          |
-          v
-[Channel Component]
-  - Message Broker (Asynchronous) --> Payload Validator
-  - API Gateway (Synchronous) --> Payload Validator
-  - Transport Manager --> [Security Gateway]
-  - Observability Agent --> [Tracing Agent]
-  - Configuration Interface
-          |
-          v
-[Priority Queue / Load Balancer / Target Applications]
-
 Workflow
 Payload Ingestion:
 Asynchronous: Payloads arrive at the Message Broker (e.g., Kafka topic, RabbitMQ queue) from the Data Orchestration Layer or Routing Engine.
