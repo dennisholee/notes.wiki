@@ -1,99 +1,110 @@
 Architecture
 The Channel Component is structured as a distributed system with the following sub-components:
-Message Broker: The core system (e.g., Kafka, RabbitMQ) that manages message queues or topics for payload transport.
+Message Broker: Handles asynchronous communication by queuing or streaming payloads (e.g., Kafka, RabbitMQ, AWS SQS).
 
-Producer Interface: Handles payload ingestion from the Routing Engine or Data Orchestration Layer, formatting and publishing messages to the broker.
+API Gateway: Manages synchronous communication via REST or gRPC APIs for real-time interactions.
 
-Consumer Interface: Retrieves payloads from the broker and delivers them to downstream components (e.g., Priority Queue, Load Balancer) or endpoints.
+Payload Validator: Validates payload formats and schemas to ensure compatibility with downstream systems.
 
-Schema Validator: Ensures payloads conform to expected formats (e.g., JSON, Avro) using a schema registry.
+Transport Manager: Coordinates payload delivery based on the communication mode (synchronous or asynchronous) and destination requirements.
 
-Persistence Layer: Stores payloads temporarily to ensure durability during failures.
+Observability Agent: Collects metrics, logs, and traces for data flows and transport events.
 
-Observability Module: Collects metrics (e.g., queue depth, message latency) and logs for monitoring, integrating with the Tracing Agent.
-
-Configuration Manager: Manages broker settings (e.g., topic partitions, retention policies) and supports dynamic updates.
+Configuration Interface: Allows the Operations Team to configure transport settings (e.g., queue priorities, API timeouts).
 
 High-Level Architecture Diagram (Text-Based):
 
 [Data Orchestration Layer / Routing Engine]
           |
-          v (Publish: Kafka/AMQP/HTTP)
+          v
 [Channel Component]
-  - Producer Interface --> Message Broker --> Persistence Layer
-  - Consumer Interface --> Schema Validator
-  - Configuration Manager
-  - Observability Module --> [Tracing Agent]
+  - Message Broker (Asynchronous) --> Payload Validator
+  - API Gateway (Synchronous) --> Payload Validator
+  - Transport Manager --> [Security Gateway]
+  - Observability Agent --> [Tracing Agent]
+  - Configuration Interface
           |
-          v (Consume: AMQP/HTTP)
+          v
 [Priority Queue / Load Balancer / Target Applications]
 
 Workflow
 Payload Ingestion:
-The Producer Interface receives payloads from the Routing Engine’s Output Dispatcher or Data Orchestration Layer via a supported protocol (e.g., Kafka topic, AMQP queue, HTTP POST).
+Asynchronous: Payloads arrive at the Message Broker (e.g., Kafka topic, RabbitMQ queue) from the Data Orchestration Layer or Routing Engine.
 
-The Schema Validator validates payload format against a schema (e.g., Avro schema in Confluent Schema Registry).
+Synchronous: Payloads are received via the API Gateway (e.g., REST POST request) from the Routing Engine or external systems.
 
-Message Queuing:
-The Message Broker stores payloads in topics (Kafka) or queues (RabbitMQ), with partitioning for scalability.
+Payload Validation:
+The Payload Validator checks payload format and schema (e.g., JSON, Avro) using a schema registry (e.g., Confluent Schema Registry).
 
-The Persistence Layer ensures durability by storing messages until they are consumed.
+Invalid payloads are rejected or sent to a dead letter queue (via Failover Handler).
 
-Payload Delivery:
-The Consumer Interface retrieves payloads from the broker and forwards them to the Priority Queue, Load Balancer, or Target Applications.
+Transport Coordination:
+The Transport Manager determines the delivery mode:
+Asynchronous: Publishes payloads to a queue or topic (e.g., RabbitMQ for prioritization, Kafka for streaming).
 
-Uses Service Discovery to resolve endpoint addresses for direct delivery.
+Synchronous: Sends payloads via API calls (e.g., HTTP POST) to resolved endpoints.
 
-Failure Handling:
-If delivery fails, the Consumer Interface notifies the Failover Handler for retries or rerouting.
+Queries Service Discovery for endpoint addresses if needed.
 
-Undeliverable payloads are stored in a dead letter queue for later analysis.
-
-Configuration Updates:
-The Configuration Manager adjusts broker settings (e.g., retention policies, partitions) via API or UI, supporting dynamic scaling.
+Secure Delivery:
+The Transport Manager integrates with the Security Gateway to encrypt payloads (TLS) and apply authentication (e.g., OAuth, JWT).
 
 Observability:
-The Observability Module logs message events (e.g., publish, consume) and metrics (e.g., throughput, latency) to the Tracing Agent.
+The Observability Agent logs transport events (e.g., message published, API response time) and sends metrics/traces to the Tracing Agent.
+
+Configuration:
+The Configuration Interface allows the Operations Team to adjust settings (e.g., queue priorities, API timeouts) via API or UI.
+
+Delivery:
+Asynchronous: Payloads are delivered to the Priority Queue, Load Balancer, or Target Applications via the Message Broker.
+
+Synchronous: Payloads are sent directly to endpoints or components via the API Gateway, with immediate response handling.
 
 Key Features
-The Channel Component incorporates the following features to meet its objectives and align with the design principles:
-Asynchronous Messaging:
-Supports publish-subscribe (Kafka topics) and queue-based (RabbitMQ, AWS SQS) models for flexible communication.
+The Channel Component supports both synchronous and asynchronous communication with the following features:
+Synchronous Communication:
+Supports REST, gRPC, or WebSocket for real-time, low-latency interactions.
 
-Enables decoupling of producers and consumers for independent operation.
+Configurable timeouts and retries for API calls.
 
-Durable Storage:
-Persists payloads in the Persistence Layer (e.g., Kafka’s log storage) to prevent data loss during failures.
+Immediate response handling for feedback (e.g., success/failure status).
 
-Configurable retention policies (e.g., time-based or size-based).
+Asynchronous Communication:
+Supports publish-subscribe (Kafka) and queue-based (RabbitMQ, AWS SQS) models.
 
-Schema Validation:
-Validates payloads using a schema registry (e.g., Confluent Schema Registry) to ensure format consistency.
+Durable storage for payloads to prevent data loss.
 
-Supports multiple formats (e.g., JSON, Avro, Protobuf).
+Priority queuing for time-sensitive payloads.
 
-Multi-Protocol Support:
-Handles protocols like Kafka, AMQP, HTTP, and gRPC for compatibility with diverse components and endpoints.
+Payload Validation:
+Validates data formats (e.g., JSON, Avro) using schema registries.
+
+Rejects invalid payloads or routes them to a dead letter queue.
 
 Scalability:
-Scales horizontally by adding broker nodes or partitions (e.g., Kafka clusters).
+Scales horizontally with additional broker nodes (Kafka) or API gateway instances (e.g., Kong).
 
-Supports high-throughput scenarios with parallel processing.
+Supports partitioning (Kafka topics) or sharding (SQS queues) for high throughput.
 
 Reliability:
-Ensures at-least-once or exactly-once delivery semantics (e.g., Kafka’s idempotent producers).
+Ensures no data loss with persistent storage (Kafka) or retry mechanisms (RabbitMQ).
 
-Integrates with the Failover Handler for retry and dead letter queue management.
+Integrates with the Failover Handler for failed deliveries.
 
 Security:
-Enforces encryption (TLS) and authentication (e.g., SASL, OAuth) via integration with the Security Gateway.
+Enforces TLS encryption and authentication (OAuth, JWT) via the Security Gateway.
 
-Validates message integrity to prevent tampering.
+Validates payload integrity (e.g., checksums).
 
 Observability:
-Exports metrics (e.g., queue depth, message latency) to Prometheus.
+Exports metrics (e.g., message throughput, API latency) to Prometheus.
 
-Supports tracing (e.g., Jaeger) for end-to-end message tracking.
+Supports distributed tracing (Jaeger) for end-to-end payload tracking.
 
-Logs events for auditing and debugging.
+Logs transport events for auditing and debugging.
+
+Configurability:
+Supports dynamic updates to transport settings (e.g., queue sizes, API rate limits).
+
+Provides a REST API or UI for configuration management.
 
