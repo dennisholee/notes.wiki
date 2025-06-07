@@ -1,73 +1,105 @@
- Workflow
-Payload Ingestion:
-The Input Processor receives payloads from a message broker (e.g., Kafka) or API endpoint.
+he Service Discovery component is designed as a modular, scalable, and resilient system that integrates seamlessly with the Data Routing Layer. It leverages industry-standard service discovery mechanisms (e.g., Consul, Kubernetes DNS) and supports both push and pull models for service registration and discovery. Below is a detailed breakdown of its design, including architecture, sub-components, workflows, and key features.
+Architecture
+The Service Discovery component is structured as a distributed system with the following sub-components:
+Service Registry: A database or in-memory store that maintains a catalog of registered services, their addresses, and metadata (e.g., health status, tags).
 
-Validates payload format (e.g., JSON, Avro) and integrity (e.g., checksums) using schemas from the Data Orchestration Layer.
+Registration Handler: Processes service registration and deregistration requests from target applications or orchestration platforms.
 
-Rule Evaluation:
-The Rule Evaluator retrieves active routing rules from the Rule Store.
+Health Monitor: Periodically checks the health of registered services and updates their status in the registry.
 
-Evaluates payload attributes (e.g., metadata fields like destination, priority, or content-based conditions) against rules.
+Query Resolver: Handles queries from the Routing Engine and other components, returning resolved endpoint addresses or instance lists.
 
-Supports complex logic (e.g., regex, conditional branching, or custom scripts).
+Configuration Interface: Allows the Operations Team to manage service discovery settings (e.g., health check intervals, timeouts).
 
-Destination Selection:
-Determines the target endpoint(s) based on rule outcomes (e.g., specific application, queue, or region).
+Observability Agent: Collects metrics, logs, and traces for discovery events and integrates with the Tracing Agent.
 
-Handles multi-destination routing (e.g., fan-out to multiple endpoints).
+High-Level Architecture Diagram (Text-Based):
 
-Payload Dispatch:
-The Output Dispatcher forwards the payload to the Priority Queue, Load Balancer, or directly to endpoints via APIs or message brokers.
+[Target Applications / Kubernetes]
+          |
+          v (Registration/Health Checks)
+[Service Discovery]
+  - Registration Handler --> Service Registry
+  - Health Monitor --> Service Registry
+  - Query Resolver --> Service Registry
+  - Configuration Interface
+  - Observability Agent --> [Tracing Agent]
+          |
+          v (DNS/HTTP)
+[Routing Engine / Load Balancer / Failover Handler]
 
-Applies security policies (e.g., encryption) via integration with the Security Gateway.
+Workflow
+Service Registration:
+Target applications or orchestration platforms (e.g., Kubernetes) register services with the Registration Handler via APIs (e.g., HTTP) or DNS.
 
-Monitoring and Feedback:
-The Observability Module logs routing decisions, tracks performance metrics (e.g., latency, throughput), and generates traces (e.g., using Jaeger).
+Registration includes service name (e.g., order-service), address (e.g., 10.0.0.1:8080), and metadata (e.g., region, version).
 
-Failures are reported to the Failover Handler for retries or rerouting.
+The Service Registry stores this information.
+
+Health Monitoring:
+The Health Monitor periodically pings registered services (e.g., via HTTP health endpoints) to verify availability.
+
+Updates the Service Registry with health status (e.g., UP, DOWN) and removes unhealthy instances.
+
+Query Resolution:
+The Routing Engine’s Output Dispatcher or Load Balancer queries the Query Resolver with a service name (e.g., order-service).
+
+The Query Resolver retrieves healthy instances from the Service Registry and returns their addresses (e.g., a list of IPs for load balancing).
 
 Dynamic Updates:
-The Configuration Manager applies runtime rule updates (e.g., via a REST API or UI) stored in the Rule Store, ensuring no downtime.
+The Configuration Interface allows the Operations Team to adjust settings (e.g., health check frequency) via API or UI.
 
-Key Features
-The Routing Engine incorporates the following features to meet its objectives and align with the design principles:
-Rule-Based Routing:
-Supports configurable rules based on payload attributes (e.g., type: "urgent", region: "EU").
-
-Examples: Route payloads with priority: high to a specific queue, or route based on regex matching content.
-
-Dynamic Rule Updates:
-Allows real-time rule modifications via API or UI without restarting the engine.
-
-Uses a hot-reload mechanism to apply changes seamlessly.
-
-Multi-Protocol Support:
-Handles payloads over various protocols (e.g., HTTP/HTTPS, MQTT, AMQP) for compatibility with diverse endpoints.
-
-Extensible Logic:
-Supports custom routing scripts (e.g., JavaScript, Python) or plugins for complex logic.
-
-Integrates with external decision engines (e.g., Drools for rule-based systems).
-
-High Throughput and Low Latency:
-Processes large volumes of payloads using in-memory processing and parallelization.
-
-Leverages distributed architectures (e.g., sharded Kafka topics) for scalability.
-
-Fault Tolerance:
-Integrates with the Failover Handler to retry failed deliveries or reroute to backup endpoints.
-
-Stores undeliverable payloads in a dead letter queue for later analysis.
-
-Security Integration:
-Enforces encryption (TLS) and authentication (OAuth, JWT) via the Security Gateway.
-
-Validates payload integrity to prevent tampering.
+Changes are applied to the Service Registry or Health Monitor without downtime.
 
 Observability:
-Provides real-time metrics (e.g., routing latency, error rates) via Prometheus.
+The Observability Agent logs registration, health check, and query events, sending metrics (e.g., resolution latency) and traces to the Tracing Agent.
 
-Supports distributed tracing (e.g., Jaeger) for end-to-end payload tracking.
+Failure Handling:
+If a service becomes unavailable, the Health Monitor marks it as DOWN, and the Query Resolver excludes it from responses.
 
-Logs detailed routing decisions for debugging and auditing.
+The Failover Handler queries the Query Resolver for alternative endpoints.
+
+Key Features
+The Service Discovery component incorporates the following features to meet its objectives and align with the design principles:
+Dynamic Service Registration:
+Supports both manual registration (via API) and automatic registration (e.g., via Kubernetes sidecars).
+
+Handles metadata like service tags (e.g., region: EU, version: 1.2) for fine-grained routing.
+
+Health Monitoring:
+Performs active health checks (e.g., HTTP, TCP) and passive monitoring (e.g., detecting failed queries).
+
+Configurable health check intervals and timeouts.
+
+Query Resolution:
+Resolves service names to single endpoints or lists of instances for load balancing.
+
+Supports DNS-based (e.g., SRV records) and API-based (e.g., HTTP) queries.
+
+Load Balancing Integration:
+Provides instance lists with weights or priorities for the Load Balancer.
+
+Supports client-side load balancing for low-latency scenarios.
+
+Scalability:
+Handles high query volumes using a distributed registry (e.g., Consul’s gossip protocol).
+
+Scales horizontally with multiple registry nodes.
+
+Resilience:
+Maintains consistency in the Service Registry using eventual consistency models (e.g., Consul’s Raft consensus).
+
+Caches resolved endpoints to reduce latency during registry failures.
+
+Security:
+Secures registration and query APIs with TLS and authentication (e.g., Consul ACLs, Kubernetes RBAC).
+
+Validates service registration requests to prevent unauthorized entries.
+
+Observability:
+Exports metrics (e.g., query latency, health check failures) to Prometheus.
+
+Supports distributed tracing (e.g., Jaeger) for tracking resolution requests.
+
+Logs registration and health events for auditing.
 
