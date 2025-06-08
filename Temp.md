@@ -1,3 +1,5 @@
+```
+
 @startuml
 actor "Data Orchestration Layer" as DOL
 participant "Channel Component" as CC
@@ -42,3 +44,5 @@ CDRC -> RS: Update rule weights (if needed)
 CDRC -> TA: Log feedback metric
 
 @enduml
+
+```
