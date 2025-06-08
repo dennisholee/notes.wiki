@@ -1,123 +1,227 @@
-Solution Description
-The Journal Component is a dedicated system for persistently storing and managing records of all routing events, payloads, and metadata in the Data Routing Layer. It captures every significant action (e.g., payload received, routed, failed, or retried) to support auditing, recovery, and observability. It integrates with the Routing Engine, Channel Component, Failover Handler, and Tracing Agent to record their activities and ensure a comprehensive event history.
-Key Objectives
-Event Persistence: Store all routing events and payloads in a durable, tamper-proof manner.
+payloadId
+Type: String (UUID format, e.g., 123e4567-e89b-12d3-a456-426614174000)
 
-Auditability: Provide a complete, queryable log for compliance and forensic analysis.
+Purpose: Uniquely identifies each payload for tracking, auditing, and deduplication.
 
-Recovery Support: Enable replay or reprocessing of events for fault recovery or debugging.
+Usage by Components:
+Routing Engine: Tracks payloads through the routing process, ensuring idempotency (e.g., avoiding duplicate routing).
 
-Scalability: Handle high volumes of events in distributed environments.
+Channel Component: Logs payloadId for transport events to correlate messages across queues or APIs.
 
-Interoperability: Support integration with various components and external systems (e.g., analytics platforms).
+Journal Component: Indexes payloads by payloadId for auditing and querying (e.g., “find all events for payload 123e4567...”).
 
-Observability: Expose journaled data for monitoring and analysis.
+Tracing Agent: Associates payloadId with metrics and traces for end-to-end visibility.
 
-Role in the Data Routing Layer
-Input: Receives events and payloads from the Routing Engine, Channel Component, Failover Handler, and Tracing Agent.
+Failover Handler: Uses payloadId to track failed payloads in the dead letter queue and prevent duplicate retries.
 
-Processing: Stores events with metadata (e.g., timestamp, payload ID, routing decision) in a persistent store, ensuring durability and queryability.
+Design Principle Alignment: Observability (enables tracking), Resilience (supports idempotency), Interoperability (standard UUID format).
 
-Output: Provides queryable access to journaled data for auditing, debugging, or recovery, and forwards relevant data to the Tracing Agent for real-time monitoring.
+timestamp
+Type: String (ISO 8601 format, e.g., 2025-06-08T07:44:00Z)
 
-Integration: Works with the Security Gateway for secure storage and access, and the Operations Team for configuration and querying.
+Purpose: Records when the payload was created, aiding in time-based routing, expiration, and auditing.
 
-Design of the Journal Component
-The Journal Component is designed as a modular, scalable, and resilient system that complements the existing Data Routing Layer components. It leverages event sourcing or log-based storage technologies (e.g., Kafka for short-term persistence, Elasticsearch for long-term storage) to ensure durability and accessibility.
-Architecture
-The Journal Component is structured with the following sub-components:
-Event Collector: Captures events and payloads from other components (e.g., Routing Engine, Channel Component) via APIs or message brokers.
+Usage by Components:
+Routing Engine: Uses timestamp for time-sensitive rules (e.g., “route payloads created < 1 hour ago to urgent-queue”).
 
-Event Store: Persistently stores events and payloads with metadata in a durable database or log system.
+Priority Queue: Prioritizes older payloads in FIFO scenarios within priority levels.
 
-Query Engine: Provides search and retrieval capabilities for journaled data, supporting auditing and debugging.
+Journal Component: Logs timestamp for chronological event ordering and querying (e.g., “events after 2025-06-08”).
 
-Retention Manager: Manages event retention policies (e.g., TTL, archival) to comply with storage or compliance requirements.
+Payload Management Component: Adds timestamp if missing during enrichment.
 
-Observability Agent: Exports metrics and logs for journal operations, integrating with the Tracing Agent.
+Failover Handler: Checks timestamp against ttl to determine if a payload is still valid for retry.
 
-Configuration Interface: Allows the Operations Team to configure retention policies, access controls, and query settings.
+Design Principle Alignment: Observability (time-based analysis), Resilience (expiration logic), Scalability (time-based partitioning in storage).
 
-High-Level Architecture Diagram (Text-Based):
+source
+Type: String (e.g., DataOrchestrationLayer)
 
-[Routing Engine / Channel Component / Failover Handler]
-          |
-          v (Kafka/REST)
-[Journal Component]
-  - Event Collector --> Event Store
-  - Query Engine --> Event Store
-  - Retention Manager --> Event Store
-  - Observability Agent --> [Tracing Agent]
-  - Configuration Interface
-          |
-          v (REST)
-[Operations Team / Analytics Systems]
+Purpose: Identifies the system or component that generated the payload, supporting auditing and routing decisions.
 
-Workflow
-Event Capture:
-The Event Collector subscribes to events from the Channel Component (e.g., Kafka topics), Routing Engine (e.g., routing decisions), and Failover Handler (e.g., failed deliveries).
+Usage by Components:
+Routing Engine: Applies source-specific rules (e.g., “payloads from DataOrchestrationLayer to service-x”).
 
-Events include payload metadata (e.g., ID, timestamp, destination) and routing details (e.g., rule applied, endpoint resolved).
+Journal Component: Records source for traceability (e.g., auditing payload origins).
 
-Event Storage:
-The Event Store persists events in a durable system (e.g., Kafka for short-term, Elasticsearch for long-term).
+Tracing Agent: Logs source in traces to track payload flow origins.
 
-Indexes events for efficient querying (e.g., by payload ID, timestamp, or status).
+Design Principle Alignment: Observability (source tracking), Interoperability (standardized source identifiers), Modularity (decouples source-specific logic).
 
-Querying and Retrieval:
-The Query Engine handles queries from the Operations Team or external systems (e.g., analytics platforms) via REST APIs or a UI.
+destination
+Type: String or null (e.g., order-service, null)
 
-Supports searches by criteria like payload type, destination, or error status.
+Purpose: Specifies the target service or endpoint, if known; null allows the Routing Engine to determine it dynamically.
 
-Retention Management:
-The Retention Manager enforces retention policies (e.g., delete events after 30 days) or archives data to cold storage (e.g., AWS S3).
+Usage by Components:
+Routing Engine: Uses destination if provided, or determines it via rules and Service Discovery if null.
 
-Ensures compliance with regulations (e.g., GDPR data retention rules).
+Channel Component: Routes payloads to the specified destination via queues or APIs.
 
-Observability:
-The Observability Agent logs journal operations (e.g., events stored, queries executed) and sends metrics (e.g., storage usage, query latency) to the Tracing Agent.
+Load Balancer: Queries Service Discovery to resolve destination to multiple endpoints for distribution.
 
-Configuration:
-The Configuration Interface allows the Operations Team to update retention policies, access controls, or query settings via API/UI.
+Failover Handler: Uses destination to find alternative endpoints for failed deliveries.
 
-Recovery:
-The Query Engine supports event replay for recovery (e.g., resending failed payloads to the Failover Handler).
+Design Principle Alignment: Flexibility (supports static or rule-based routing), Scalability (dynamic resolution via Service Discovery), Loose Coupling (abstracts endpoint details).
 
-Key Features
-Event Persistence:
-Stores all routing events (e.g., payload received, routed, failed) with metadata.
+priority
+Type: String (enum: low, medium, high, urgent)
 
-Supports durable storage with replication for reliability.
+Purpose: Indicates the urgency of the payload for prioritization.
 
-Auditability:
-Provides a tamper-proof log for compliance (e.g., GDPR, HIPAA).
+Usage by Components:
+Priority Queue: Orders payloads based on priority (e.g., urgent payloads processed first).
 
-Supports queries for auditing (e.g., “show all payloads routed to order-service”).
+Routing Engine: Applies priority-based routing rules (e.g., “high-priority to fast-queue”).
 
-Recovery Support:
-Enables event replay for failed deliveries or system recovery.
+Channel Component: Routes high-priority payloads to dedicated queues in asynchronous mode.
 
-Integrates with the Failover Handler for reprocessing dead letter queue entries.
+Journal Component: Logs priority for auditing (e.g., “urgent payloads processed”).
 
-Scalability:
-Handles high event volumes with distributed storage (e.g., Kafka, Elasticsearch clusters).
+Design Principle Alignment: Scalability (prioritizes critical workloads), Observability (tracks priority for performance analysis), Resilience (ensures timely delivery of urgent payloads).
 
-Scales horizontally with additional nodes.
+type:
+Type: String (e.g., order, transaction)
 
-Interoperability:
-Supports integration with analytics platforms (e.g., Splunk, Grafana) via APIs.
+Purpose: Classifies the payload to inform routing and processing rules.
 
-Handles multiple event formats (e.g., JSON, Avro).
+Usage by Components:
+Routing Engine: Uses type for rule-based routing (e.g., “order payloads to order-service”).
 
-Security:
-Secures event storage and access with TLS and authentication (e.g., RBAC, JWT).
+Payload Management Component: Validates type-specific schemas or applies type-specific transformations.
 
-Integrates with the Security Gateway for secure data transfer.
+Journal Component: Logs type for querying (e.g., “all order payloads”).
 
-Observability:
-Exports metrics (e.g., event ingestion rate, storage usage) to Prometheus.
+Tracing Agent: Includes type in traces for filtering events by payload type.
 
-Supports tracing (Jaeger) for tracking event flows.
+Design Principle Alignment: Extensibility (supports new types via rules), Interoperability (standardized classification), Observability (type-based analysis).
 
-Logs events for debugging and compliance.
+correlationId
+Type: String (UUID format, e.g., 789a1234-b56c-78d9-e012-345678901234)
+
+Purpose: Links related payloads across systems for end-to-end tracking (e.g., a transaction spanning multiple services).
+
+Usage by Components:
+Routing Engine: Propagates correlationId to maintain context across routing hops.
+
+Channel Component: Includes correlationId in transport metadata for tracking.
+
+Journal Component: Indexes correlationId for querying related events (e.g., “all events for correlationId 789a1234...”).
+
+Tracing Agent: Uses correlationId to correlate traces across distributed systems.
+
+Design Principle Alignment: Observability (end-to-end tracking), Interoperability (cross-system correlation), Resilience (context preservation).
+
+tenantId
+Type: String (e.g., tenant-abc123)
+
+Purpose: Identifies the tenant or organization associated with the payload, supporting multi-tenancy.
+
+Usage by Components:
+Routing Engine: Applies tenant-specific routing rules (e.g., “tenant-abc123 to tenant-specific-queue”).
+
+Channel Component: Ensures tenant isolation in queues or API routes.
+
+Security Gateway: Validates tenantId against access policies (e.g., RBAC).
+
+Journal Component: Logs tenantId for tenant-specific auditing.
+
+Payload Management Component: Enriches payloads with tenant-specific metadata.
+
+Design Principle Alignment: Modularity (tenant isolation), Security (access control), Scalability (multi-tenant support).
+
+version
+Type: String (semantic version, e.g., 1.0.0)
+
+Purpose: Specifies the schema version of the payload for backward compatibility and validation.
+
+Usage by Components:
+Channel Component: Validates payloads against the correct schema version in the schema registry.
+
+Payload Management Component: Applies version-specific transformations or validations.
+
+Routing Engine: Uses version for version-specific routing rules.
+
+Journal Component: Logs version for auditing schema evolution.
+
+Design Principle Alignment: Extensibility (schema evolution), Interoperability (versioned schemas), Resilience (backward compatibility).
+
+ttl (Time-to-Live)
+Type: Integer (seconds, e.g., 3600)
+
+Purpose: Defines how long the payload remains valid, enabling expiration to prevent stale data processing.
+
+Usage by Components:
+Routing Engine: Discards payloads if ttl has expired.
+
+Channel Component: Enforces ttl in queues to drop expired payloads.
+
+Failover Handler: Checks ttl before retrying failed payloads.
+
+Journal Component: Applies ttl for retention policies (e.g., delete after expiration).
+
+Design Principle Alignment: Resilience (prevents stale data), Scalability (reduces storage overhead), Observability (tracks expiration events).
+
+security
+Type: Object with sub-fields (authToken, encryption, signature)
+
+Purpose: Provides security-related metadata for authentication, encryption, and integrity.
+
+Sub-Fields:
+authToken (String or null, e.g., JWT): Authentication token for secure access to endpoints.
+
+encryption (String, enum: none, TLS, AES): Specifies encryption method for payload transport or storage.
+
+signature (String or null, e.g., sha256:abc123...): Digital signature for verifying payload integrity.
+
+Usage by Components:
+Security Gateway: Validates authToken, enforces encryption, and verifies signature.
+
+Channel Component: Applies encryption during transport (e.g., TLS for APIs, SSL for Kafka).
+
+Routing Engine: Propagates security metadata to downstream components.
+
+Journal Component: Logs security details for auditing (e.g., encryption method used).
+
+Design Principle Alignment: Security (authentication, encryption, integrity), Observability (security event logging), Interoperability (standard security protocols).
+
+routingHints
+Type: Object with flexible sub-fields (e.g., region, tags)
+
+Purpose: Provides additional metadata to guide routing decisions, allowing custom attributes.
+
+Sub-Fields:
+region (String, e.g., US): Geographic region for region-specific routing.
+
+tags (Array of strings, e.g., ["urgent", "sales"]): Custom tags for rule-based routing.
+
+Usage by Components:
+Routing Engine: Uses routingHints for complex routing rules (e.g., “region: US to us-queue”, “tag: urgent to fast-queue”).
+
+Payload Management Component: Enriches routingHints with additional metadata (e.g., inferred region).
+
+Journal Component: Logs routingHints for auditing routing decisions.
+
+Design Principle Alignment: Extensibility (custom routing attributes), Observability (tracks routing logic), Interoperability (flexible metadata).
+
+observability
+Type: Object with sub-fields (traceId, spanId)
+
+Purpose: Supports distributed tracing and monitoring of payload journeys.
+
+Sub-Fields:
+traceId (String, UUID format, e.g., 456f7890-12ab-34cd-56ef-789012345678): Unique identifier for the entire trace across systems.
+
+spanId (String, e.g., 1234567890abcdef): Identifier for the current processing step (span).
+
+Usage by Components:
+Tracing Agent: Uses traceId and spanId to build distributed traces (e.g., via Jaeger).
+
+Routing Engine: Propagates observability metadata to track routing steps.
+
+Channel Component: Includes traceId in transport logs for correlation.
+
+Journal Component: Logs observability metadata for trace reconstruction.
+
+Design Principle Alignment: Observability (end-to-end tracing), Interoperability (standard tracing formats), Scalability (trace-based debugging).
 
