@@ -1,74 +1,96 @@
-This taxonomy provides a standardized pattern for writing clear, concise, and consistent Jira ticket summaries. It ensures summaries are actionable, descriptive, and aligned with Agile best practices.
+Jira Summary Text Tags Guidance
 
-Pattern
+Should Jira Summaries Include Tags?
 
-[Action Verb] [Object/Feature] [Purpose/Context]
+Jira summary text should not typically include tags within the summary field itself. Tags (or labels in Jira) are better suited for the Labels field, which is designed to categorize and filter tickets. Including tags in the summary can clutter the text, reduce clarity, and exceed character limits (recommended <100 characters). However, in specific cases, teams may choose to embed lightweight tag-like identifiers in summaries for clarity, but this should follow strict conventions.
 
+When to Include Tags in Summaries
 
-
-
-
-Action Verb: Start with a clear, actionable verb (e.g., Implement, Fix, Update, Add, Remove, Investigate).
-
-
-
-Object/Feature: Specify the component, feature, or entity being acted upon (e.g., User Login, Payment Gateway, Dashboard).
-
-
-
-Purpose/Context: Provide a brief reason or goal for the action, including relevant context (e.g., to improve performance, to resolve bug, for compliance).
-
-Guidelines
+Tags in summaries are acceptable only if:
 
 
 
 
 
-Length: Keep summaries under 100 characters to ensure clarity in Jira's UI.
+Your team has an established convention for embedding specific identifiers (e.g., prefixes for issue type or priority).
 
 
 
-Specificity: Be precise about the feature or issue; avoid vague terms like "thing" or "issue."
+The tag enhances clarity without sacrificing brevity or readability.
 
 
 
-Context: Include enough detail to understand the "why" without overloading the summary.
+The tag aligns with Jira's filtering or reporting needs and cannot be captured effectively in the Labels field.
 
+Types of Tags to Consider
 
-
-Consistency: Use present tense for action verbs and avoid articles (e.g., "the," "a") where possible.
-
-
-
-Avoid Jargon: Use terms understandable to all team members (technical and non-technical).
-
-Examples
+If tags are included in summaries, they should be:
 
 
 
 
 
-Implement User Login to support OAuth 2.0 authentication
+Prefixes for Issue Type: Short codes to indicate the ticket type (e.g., [BUG], [FEAT], [TASK]).
 
 
 
-Fix Payment Gateway to handle timeout errors
+
+
+Example: [BUG] Fix Payment Gateway timeout error
 
 
 
-Update Dashboard to display real-time analytics
+Component Identifiers: Brief codes for the affected system or module (e.g., [UI], [API], [DB]).
 
 
 
-Add Email Notification for password reset requests
+
+
+Example: [UI] Update Dashboard for real-time analytics
 
 
 
-Remove Deprecated API to align with v2 migration
+Priority Markers: Indicators for urgency (e.g., [P1], [CRIT]), if not already captured in Jira’s priority field.
 
 
 
-Investigate Database Lag in user query performance
+
+
+Example: [P1] Investigate Database lag in user queries
+
+
+
+Epic or Feature Codes: Short codes linking to a specific epic or feature (e.g., [AUTH-123], [PAY-456]).
+
+
+
+
+
+Example: [AUTH-123] Implement OAuth 2.0 for User Login
+
+Guidelines for Tags in Summaries
+
+
+
+
+
+Keep Tags Short: Use 2-6 character codes (e.g., [BUG], [P1]) to preserve summary length.
+
+
+
+Standardize Across Team: Ensure all team members use the same tag format and meaning.
+
+
+
+Place at Start: Tags should precede the summary text for consistency (e.g., [BUG] Fix login error).
+
+
+
+Avoid Redundancy: Don’t duplicate information already in Jira fields (e.g., Priority, Component, or Labels).
+
+
+
+Use Labels Field When Possible: Reserve tags for the Labels field unless they add unique value to the summary.
 
 Anti-Patterns to Avoid
 
@@ -76,16 +98,20 @@ Anti-Patterns to Avoid
 
 
 
-Too Vague: "Fix bug in system" (lacks specificity)
+Overloading Tags: [BUG][UI][P1] Fix login (too many tags, clunky).
 
 
 
-Too Wordy: "Make changes to the user authentication system to improve security and performance" (exceeds character limit)
+Inconsistent Tags: Using [BUG] in some tickets and [ERROR] in others for the same issue type.
 
 
 
-Passive Voice: "User profile is updated" (use active voice: "Update User Profile")
+Vague Tags: [ISSUE] Fix system (lacks specificity and duplicates Jira’s issue type).
 
 
 
-Missing Context: "Add Button" (lacks purpose: "Add Button to export reports")
+Long Tags: [USER_AUTHENTICATION] (too long, eats into character limit).
+
+Recommendation
+
+For most teams, use the Labels field for tags to keep summaries clean and focused on the action, object, and purpose (as per the taxonomy). If tags are embedded in summaries, limit to one concise prefix (e.g., [BUG], [FEAT]) and ensure team-wide consistency.
