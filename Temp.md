@@ -1,3 +1,4 @@
+```
 @startuml
 actor "External System" as ES
 participant "Channel" as CH
@@ -32,3 +33,5 @@ RE --> CH: Response (if needed)
 CH --> ES: Response (if needed)
 
 @enduml
+
+```
