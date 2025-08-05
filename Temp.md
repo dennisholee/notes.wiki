@@ -1,34 +1,39 @@
 ```
 @startuml
 actor Client
-participant "API Gateway" as Gateway
-participant "API Service" as Service
-participant "Inbox Storage" as Storage
+participant "Message Channel\n(API Gateway)" as Gateway
+participant "Message Filter\n(API Service)" as Filter
+participant "Content-Based Router\n(API Service)" as Router
+participant "Message Store\n(Inbox Storage)" as Storage
+participant "Business Logic\n(Processor)" as Processor
 
-Client -> Gateway: POST /resources\nIdempotency-Key: <key>, Payload: <data>
-Gateway -> Service: Forward Request\nIdempotency-Key: <key>, Payload: <data>
-Service -> Service: Validate Idempotency-Key
+Client -> Gateway: Message: POST /resources\nIdempotency-Key: <key>, Payload: <data>
+Gateway -> Filter: Forward Message\nIdempotency-Key: <key>, Payload: <data>
+Filter -> Filter: Apply Filter\nValidate Idempotency-Key
 alt Invalid or Missing Key
-    Service -> Gateway: 400 Bad Request\n"Missing or invalid idempotency key"
+    Filter -> Gateway: Return Message\n400 Bad Request: "Invalid or missing idempotency key"
     Gateway -> Client: 400 Bad Request
 else Valid Key
-    Service -> Storage: Check Idempotency-Key: <key>
-    alt Key Exists
-        Storage -> Service: Return Stored Record\nStatus: <status>, Response: <data>
-        alt Request In Progress
-            Service -> Gateway: 409 Conflict\n"Request in progress"
+    Filter -> Router: Forward Valid Message\nIdempotency-Key: <key>, Payload: <data>
+    Router -> Storage: Query Message Store\nIdempotency-Key: <key>
+    alt Key Exists in Message Store
+        Storage -> Router: Return Stored Message\nStatus: <status>, Response: <data>
+        alt Message In Progress
+            Router -> Gateway: Return Message\n409 Conflict: "Request in progress"
             Gateway -> Client: 409 Conflict
-        else Request Completed
-            Service -> Gateway: Stored Response\nStatus: <status>, Body: <data>
+        else Message Completed
+            Router -> Gateway: Return Stored Message\nStatus: <status>, Body: <data>
             Gateway -> Client: Stored Response
         end
     else Key Does Not Exist
-        Storage -> Service: Key Not Found
-        Service -> Service: Compute Payload Hash
-        Service -> Service: Process Request\n(Execute Business Logic)
-        Service -> Storage: Store Idempotency-Key: <key>\nPayload Hash, Status, Response
-        Storage -> Service: Storage Confirmation
-        Service -> Gateway: Response\nStatus: <status>, Body: <data>
+        Storage -> Router: Key Not Found
+        Router -> Processor: Route Message to Processor\nPayload: <data>
+        Processor -> Processor: Compute Payload Hash
+        Processor -> Processor: Execute Business Logic
+        Processor -> Storage: Store Message\nIdempotency-Key: <key>, Payload Hash, Status, Response
+        Storage -> Processor: Confirm Storage
+        Processor -> Router: Processed Message\nStatus: <status>, Body: <data>
+        Router -> Gateway: Forward Message\nStatus: <status>, Body: <data>
         Gateway -> Client: Response
     end
 end
