@@ -1,3 +1,4 @@
+```
 grammar EntitlementRule;
 
 // Parser Rules
@@ -80,3 +81,4 @@ RPAREN: ')' ;
 WS: [ \t\r\n]+ -> skip ;
 COMMENT: '//' ~[\r\n]* -> skip ;
 BLOCK_COMMENT: '/*' .*? '*/' -> skip ;
+```
