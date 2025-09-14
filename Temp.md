@@ -1,23 +1,57 @@
-<html><head></head><body><h1>Effort Estimation Table for Application Delivery</h1>
+Core Engineering Team Overview
 
-Category | Description | Details to Fill
--- | -- | --
-Project Overview | High-level summary of the application and its objectives. | Application name, purpose, key stakeholders, and business goals.
-Scope | Define the boundaries of the application (features, modules, integrations). | List of in-scope features, out-of-scope items, and key deliverables.
-Requirements | Functional and non-functional requirements. | Detailed requirements, user stories, or use cases.
-Team Composition | Roles and number of team members involved. | Developers, designers, testers, PMs, DevOps, etc., with skill levels and availability.
-Development Phases | Key stages of the project lifecycle. | Phases (e.g., planning, design, development, testing, deployment) and their timelines.
-Task Breakdown | Specific tasks required to complete the project. | Task list, estimated hours per task, dependencies, and responsible team members.
-Complexity Factors | Factors impacting effort (e.g., technical complexity, third-party integrations). | Complexity level (low, medium, high), specific challenges, and mitigation strategies.
-Technology Stack | Tools, frameworks, and platforms to be used. | Programming languages, frameworks, databases, APIs, and infrastructure details.
-Risk Assessment | Potential risks that could affect timelines or effort. | Identified risks, likelihood, impact, and contingency plans.
-Resource Availability | Availability of team members, hardware, or software resources. | Team member schedules, resource constraints, and external dependencies.
-Estimation Methodology | Approach used to estimate effort (e.g., expert judgment, historical data). | Methodology details, assumptions, and any tools used (e.g., COCOMO, Agile points).
-Effort Estimates | Total estimated effort in hours, days, or story points. | Breakdown by phase, task, or module, including best-case, worst-case, and likely estimates.
-Timeline | Projected schedule for project completion. | Start date, end date, and key milestones.
-Budget Considerations | Cost-related factors tied to effort and resources. | Estimated costs for labor, tools, licenses, and other expenses.
-Assumptions | Key assumptions made during estimation. | Any assumptions about scope, resources, or external factors.
-Constraints | Limitations that may impact the project. | Time, budget, or resource constraints.
-Approval | Stakeholders responsible for approving the estimation. | Names, roles, and sign-off requirements.
+The Core Engineering Team is a pivotal component of our application development ecosystem, driving innovation and efficiency across all projects. The team is organized into two specialized areas: Framework and Tooling and Project-Led Development. Each area has distinct responsibilities that complement each other to ensure robust, scalable, and high-quality application delivery.
 
-</body></html>
+Framework and Tooling Team
+
+The Framework and Tooling Team is responsible for creating and maintaining the foundational infrastructure that empowers the development process. Their work ensures that the tools, frameworks, and environments used by the broader team are reliable, efficient, and scalable.
+
+Key Responsibilities:
+
+
+
+
+
+Design: Architect reusable frameworks and libraries that streamline development processes and ensure consistency across projects.
+
+
+
+Build: Develop and maintain tools, CI/CD pipelines, and development environments to support rapid and reliable application development.
+
+
+
+Support: Provide ongoing maintenance, updates, and technical support for frameworks and tools, ensuring they meet the evolving needs of the development team.
+
+This team focuses on creating a solid technical backbone, enabling developers to work efficiently while adhering to best practices and industry standards.
+
+Project-Led Development Team
+
+The Project-Led Development Team focuses on translating business needs into actionable technical solutions. They work closely with stakeholders and the delivery team to ensure projects are well-defined, technically sound, and aligned with organizational goals.
+
+Key Responsibilities:
+
+
+
+
+
+Requirements Analysis: Collaborate with stakeholders to gather, analyze, and document project requirements, ensuring clarity and feasibility.
+
+
+
+Solutioning: Design technical solutions that address project requirements, balancing innovation, scalability, and maintainability.
+
+
+
+Identify Core Services: Determine and define the critical services and components required for project success, ensuring alignment with the overall architecture.
+
+
+
+Collaboration with Delivery Team: Work closely with the delivery team to ensure seamless implementation, testing, and deployment of solutions.
+
+This team drives the execution of projects, ensuring that solutions are delivered on time, meet quality standards, and align with the strategic vision.
+
+Collaboration and Synergy
+
+The Framework and Tooling Team and the Project-Led Development Team operate in tandem to deliver high-quality applications. The Framework and Tooling Team provides the infrastructure and tools that the Project-Led Development Team leverages to build and deliver solutions efficiently. Regular collaboration ensures that tools evolve to meet project needs, and project requirements inform the development of new frameworks and capabilities.
+
+Together, the Core Engineering Team drives the success of our application development efforts by combining technical excellence with strategic project execution.
