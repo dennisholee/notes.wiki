@@ -1,89 +1,58 @@
-Below is a concise guideline for identifying Bounded Contexts, Aggregates, and Microservices for a Customer Data Mastering Service in commercial and retail banking, with **table examples** to support the analysis of **Process APIs** (e.g., "OnboardCustomerProcess", "ManageRelationshipProcess") and **System APIs** (e.g., "PartyAPI", "ContactPointAPI", "RelationshipAPI") for **Party**, **Relationship**, and **Contact Point** entities. The tables structure the analysis process, and the guideline explains how to use them.
+# API Response Field Control Design Decision
 
-### Concise Guideline
-1. **Analyze APIs**:
-   - Collect Process and System APIs, documenting their purpose, endpoints, and dependencies.
-   - Use **Table 1: API Inventory** to list APIs and group by domain concepts (e.g., customer identity vs. relationships).
-2. **Identify Bounded Contexts**:
-   - Group APIs by shared language/model and independent evolution using **Table 2: Bounded Context Analysis**.
-   - Process APIs may span contexts; System APIs typically align with one.
-3. **Identify Aggregates**:
-   - Identify root entities and consistency boundaries within contexts using **Table 3: Aggregate Analysis**.
-   - Link Process APIs to Aggregates: They orchestrate operations (e.g., "OnboardCustomerProcess" ensures Party+ContactPoint consistency).
-4. **Map to Microservices**:
-   - Align bounded contexts to microservices using **Table 4: Microservice Mapping**.
-   - Process APIs act as orchestrators, often residing in the microservice managing the primary Aggregate.
-5. **Validate**:
-   - Confirm with stakeholders, avoid anti-patterns (e.g., blurred contexts), and refine using table insights.
+## Status
+Proposed
 
-### Table Examples for Analysis
-#### Table 1: API Inventory
-Lists APIs, their type, purpose, entities, and dependencies to identify domain groupings.
+## Context
+As a REST API governance lead, we need to determine the optimal placement for a field that controls which data is included in API responses (e.g., field selection or partial response control). This decision impacts API usability, performance, cacheability, and adherence to REST principles. The options considered are query parameters, request body, headers, and path parameters.
 
-| API Name                  | Type         | Purpose                              | Entities Involved         | Dependencies                     | Domain Grouping         |
-|---------------------------|--------------|--------------------------------------|---------------------------|----------------------------------|-------------------------|
-| OnboardCustomerProcess    | Process      | Orchestrates customer creation       | Party, ContactPoint       | PartyAPI, ContactPointAPI        | Customer Management     |
-| ManageRelationshipProcess | Process      | Manages relationships (e.g., joint accounts) | Relationship, Party | RelationshipAPI, PartyAPI        | Relationship Management |
-| PartyAPI                  | System       | CRUD for Party data                  | Party                     | None                             | Customer Management     |
-| ContactPointAPI           | System       | CRUD for ContactPoint data           | ContactPoint              | PartyAPI (references Party ID)   | Customer Management     |
-| RelationshipAPI           | System       | CRUD for Relationship data           | Relationship              | PartyAPI (references Party IDs)  | Relationship Management |
+## Decision
+The field controlling what data should be included in the response (e.g., `fields` for selecting specific attributes) will be placed in the **query parameter** of the REST API request.
 
-**Usage**: Group APIs by "Domain Grouping" to spot potential bounded contexts (e.g., Customer Management vs. Relationship Management).
+**Example**:
 
-#### Table 2: Bounded Context Analysis
-Evaluates API groups for shared language and independence to confirm bounded contexts.
+GET /api/users?fields=id,name,email
 
-| API Group                | Shared Language/Model                     | Independent Evolution? | Bounded Context           |
-|--------------------------|-------------------------------------------|------------------------|---------------------------|
-| OnboardCustomerProcess, PartyAPI, ContactPointAPI | "Customer", "ID", "Email", "Address" (identity focus) | Yes (customer data changes don’t affect relationships) | Customer Management       |
-| ManageRelationshipProcess, RelationshipAPI | "Relationship", "Joint Account", "Partnership" (connection focus) | Yes (relationships evolve separately) | Relationship Management   |
 
-**Usage**: Confirm bounded contexts where APIs share a model and can evolve independently. Note Process APIs (e.g., "OnboardCustomerProcess") may link to multiple System APIs but align with one context.
+## Consequences
+- **Pros**:
+  - Aligns with REST conventions for GET requests, enhancing interoperability and adherence to standards.
+  - Query parameters are visible in URLs, improving discoverability and ease of testing with standard tools (e.g., browsers, Postman).
+  - Supports HTTP caching mechanisms, as query parameters are part of the cache key, improving performance with CDNs and proxies.
+  - Allows flexible and dynamic field selection without altering the resource path or requiring API versioning.
+  - Widely supported by HTTP clients, frameworks, and API gateways, ensuring broad compatibility.
+  - Simplifies client-side implementation, as query parameters are straightforward to append and modify.
+  - Enables easy documentation in API specifications (e.g., OpenAPI/Swagger) with clear examples.
+- **Cons**:
+  - Requires validation and sanitization to prevent injection attacks or unauthorized data exposure.
+  - May increase URL length for complex field selections, potentially hitting URL length limits in some systems (e.g., 2000 characters in some browsers).
+  - Overuse of query parameters can make URLs less readable if multiple parameters are combined.
+  - May require additional server-side logic to parse and process field selections efficiently.
 
-#### Table 3: Aggregate Analysis
-Identifies Aggregates within contexts, their root entities, consistency needs, and Process API linkage.
+## Alternatives Considered
+The following table compares the options for placing the field control:
 
-| Bounded Context          | Entity Group             | Root Entity | Child Entities | Consistency Rule                          | Process API Linkage                          |
-|--------------------------|--------------------------|-------------|----------------|-------------------------------------------|----------------------------------------------|
-| Customer Management      | Party, ContactPoint      | Party       | ContactPoint   | Atomic updates (e.g., Party creation includes ContactPoint) | OnboardCustomerProcess: Orchestrates PartyAPI, ContactPointAPI to create Party+ContactPoint |
-| Relationship Management  | Relationship, Party (ref) | Relationship | None (references Party IDs) | Updates independent of Party data         | ManageRelationshipProcess: Orchestrates RelationshipAPI, validates Party IDs via PartyAPI |
+| **Option**         | **Description**                                                                 | **Pros**                                                                                                           | **Cons**                                                                                                           | **Example**                                                                 |
+|--------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
+| **Query Parameter**| Field selection specified in the URL query string.                              | - Aligns with REST conventions for GET requests.<br>- Highly discoverable and testable.<br>- Cacheable by default.<br>- Flexible and dynamic.<br>- Broadly supported by tools.<br>- Easy to document and implement.<br>- Supports pagination and filtering synergy. | - Requires input validation for security.<br>- Long URLs for complex selections.<br>- Can clutter URLs with multiple parameters.<br>- Potential performance overhead for complex parsing. | `GET /api/users?fields=id,name,email`                                       |
+| **Request Body**   | Field selection specified in the request body (typically for POST/PUT).        | - Suitable for complex or nested field selections.<br>- Supports expressive, GraphQL-like queries.<br>- Keeps URLs clean.<br>- Can handle large field lists without URL length issues.<br>- Allows structured data formats (e.g., JSON). | - Not suitable for GET requests (REST convention discourages bodies in GET).<br>- Reduces cacheability.<br>- Increases complexity for clients and servers.<br>- Less discoverable than URLs.<br>- May require additional content type handling. | `POST /api/users`<br>`{ "fields": ["id", "name", "email"] }`               |
+| **Header**         | Field selection specified in a custom HTTP header.                              | - Keeps URLs clean and focused on resource.<br>- Useful for metadata or non-standard controls.<br>- Can be combined with other headers for additional control.<br>- Avoids URL length limitations.<br>- Potentially less intrusive for resource paths. | - Less discoverable; headers are not visible in URLs.<br>- Harder to test/debug without specialized tools.<br>- Not typical for response shaping.<br>- May not be included in cache keys.<br>- Requires custom header parsing logic.<br>- Less intuitive for developers. | `GET /api/users`<br>`X-Fields: id,name,email`                              |
+| **Path Parameter** | Field selection embedded in the resource path.                                 | - Explicit and clean for predefined resource representations.<br>- Can be intuitive for static field sets.<br>- Avoids query parameter clutter.<br>- Cacheable as part of the URL.<br>- Simple for fixed or limited field selections. | - Less flexible for dynamic field selection.<br>- Pollutes resource path, potentially confusing resource hierarchy.<br>- Requires URL redesign for new fields.<br>- Not suitable for optional or complex selections.<br>- May lead to versioning issues.<br>- Can complicate routing logic. | `GET /api/users/fields/id,name,email`                                      |
 
-**Usage**: Define Aggregates by identifying root entities and consistency boundaries. Link Process APIs to Aggregates they orchestrate (e.g., "OnboardCustomerProcess" ensures Party Aggregate consistency).
+## Rationale
+- **REST Best Practices**: Query parameters are the standard for optional filtering in GET requests, aligning with conventions like JSON:API and widely adopted APIs.
+- **Discoverability**: Visible in URLs, making them easy to test, debug, and share.
+- **Cacheability**: Query parameters are included in cache keys, enabling efficient caching with HTTP infrastructure.
+- **Flexibility**: Supports dynamic field selection without structural changes to the API.
+- **Interoperability**: Broadly supported across HTTP clients, frameworks, and API gateways.
+- **Simplicity**: Query parameters are straightforward for developers to implement and maintain.
 
-#### Table 4: Microservice Mapping
-Maps bounded contexts and Aggregates to microservices, including Process API roles.
+## Implementation Notes
+- **Standardization**: Use a consistent query parameter name (e.g., `fields`) and document it in the API specification (e.g., OpenAPI/Swagger).
+- **Security**: Validate and sanitize inputs to prevent injection or unauthorized data exposure (e.g., restrict to a predefined set of fields).
+- **Performance**: Optimize backend queries for partial responses to minimize database and processing overhead.
+- **Versioning**: Clearly document field selection behavior to avoid breaking changes; consider versioning for significant response structure changes.
+- **Length Limits**: Monitor and test for URL length limitations in clients and proxies; provide fallback mechanisms if needed (e.g., request body for POST).
 
-| Bounded Context          | Aggregates             | APIs Involved                          | Microservice                     | Process API Role                              |
-|--------------------------|------------------------|----------------------------------------|----------------------------------|-----------------------------------------------|
-| Customer Management      | Party Aggregate        | PartyAPI, ContactPointAPI, OnboardCustomerProcess | Customer Management Microservice | OnboardCustomerProcess: Orchestrates Party Aggregate operations |
-| Relationship Management  | Relationship Aggregate | RelationshipAPI, ManageRelationshipProcess | Relationship Management Microservice | ManageRelationshipProcess: Orchestrates Relationship Aggregate operations |
-
-**Usage**: Assign each bounded context to a microservice. Process APIs reside in the microservice managing their primary Aggregate, orchestrating operations via System APIs.
-
-### Decision Tree Application
-- **Root: Analyze APIs** (Table 1).
-  - **Q1: Shared domain language?** Yes (Table 2: Customer Management, Relationship Management).
-    - **Q2: Independent evolution?** Yes (Table 2).
-      - **Q3: Atomic consistency?** Yes (Table 3: Party Aggregate, Relationship Aggregate).
-        - **Link**: Process APIs orchestrate Aggregates (Table 3: "OnboardCustomerProcess" for Party, "ManageRelationshipProcess" for Relationship).
-        - **Q4: Too complex?** No.
-      - **Q5: Deployable unit?** Yes (Table 4: Two microservices).
-      - **Q6: Multiple Process APIs?** No (Table 4).
-    - **Q7: Cross-API dependencies?** Yes (Process APIs call both contexts, Table 1) → Use orchestration.
-
-### Explanation of Aggregate-Process API Linkage
-- **Process APIs as Orchestrators**: Process APIs (e.g., "OnboardCustomerProcess") coordinate Aggregate operations by calling System APIs (e.g., "PartyAPI", "ContactPointAPI") to enforce business rules and consistency (e.g., ensuring Party and ContactPoint are created together).
-- **Example**: In retail banking, "OnboardCustomerProcess" validates and commits a Party Aggregate by calling "PartyAPI" (create Party) and "ContactPointAPI" (add email/address). In commercial banking, "ManageRelationshipProcess" updates a Relationship Aggregate via "RelationshipAPI" and validates Party IDs via "PartyAPI".
-- **Consistency**: Process APIs ensure Aggregate boundaries are respected (e.g., atomic updates for Party+ContactPoint). Cross-Aggregate interactions (e.g., Relationship referencing Party) use references or events to avoid tight coupling.
-
-**Example Output**:
-- **Bounded Contexts**: Customer Management, Relationship Management.
-- **Aggregates**: Party Aggregate (Party+ContactPoint), Relationship Aggregate (Relationship).
-- **Microservices**: Customer Management Microservice (Party Aggregate, "OnboardCustomerProcess"), Relationship Management Microservice (Relationship Aggregate, "ManageRelationshipProcess").
-
-**Table-Driven Example**:
-- From Table 1: "OnboardCustomerProcess" links to "PartyAPI" and "ContactPointAPI" → Customer Management (Table 2).
-- From Table 3: Party Aggregate requires atomic updates, orchestrated by "OnboardCustomerProcess".
-- From Table 4: Maps to Customer Management Microservice, with "OnboardCustomerProcess" as the orchestrator.
-
-These tables structure the analysis, making it repeatable and clear for stakeholders in commercial and retail banking.
+## Date
+2025-09-20
