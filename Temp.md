@@ -14,7 +14,7 @@ The Response Channel delivers the response to the REST API Gateway.
 The REST API Gateway converts the response into an HTTP response and sends it back to the REST Client.
 
 This pattern is critical for scenarios where the initial message lacks sufficient data for processing, ensuring the Backend Service receives a complete and enriched message for accurate handling.
-
+```
 @startuml
 !includeurl https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/dist/EIP-PlantUML.puml
 
@@ -37,3 +37,4 @@ resChannel -> gateway: Deliver Response
 gateway -> client: HTTP Response
 
 @enduml
+```
