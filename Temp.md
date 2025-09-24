@@ -1,25 +1,15 @@
-## Context
-### Problem
-As a REST API governance lead, we need to standardize how clients specify which fields should be included in API responses (e.g., field selection or partial response control) to optimize data transfer, improve performance, and enhance usability. This capability allows clients to request only the data they need, reducing payload size and processing overhead. The decision involves selecting the most appropriate mechanism (e.g., query parameter, request body, header, or path parameter) to implement this control in a RESTful API.
+# Common HTTP Status Codes
 
-### Background
-Modern REST APIs often handle large datasets with complex resource representations, but clients may only need a subset of fields (e.g., `id`, `name`, `email` from a user resource). Including all fields by default can lead to:
-- Increased network bandwidth usage, especially for mobile or low-bandwidth clients.
-- Higher server processing costs due to unnecessary data retrieval and serialization.
-- Reduced client performance, as parsing large responses can be resource-intensive.
-- Security risks if sensitive fields are inadvertently included.
-
-Field selection is a common feature in APIs like JSON:API (`fields` parameter), GraphQL (query-based selection), and public APIs (e.g., GitHub, Google APIs). Standardizing this approach ensures consistency across endpoints, simplifies client integration, and aligns with industry best practices.
-
-### Constraints
-1. **REST Compliance**: The solution must adhere to REST principles, particularly for GET requests, which favor statelessness, cacheability, and resource-based URLs.
-2. **Usability**: The mechanism should be intuitive for developers, easy to document, and testable with standard tools (e.g., browsers, Postman).
-3. **Performance**: The solution must minimize server-side processing and network overhead, supporting efficient data retrieval and serialization.
-4. **Security**: Input validation is required to prevent injection attacks or exposure of sensitive fields.
-5. **Cacheability**: The approach should leverage HTTP caching mechanisms (e.g., CDNs, proxies) to improve performance.
-6. **Interoperability**: The solution must be compatible with common HTTP clients, frameworks, and API gateways.
-7. **Scalability**: The mechanism should support dynamic and complex field selections without requiring frequent API redesign or versioning.
-8. **URL Length Limits**: URLs must stay within practical limits (e.g., ~2000 characters in some browsers) to avoid truncation or compatibility issues.
-
-## Decision
-The field controlling what data should be included in the response (e.g., `fields` for selecting specific attributes) will be placed in the **query parameter** of the REST API request.
+| Status Code | Name | Description | When to Use |
+|-------------|------|-------------|-------------|
+| 200 | OK | The request was successful, and the server returned the requested resource. | Use when the client's request is successfully processed (e.g., retrieving data, successful form submission). |
+| 201 | Created | The request was successful, and a new resource was created. | Use when a resource is successfully created (e.g., after a POST request to create a user). |
+| 204 | No Content | The request was successful, but there is no content to return. | Use for successful requests that don’t need a response body (e.g., DELETE or PATCH with no return data). |
+| 400 | Bad Request | The server cannot process the request due to client error (e.g., invalid syntax or parameters). | Use when the client sends malformed or invalid data (e.g., missing required fields in a form). |
+| 401 | Unauthorized | The request requires authentication, and the client is not authenticated. | Use when the client needs to log in or provide valid credentials (e.g., missing or invalid token). |
+| 403 | Forbidden | The client is authenticated but lacks permission to access the resource. | Use when the client is authenticated but not authorized to perform the action (e.g., accessing restricted data). |
+| 404 | Not Found | The requested resource could not be found on the server. | Use when the requested resource doesn’t exist (e.g., invalid URL or deleted record). |
+| 429 | Too Many Requests | The client has sent too many requests in a given time frame (rate limiting). | Use when enforcing rate limits to prevent abuse or overloading the server. |
+| 500 | Internal Server Error | The server encountered an unexpected error and cannot fulfill the request. | Use for generic server-side errors (e.g., database failure, unhandled exceptions). |
+| 502 | Bad Gateway | The server, acting as a gateway, received an invalid response from a downstream server. | Use when a downstream API or service fails or is unreachable (e.g., external API error). |
+| 503 | Service Unavailable | The server is temporarily unable to handle the request due to maintenance or overloading. | Use when the server is down for maintenance or temporarily overwhelmed (e.g., database overload). |
