@@ -1,29 +1,39 @@
-Below is a **1–5 scorecard** for evaluating **orchestration configuration capability**—defined as the ability to configure, chain, and aggregate results from **multiple API calls** in a workflow/orchestration system (e.g., n8n, Apache Airflow, Temporal, Step Functions, custom code, etc.).
+Score 1: No transactional support
 
-| **Score** | **Criteria Description** | **Key Indicators** |
-|-----------|---------------------------|--------------------|
-| **1** | **No orchestration support** | - Only single API calls possible<br>- No way to chain or combine results<br>- Hard-coded endpoints only |
-| **2** | **Basic sequential chaining** | - Can call APIs one after another (linear only)<br>- Results passed manually via code/variables<br>- No error handling or aggregation logic |
-| **3** | **Configurable sequential + simple aggregation** | - Visual/configurable workflow (e.g., JSON/YAML)<br>- Supports loops, conditionals, basic merging (e.g., concat arrays)<br>- Manual error retry or skip |
-| **4** | **Advanced orchestration with dynamic aggregation** | - Parallel + conditional branching<br>- Built-in aggregation functions (merge, reduce, transform)<br>- Error handling, retries, fallbacks<br>- Dynamic routing based on prior results |
-| **5** | **Enterprise-grade, declarative, and extensible orchestration** | - Full DAG support with dependencies<br>- Schema-based result mapping & transformation (e.g., JSONPath, JQ)<br>- Auto-scaling, monitoring, versioning<br>- Plugin system for custom aggregators<br>- Audit logs, rollback, and testing sandbox |
+Fire-and-forget API calls
+No failure detection or rollback
+Failures silently ignored or crash the flow
 
----
 
-### **How to Use the Scorecard**
-1. Evaluate your tool/platform against each indicator.
-2. Assign the **highest score** where **all** criteria are fully met.
-3. Use intermediate values (e.g., 3.5) if partially met.
+Score 2: Best-effort with manual cleanup
 
----
+Sequential calls with try/catch
+Manual rollback via code (e.g., delete created resource)
+No atomicity; partial state persists on failure
 
-### **Example Evaluations**
-| Tool | Score | Rationale |
-|------|-------|---------|
-| Raw `requests` in Python script | **1** | Single calls only |
-| Postman Collection Runner | **2** | Sequential, manual variable pass |
-| n8n (with Merge node) | **4** | Parallel, merge, error handling |
-| AWS Step Functions + Lambda | **5** | Full DAG, state machine, built-in retry/aggregation |
-| Custom Node.js with Promises | **2.5** | Sequential + basic `.then()`, no UI/config |
 
-Let me know the tool you're evaluating — I can score it for you.
+Score 3: Compensating actions (SAGA pattern)
+
+Configurable forward + reverse (compensation) steps
+Consumer defines rollback actions per API
+No distributed transaction; eventual consistency
+Manual trigger on failure
+
+
+Score 4: Automated transactional orchestration with consumer-defined policies
+
+Declarative config (JSON/YAML) for success/failure paths
+Auto-execute compensation on partial failure
+Consumer sets: all-or-nothing, continue-on-fail, custom rollback
+Idempotency & retry built-in
+Audit trail of forward/compensating actions
+
+
+Score 5: Enterprise-grade ACID-like or distributed transaction orchestration
+
+Full two-phase commit (2PC) or SAGA with coordination engine
+Consumer defines transaction boundaries, isolation levels, compensation scripts
+Automatic rollback with guaranteed consistency
+Timeout, deadlock detection, versioning
+Observability: transaction ID, status dashboard, replay
+Integration with external TX managers (e.g., XA, DTC)
