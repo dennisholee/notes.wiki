@@ -1,39 +1,40 @@
-Score 1: No transactional support
+Score 1: No caching support
 
-Fire-and-forget API calls
-No failure detection or rollback
-Failures silently ignored or crash the flow
-
-
-Score 2: Best-effort with manual cleanup
-
-Sequential calls with try/catch
-Manual rollback via code (e.g., delete created resource)
-No atomicity; partial state persists on failure
+Results never cached
+Every execution re-fetches or re-computes
+No configuration options
 
 
-Score 3: Compensating actions (SAGA pattern)
+Score 2: Hard-coded or basic in-memory caching
 
-Configurable forward + reverse (compensation) steps
-Consumer defines rollback actions per API
-No distributed transaction; eventual consistency
-Manual trigger on failure
-
-
-Score 4: Automated transactional orchestration with consumer-defined policies
-
-Declarative config (JSON/YAML) for success/failure paths
-Auto-execute compensation on partial failure
-Consumer sets: all-or-nothing, continue-on-fail, custom rollback
-Idempotency & retry built-in
-Audit trail of forward/compensating actions
+Fixed cache (e.g., global variable, in-process memory)
+No TTL, no eviction policy
+Same result for all users/runs until restart
+No invalidation control
 
 
-Score 5: Enterprise-grade ACID-like or distributed transaction orchestration
+Score 3: Configurable per-step caching with basic controls
 
-Full two-phase commit (2PC) or SAGA with coordination engine
-Consumer defines transaction boundaries, isolation levels, compensation scripts
-Automatic rollback with guaranteed consistency
-Timeout, deadlock detection, versioning
-Observability: transaction ID, status dashboard, replay
-Integration with external TX managers (e.g., XA, DTC)
+Consumer sets: cache key, TTL (e.g., 5m, 1h)
+Local or shared in-memory store
+Manual cache invalidation (e.g., via trigger)
+Supports basic scope: per-user or global
+
+
+Score 4: Advanced, requirement-driven caching with multiple backends
+
+Declarative config: cache key (JSONPath/template), TTL, scope (user/session/global)
+Supports multiple backends: Redis, Memcached, in-memory, file
+Conditional caching (e.g., cache only on 200, skip on error)
+Auto-invalidation via events or webhooks
+Cache hit/miss metrics
+
+
+Score 5: Enterprise-grade, policy-driven, observable caching
+
+Full cache policy engine: sliding/absolute TTL, max size, priority
+Dynamic key generation + fingerprinting (e.g., hash of input + auth)
+Cache warming, pre-fetch, versioning
+Distributed consistency (e.g., cache stampede protection)
+Integration with external systems (CDN, message bus for invalidation)
+Dashboard: hit ratio, latency savings, purge API, audit log
