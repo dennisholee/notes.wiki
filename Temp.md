@@ -1,43 +1,43 @@
-1 - No Data Validation: Lacks data validation or quality checks, unsuitable for reliable request processing.
+1 - No Idempotency Support: Lacks idempotency mechanisms, repeated requests cause duplicate effects, unsuitable for reliable processing.
 
-Validation Rule Support: No validation rules, accepts all data unchecked.
-Data Quality Enforcement: No mechanisms to ensure data integrity or quality.
-Error Feedback: No error reporting, invalid data silently processed.
-Configuration Simplicity: No configuration options for validation.
-Spring Integration Leverage: No use of Spring Integration for validation.
-
-
-2 - Basic Data Validation: Minimal validation, basic checks with limited quality control, minimal Spring Integration use.
-
-Validation Rule Support: Basic rules (e.g., required fields, simple regex).
-Data Quality Enforcement: Limited checks (e.g., null values), no advanced quality control.
-Error Feedback: Basic error messages, no detailed diagnostics.
-Configuration Simplicity: Hard-coded or manual validation setup, error-prone.
-Spring Integration Leverage: Uses basic Spring Integration filters for validation.
+Idempotency Mechanism: No support for idempotent operations.
+Request Tracking: No tracking of processed requests.
+Error Handling: No handling for duplicate requests, errors ignored.
+Configuration Simplicity: No configuration options for idempotency.
+Spring Integration Leverage: No use of Spring Integration for idempotency.
 
 
-3 - Functional Data Validation: Moderate validation support, ensures basic data quality, leverages Spring Integration.
+2 - Basic Idempotency Support: Minimal idempotency, basic duplicate detection, limited Spring Integration use.
 
-Validation Rule Support: Supports common rules (e.g., schema-based, type checks).
-Data Quality Enforcement: Enforces basic quality (e.g., format, range), manual fixes needed.
-Error Feedback: Clear error messages with basic context, logged for review.
+Idempotency Mechanism: Basic check (e.g., hard-coded key check).
+Request Tracking: Manual tracking (e.g., in-memory cache), prone to errors.
+Error Handling: Basic duplicate rejection, no detailed feedback.
+Configuration Simplicity: Hard-coded or manual setup, high effort.
+Spring Integration Leverage: Uses basic Spring Integration filters for checks.
+
+
+3 - Functional Idempotency Support: Moderate idempotency, supports duplicate prevention, leverages Spring Integration.
+
+Idempotency Mechanism: Supports key-based idempotency (e.g., request ID).
+Request Tracking: Tracks requests in persistent store (e.g., database), basic scope.
+Error Handling: Rejects duplicates with clear errors, basic retry logic.
 Configuration Simplicity: Configurable via Spring properties or annotations.
-Spring Integration Leverage: Uses Spring Integration’s filters and transformers for validation.
+Spring Integration Leverage: Uses Spring Integration’s aggregators and filters.
 
 
-4 - Dynamic Data Validation: Robust validation, strong data quality enforcement, seamless Spring Integration.
+4 - Dynamic Idempotency Support: Robust idempotency, reliable duplicate handling, seamless Spring Integration.
 
-Validation Rule Support: Advanced rules (e.g., JSON Schema, custom validators).
-Data Quality Enforcement: Enforces complex quality rules (e.g., consistency, uniqueness).
-Error Feedback: Detailed, actionable error reports with context and suggestions.
-Configuration Simplicity: Declarative validation via Spring configs or DSL.
-Spring Integration Leverage: Deep integration with Spring Integration’s pipelines and validators.
+Idempotency Mechanism: Advanced key management (e.g., UUID, hashed payloads).
+Request Tracking: Distributed tracking (e.g., Redis, Spring Data), scalable.
+Error Handling: Detailed duplicate handling, retries, and audit logs.
+Configuration Simplicity: Declarative setup via Spring configs or DSL.
+Spring Integration Leverage: Deep integration with Spring Integration’s EIP patterns and stateful channels.
 
 
-5 - Enterprise-Grade Data Validation: Exceptional validation, comprehensive data quality, fully optimized with Spring Integration.
+5 - Enterprise-Grade Idempotency Support: Exceptional idempotency, fully reliable, optimized with Spring Integration.
 
-Validation Rule Support: Policy-driven, extensible rules (e.g., OpenAPI, regex, ML-based).
-Data Quality Enforcement: Real-time quality checks (e.g., anomaly detection, data lineage).
-Error Feedback: Real-time, detailed diagnostics with audit trails and observability.
-Configuration Simplicity: Zero-code, auto-configured validation with dynamic rules.
-Spring Integration Leverage: Fully leverages Spring Integration, Spring Cloud, and reactive streams for validation.
+Idempotency Mechanism: Policy-driven, supports complex keys and context-aware rules.
+Request Tracking: Real-time, distributed tracking with TTL and invalidation.
+Error Handling: Automated duplicate handling, observability, and recovery.
+Configuration Simplicity: Zero-code, auto-configured with dynamic policies.
+Spring Integration Leverage: Fully leverages Spring Integration, Spring Cloud, and reactive streams for idempotency.
