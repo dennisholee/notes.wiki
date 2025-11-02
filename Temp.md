@@ -1,44 +1,43 @@
-Entitlement Support Scorecard (1–5)
-Ability to perform entitlement checks on incoming requests (e.g., user/role/feature/access control) before allowing execution
+1 - No Viable Framework: Nonfunctional, lacks essential UI development features, impractical for use.
 
-Score 1: No entitlement check
-
-All requests execute without validation
-No user, role, or permission context
-Open to anyone/anything
-
-
-Score 2: Hard-coded or basic static check
-
-Fixed rule in code (e.g., if api_key == "abc")
-Single global allow/deny
-No user identity, roles, or dynamic rules
-No integration with auth systems
+Complex, unintuitive, requires extensive expertise, no guides.
+Minimal or no components, build from scratch.
+Slow, unoptimized, unusable for production.
+Rigid, no modification or extension options.
+No docs, no community, no support.
 
 
-Score 3: Configurable rule-based entitlement
+2 - Basic, Limited Framework: Rudimentary, suitable for simple prototypes, limited scalability.
 
-Consumer defines rules (e.g., JSON/YAML): user.role == "admin"
-Supports basic identity (JWT, API key, user ID)
-Static allow/deny per workflow/step
-Manual mapping of roles/permissions
-
-
-Score 4: Dynamic, policy-driven entitlement with external integration
-
-Declarative policies (e.g., Rego/OPA, CEL, JSON rules)
-Integrates with IdP (OAuth2, OIDC, SAML), RBAC/ABAC systems
-Context-aware: user, tenant, feature flags, quota, time
-Fine-grained: per-step, per-API, per-field access
-Audit log of entitlement decisions
+Moderately hard, needs frequent tutorials.
+Basic components (e.g., buttons), no advanced features.
+Decent for small apps, lags with complexity.
+Limited to fixed options, core behaviors locked.
+Sparse docs, small, inactive community.
 
 
-Score 5: Enterprise-grade, real-time, adaptive entitlement engine
+3 - Functional, Rule-Based Framework: Solid for small-medium projects, needs manual tweaks for advanced use.
 
-Centralized policy as code with version control & testing
-Real-time sync with PDP (e.g., OPA, Styra, Permify)
-Supports complex models: RBAC + ABAC + ReBAC + risk signals
-Dynamic scoping: org, project, environment, data classification
-Entitlement caching with invalidation (e.g., on role change)
-Observability: decision latency, denial rate, policy drift alerts
-Fallback & circuit-breaker for PDP downtime
+Usable for intermediates, clear onboarding guides.
+Common UI patterns, basic extensibility.
+Reliable, minor optimizations needed for complex UIs.
+Configurable via rules (e.g., JSON), basic theming.
+Decent docs, moderately active community.
+
+
+4 - Dynamic, Integrated Framework: Robust, flexible, production-ready for complex applications.
+
+User-friendly, clear APIs, quick adoption.
+Diverse, ready-to-use components for complex UIs.
+Optimized, handles large-scale UIs efficiently.
+Declarative, dynamic, integrates with external tools.
+Extensive docs, active community forums.
+
+
+5 - Enterprise-Grade, Adaptive Framework: Top-tier, enterprise-ready, adaptive for mission-critical apps.
+
+Intuitive, minimal learning curve, polished APIs.
+Extensive, innovative, AI-driven, accessible components.
+Exceptional speed, optimized for heavy loads.
+Fully extensible, policy-driven, real-time scoping.
+Enterprise-grade docs, active ecosystem, observability.
