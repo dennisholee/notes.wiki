@@ -1,43 +1,43 @@
-1 - No Contract-First Support: Lacks contract-first capabilities, no defined contracts, leading to misaligned development and inconsistency.
+1 - No Integration Capability: Lacks support for diverse sources, minimal integration, unsuitable for production use.
 
-Contract Definition Clarity: No contract definitions, ad-hoc interfaces.
-Tooling and Validation: No tools for contract creation or validation.
-Integration with Spring Ecosystem: No use of Spring Integration for contract management.
-Collaboration Support: No features for team alignment on contracts.
-Consistency Enforcement: Inconsistent implementations, no enforcement.
-
-
-2 - Basic Contract-First Support: Minimal contract-first support, basic contracts possible but poorly defined, limited Spring Integration use.
-
-Contract Definition Clarity: Basic, manually written contracts (e.g., plain JSON).
-Tooling and Validation: Limited tools, manual validation, error-prone.
-Integration with Spring Ecosystem: Basic Spring Integration channels for message contracts.
-Collaboration Support: Minimal team collaboration, manual contract sharing.
-Consistency Enforcement: Weak enforcement, frequent contract drift.
+Source Diversity: Supports only one source type (e.g., basic HTTP API), no messaging.
+Protocol Support: Limited to one protocol, no flexibility for others.
+Configuration Simplicity: Hard-coded integrations, no configuration options.
+Error Handling and Resilience: No error handling, integrations fail silently.
+Spring Integration Leverage: Minimal or no use of Spring Integration features.
 
 
-3 - Functional Contract-First Support: Solid contract-first support, clear contracts with Spring Integration, supports moderate alignment.
+2 - Basic Integration Capability: Limited support for diverse sources, basic integration with high effort, minimal Spring Integration use.
 
-Contract Definition Clarity: Well-defined contracts (e.g., OpenAPI, JSON Schema).
-Tooling and Validation: Basic tooling (e.g., Spring REST Docs) for contract validation.
-Integration with Spring Ecosystem: Leverages Spring Integration for message contracts and routing.
-Collaboration Support: Supports contract sharing via repos or basic tools.
-Consistency Enforcement: Enforces contracts via manual checks, some drift possible.
-
-
-4 - Dynamic Contract-First Support: Robust contract-first support, clear and dynamic contracts, strong Spring Integration, minimal misalignment.
-
-Contract Definition Clarity: Precise, machine-readable contracts (e.g., OpenAPI, Avro).
-Tooling and Validation: Automated validation tools, integrated with build pipelines.
-Integration with Spring Ecosystem: Deep integration with Spring Integration EIP and Spring Cloud Contract.
-Collaboration Support: Collaborative tools (e.g., shared repos, contract IDE plugins).
-Consistency Enforcement: Automated enforcement, drift detection via tests.
+Source Diversity: Supports few sources (e.g., HTTP APIs and one queue type).
+Protocol Support: Basic protocols (e.g., HTTP, simple JMS), no advanced options.
+Configuration Simplicity: Manual, complex configuration, error-prone setup.
+Error Handling and Resilience: Basic error logging, no retries or recovery.
+Spring Integration Leverage: Uses basic Spring Integration channels, no advanced patterns.
 
 
-5 - Enterprise-Grade Contract-First Support: Exceptional contract-first support, seamless contracts, full Spring Integration, perfect alignment.
+3 - Functional Integration Capability: Moderate support for diverse sources, leverages Spring Integration for reliable integrations.
 
-Contract Definition Clarity: Comprehensive, versioned contracts with metadata (e.g., Protobuf, OpenAPI 3).
-Tooling and Validation: Advanced tooling (e.g., Spring Cloud Contract, schema registries) with real-time validation.
-Integration with Spring Ecosystem: Fully leverages Spring Integration, Spring Cloud, and messaging for contract-driven flows.
-Collaboration Support: Real-time collaboration via centralized contract hubs, role-based access.
-Consistency Enforcement: Real-time drift detection, automated contract tests, and observability.
+Source Diversity: Supports multiple sources (e.g., REST APIs, Kafka, RabbitMQ).
+Protocol Support: Handles common protocols (e.g., HTTP, AMQP, MQTT).
+Configuration Simplicity: Configurable via Spring properties or YAML, some manual effort.
+Error Handling and Resilience: Basic retry and error channels, manual recovery.
+Spring Integration Leverage: Uses Spring Integration’s EIP patterns (e.g., routers, splitters).
+
+
+4 - Dynamic Integration Capability: Robust support for diverse sources, seamless integration, strong Spring Integration features.
+
+Source Diversity: Broad source support (e.g., GraphQL, WebSocket, multiple MQ systems).
+Protocol Support: Extensive protocols (e.g., gRPC, AMQP, STOMP, WebHooks).
+Configuration Simplicity: Declarative configs, auto-discovery for sources via Spring.
+Error Handling and Resilience: Advanced retries, dead-letter queues, circuit breakers.
+Spring Integration Leverage: Deep use of Spring Integration’s adapters, gateways, and transformers.
+
+
+5 - Enterprise-Grade Integration Capability: Exceptional support for diverse sources, fully optimized with Spring Integration, enterprise-ready.
+
+Source Diversity: Comprehensive sources (e.g., APIs, streaming platforms, legacy systems).
+Protocol Support: All major protocols, extensible for custom protocols.
+Configuration Simplicity: Policy-driven, zero-code integration with Spring auto-config.
+Error Handling and Resilience: Real-time error isolation, automated recovery, observability.
+Spring Integration Leverage: Fully exploits Spring Integration, Spring Cloud, and reactive streams.
