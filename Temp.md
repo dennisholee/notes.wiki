@@ -1,43 +1,43 @@
-1 - No Guaranteed Dispatch: Lacks guaranteed dispatch or self-awareness, messages often lost, unsuitable for reliable systems.
+1 - No Dead Letter Queue Support: Lacks DLQ functionality, failed messages are lost, unsuitable for reliable systems.
 
-Dispatch Reliability: No guarantee, messages dropped without notice.
-Self-Awareness: No awareness of system state or delivery status.
-Error Handling and Recovery: No error detection or retry mechanisms.
-Configuration Simplicity: No options for dispatch configuration.
-Spring Integration Leverage: No use of Spring Integration for dispatch.
-
-
-2 - Basic Guaranteed Dispatch: Minimal dispatch guarantees, basic self-awareness, limited Spring Integration use.
-
-Dispatch Reliability: Basic at-least-once delivery, some messages lost.
-Self-Awareness: Limited to static checks (e.g., queue availability).
-Error Handling and Recovery: Basic error logging, manual retries needed.
-Configuration Simplicity: Hard-coded or manual dispatch setup.
-Spring Integration Leverage: Uses basic Spring Integration channels.
+DLQ Functionality: No DLQ, failed messages discarded.
+Error Capture and Routing: No capture or routing of failed messages.
+Configuration Simplicity: No DLQ configuration options.
+Monitoring and Observability: No visibility into failed messages.
+Spring Integration Leverage: No use of Spring Integration for DLQ.
 
 
-3 - Functional Guaranteed Dispatch: Moderate dispatch guarantees with some self-awareness, leverages Spring Integration.
+2 - Basic Dead Letter Queue Support: Minimal DLQ support, basic error routing, limited Spring Integration use.
 
-Dispatch Reliability: Ensures at-least-once delivery for most messages.
-Self-Awareness: Basic awareness (e.g., system load, queue status).
-Error Handling and Recovery: Supports retries and basic error channels.
+DLQ Functionality: Basic DLQ for failed messages, no processing options.
+Error Capture and Routing: Captures errors, manual routing to DLQ.
+Configuration Simplicity: Hard-coded or manual DLQ setup, error-prone.
+Monitoring and Observability: Basic logs for DLQ entries, no metrics.
+Spring Integration Leverage: Uses basic Spring Integration error channels.
+
+
+3 - Functional Dead Letter Queue Support: Moderate DLQ support, reliable error routing, leverages Spring Integration.
+
+DLQ Functionality: Routes failed messages to DLQ with basic retry options.
+Error Capture and Routing: Automatic error capture, routes to DLQ via config.
 Configuration Simplicity: Configurable via Spring properties or YAML.
-Spring Integration Leverage: Uses Spring Integration’s messaging and error handling.
+Monitoring and Observability: Logs DLQ events, basic metrics (e.g., failure count).
+Spring Integration Leverage: Uses Spring Integration’s error channels and routers.
 
 
-4 - Advanced Guaranteed Dispatch: Robust dispatch guarantees, strong self-awareness, seamless Spring Integration.
+4 - Advanced Dead Letter Queue Support: Robust DLQ handling, automated routing, seamless Spring Integration.
 
-Dispatch Reliability: Ensures exactly-once delivery for most scenarios.
-Self-Awareness: Monitors runtime conditions (e.g., latency, failures).
-Error Handling and Recovery: Advanced retries, dead-letter queues, recovery.
-Configuration Simplicity: Declarative dispatch rules via Spring configs.
-Spring Integration Leverage: Deep use of Spring Integration’s EIP and transactions.
+DLQ Functionality: Advanced DLQ with retry, reprocessing, or archival options.
+Error Capture and Routing: Context-aware error routing to multiple DLQs.
+Configuration Simplicity: Declarative DLQ setup via Spring configs or DSL.
+Monitoring and Observability: Detailed metrics (e.g., failure rate, latency) and tracing.
+Spring Integration Leverage: Deep use of Spring Integration’s EIP and messaging.
 
 
-5 - Enterprise-Grade Guaranteed Dispatch: Exceptional dispatch guarantees, fully self-aware, optimized with Spring Integration.
+5 - Enterprise-Grade Dead Letter Queue Support: Exceptional DLQ support, fully automated, optimized with Spring Integration.
 
-Dispatch Reliability: Guarantees exactly-once delivery across all scenarios.
-Self-Awareness: Real-time awareness (e.g., health, traffic, anomalies).
-Error Handling and Recovery: Automated recovery, observability, circuit breakers.
-Configuration Simplicity: Zero-code, policy-driven dispatch configuration.
+DLQ Functionality: Policy-driven DLQ with automated retry, reprocessing, and cleanup.
+Error Capture and Routing: Real-time, context-aware routing with prioritization.
+Configuration Simplicity: Zero-code, auto-configured DLQ with dynamic policies.
+Monitoring and Observability: Real-time dashboards, alerts, and distributed tracing.
 Spring Integration Leverage: Fully leverages Spring Integration, Spring Cloud, and reactive streams.
