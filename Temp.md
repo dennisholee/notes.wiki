@@ -1,43 +1,43 @@
-1 - No Idempotency Support: Lacks idempotency mechanisms, repeated requests cause duplicate effects, unsuitable for reliable processing.
+1 - No Dynamic Routing: Lacks dynamic routing or self-awareness, static routing only, unsuitable for adaptive systems.
 
-Idempotency Mechanism: No support for idempotent operations.
-Request Tracking: No tracking of processed requests.
-Error Handling: No handling for duplicate requests, errors ignored.
-Configuration Simplicity: No configuration options for idempotency.
-Spring Integration Leverage: No use of Spring Integration for idempotency.
-
-
-2 - Basic Idempotency Support: Minimal idempotency, basic duplicate detection, limited Spring Integration use.
-
-Idempotency Mechanism: Basic check (e.g., hard-coded key check).
-Request Tracking: Manual tracking (e.g., in-memory cache), prone to errors.
-Error Handling: Basic duplicate rejection, no detailed feedback.
-Configuration Simplicity: Hard-coded or manual setup, high effort.
-Spring Integration Leverage: Uses basic Spring Integration filters for checks.
+Routing Intelligence: Static, hard-coded routing paths.
+Self-Awareness: No awareness of system state or context.
+Configuration Simplicity: No options for dynamic routing setup.
+Scalability and Resilience: Fails under variable loads, no rerouting.
+Spring Integration Leverage: No use of Spring Integration for routing.
 
 
-3 - Functional Idempotency Support: Moderate idempotency, supports duplicate prevention, leverages Spring Integration.
+2 - Basic Dynamic Routing: Minimal dynamic routing, limited self-awareness, basic Spring Integration use.
 
-Idempotency Mechanism: Supports key-based idempotency (e.g., request ID).
-Request Tracking: Tracks requests in persistent store (e.g., database), basic scope.
-Error Handling: Rejects duplicates with clear errors, basic retry logic.
-Configuration Simplicity: Configurable via Spring properties or annotations.
-Spring Integration Leverage: Uses Spring Integration’s aggregators and filters.
-
-
-4 - Dynamic Idempotency Support: Robust idempotency, reliable duplicate handling, seamless Spring Integration.
-
-Idempotency Mechanism: Advanced key management (e.g., UUID, hashed payloads).
-Request Tracking: Distributed tracking (e.g., Redis, Spring Data), scalable.
-Error Handling: Detailed duplicate handling, retries, and audit logs.
-Configuration Simplicity: Declarative setup via Spring configs or DSL.
-Spring Integration Leverage: Deep integration with Spring Integration’s EIP patterns and stateful channels.
+Routing Intelligence: Basic rule-based routing (e.g., header-based).
+Self-Awareness: Limited to static metrics (e.g., fixed thresholds).
+Configuration Simplicity: Manual, complex routing setup.
+Scalability and Resilience: Handles small-scale routing, prone to failures.
+Spring Integration Leverage: Uses basic Spring Integration routers.
 
 
-5 - Enterprise-Grade Idempotency Support: Exceptional idempotency, fully reliable, optimized with Spring Integration.
+3 - Functional Dynamic Routing: Moderate dynamic routing with some self-awareness, leverages Spring Integration.
 
-Idempotency Mechanism: Policy-driven, supports complex keys and context-aware rules.
-Request Tracking: Real-time, distributed tracking with TTL and invalidation.
-Error Handling: Automated duplicate handling, observability, and recovery.
-Configuration Simplicity: Zero-code, auto-configured with dynamic policies.
-Spring Integration Leverage: Fully leverages Spring Integration, Spring Cloud, and reactive streams for idempotency.
+Routing Intelligence: Context-based routing (e.g., payload or headers).
+Self-Awareness: Basic awareness (e.g., load or queue size).
+Configuration Simplicity: Configurable via Spring properties or YAML.
+Scalability and Resilience: Scales moderately, basic failover support.
+Spring Integration Leverage: Uses Spring Integration’s routers and filters.
+
+
+4 - Advanced Dynamic Routing: Robust dynamic routing, strong self-awareness, seamless Spring Integration.
+
+Routing Intelligence: Adaptive routing based on runtime conditions (e.g., priority, content).
+Self-Awareness: Monitors system state (e.g., CPU, latency, failures).
+Configuration Simplicity: Declarative routing rules via Spring configs.
+Scalability and Resilience: Scales well, supports rerouting and recovery.
+Spring Integration Leverage: Deep use of Spring Integration’s EIP and dynamic routers.
+
+
+5 - Enterprise-Grade Dynamic Routing: Exceptional dynamic routing, fully self-aware, optimized with Spring Integration.
+
+Routing Intelligence: AI-driven or policy-based routing with real-time adaptation.
+Self-Awareness: Comprehensive awareness (e.g., system health, traffic patterns).
+Configuration Simplicity: Zero-code, auto-configured routing with policies.
+Scalability and Resilience: Auto-scales, self-heals with circuit breakers.
+Spring Integration Leverage: Fully leverages Spring Integration, Spring Cloud, and reactive streams.
