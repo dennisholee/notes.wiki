@@ -1,43 +1,43 @@
-1 - No Dynamic Routing: Lacks dynamic routing or self-awareness, static routing only, unsuitable for adaptive systems.
+1 - No Guaranteed Dispatch: Lacks guaranteed dispatch or self-awareness, messages often lost, unsuitable for reliable systems.
 
-Routing Intelligence: Static, hard-coded routing paths.
-Self-Awareness: No awareness of system state or context.
-Configuration Simplicity: No options for dynamic routing setup.
-Scalability and Resilience: Fails under variable loads, no rerouting.
-Spring Integration Leverage: No use of Spring Integration for routing.
-
-
-2 - Basic Dynamic Routing: Minimal dynamic routing, limited self-awareness, basic Spring Integration use.
-
-Routing Intelligence: Basic rule-based routing (e.g., header-based).
-Self-Awareness: Limited to static metrics (e.g., fixed thresholds).
-Configuration Simplicity: Manual, complex routing setup.
-Scalability and Resilience: Handles small-scale routing, prone to failures.
-Spring Integration Leverage: Uses basic Spring Integration routers.
+Dispatch Reliability: No guarantee, messages dropped without notice.
+Self-Awareness: No awareness of system state or delivery status.
+Error Handling and Recovery: No error detection or retry mechanisms.
+Configuration Simplicity: No options for dispatch configuration.
+Spring Integration Leverage: No use of Spring Integration for dispatch.
 
 
-3 - Functional Dynamic Routing: Moderate dynamic routing with some self-awareness, leverages Spring Integration.
+2 - Basic Guaranteed Dispatch: Minimal dispatch guarantees, basic self-awareness, limited Spring Integration use.
 
-Routing Intelligence: Context-based routing (e.g., payload or headers).
-Self-Awareness: Basic awareness (e.g., load or queue size).
+Dispatch Reliability: Basic at-least-once delivery, some messages lost.
+Self-Awareness: Limited to static checks (e.g., queue availability).
+Error Handling and Recovery: Basic error logging, manual retries needed.
+Configuration Simplicity: Hard-coded or manual dispatch setup.
+Spring Integration Leverage: Uses basic Spring Integration channels.
+
+
+3 - Functional Guaranteed Dispatch: Moderate dispatch guarantees with some self-awareness, leverages Spring Integration.
+
+Dispatch Reliability: Ensures at-least-once delivery for most messages.
+Self-Awareness: Basic awareness (e.g., system load, queue status).
+Error Handling and Recovery: Supports retries and basic error channels.
 Configuration Simplicity: Configurable via Spring properties or YAML.
-Scalability and Resilience: Scales moderately, basic failover support.
-Spring Integration Leverage: Uses Spring Integration’s routers and filters.
+Spring Integration Leverage: Uses Spring Integration’s messaging and error handling.
 
 
-4 - Advanced Dynamic Routing: Robust dynamic routing, strong self-awareness, seamless Spring Integration.
+4 - Advanced Guaranteed Dispatch: Robust dispatch guarantees, strong self-awareness, seamless Spring Integration.
 
-Routing Intelligence: Adaptive routing based on runtime conditions (e.g., priority, content).
-Self-Awareness: Monitors system state (e.g., CPU, latency, failures).
-Configuration Simplicity: Declarative routing rules via Spring configs.
-Scalability and Resilience: Scales well, supports rerouting and recovery.
-Spring Integration Leverage: Deep use of Spring Integration’s EIP and dynamic routers.
+Dispatch Reliability: Ensures exactly-once delivery for most scenarios.
+Self-Awareness: Monitors runtime conditions (e.g., latency, failures).
+Error Handling and Recovery: Advanced retries, dead-letter queues, recovery.
+Configuration Simplicity: Declarative dispatch rules via Spring configs.
+Spring Integration Leverage: Deep use of Spring Integration’s EIP and transactions.
 
 
-5 - Enterprise-Grade Dynamic Routing: Exceptional dynamic routing, fully self-aware, optimized with Spring Integration.
+5 - Enterprise-Grade Guaranteed Dispatch: Exceptional dispatch guarantees, fully self-aware, optimized with Spring Integration.
 
-Routing Intelligence: AI-driven or policy-based routing with real-time adaptation.
-Self-Awareness: Comprehensive awareness (e.g., system health, traffic patterns).
-Configuration Simplicity: Zero-code, auto-configured routing with policies.
-Scalability and Resilience: Auto-scales, self-heals with circuit breakers.
+Dispatch Reliability: Guarantees exactly-once delivery across all scenarios.
+Self-Awareness: Real-time awareness (e.g., health, traffic, anomalies).
+Error Handling and Recovery: Automated recovery, observability, circuit breakers.
+Configuration Simplicity: Zero-code, policy-driven dispatch configuration.
 Spring Integration Leverage: Fully leverages Spring Integration, Spring Cloud, and reactive streams.
