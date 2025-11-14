@@ -1,43 +1,81 @@
-1 - No Dead Letter Queue Support: Lacks DLQ functionality, failed messages are lost, unsuitable for reliable systems.
+Objectives:
 
-DLQ Functionality: No DLQ, failed messages discarded.
-Error Capture and Routing: No capture or routing of failed messages.
-Configuration Simplicity: No DLQ configuration options.
-Monitoring and Observability: No visibility into failed messages.
-Spring Integration Leverage: No use of Spring Integration for DLQ.
+To create a reusable logging utility in Java that decouples log message content from code by storing templates in a properties file, enabling easy maintenance and internationalization.
+To support parameterized logging where dynamic values (parameters) are substituted into message templates for context-specific logs.
+To integrate seamlessly with a standard logging framework like SLF4J, ensuring the utility handles message retrieval, formatting, and logging in a single, efficient call.
+To implement local caching of the properties file to improve performance by minimizing repeated file I/O operations, ensuring thread-safety and efficiency.
+To promote best practices such as external configuration, error handling for missing keys, caching for optimization, and flexibility for different log levels.
 
+Requirements:
 
-2 - Basic Dead Letter Queue Support: Minimal DLQ support, basic error routing, limited Spring Integration use.
-
-DLQ Functionality: Basic DLQ for failed messages, no processing options.
-Error Capture and Routing: Captures errors, manual routing to DLQ.
-Configuration Simplicity: Hard-coded or manual DLQ setup, error-prone.
-Monitoring and Observability: Basic logs for DLQ entries, no metrics.
-Spring Integration Leverage: Uses basic Spring Integration error channels.
-
-
-3 - Functional Dead Letter Queue Support: Moderate DLQ support, reliable error routing, leverages Spring Integration.
-
-DLQ Functionality: Routes failed messages to DLQ with basic retry options.
-Error Capture and Routing: Automatic error capture, routes to DLQ via config.
-Configuration Simplicity: Configurable via Spring properties or YAML.
-Monitoring and Observability: Logs DLQ events, basic metrics (e.g., failure count).
-Spring Integration Leverage: Uses Spring Integration’s error channels and routers.
+The utility must accept a message key (string) and an array of parameters (objects) as input.
+Messages must be loaded from a properties file (e.g., messages.properties) using Java's Properties or ResourceBundle class.
+Implement local caching (e.g., using a static volatile Properties instance or a cache like ConcurrentHashMap) to load the properties file only once or on demand, with lazy initialization and thread-safety (e.g., via double-checked locking or singleton pattern).
+Message templates in the properties file should use placeholders compatible with MessageFormat or String.format (e.g., "{0} failed with error {1}").
+The utility should format the retrieved message by substituting parameters and handle cases where the key is missing (e.g., log a default error message).
+Logging should be performed via SLF4J's Logger interface, supporting levels like INFO, WARN, ERROR, etc.
+The solution must be thread-safe and efficient, with caching to avoid repeated file loading; refresh mechanisms (e.g., for development) can be optional.
+Assume standard Java libraries and SLF4J; no additional dependencies required for core functionality, though caching could leverage java.util.concurrent if needed.
 
 
-4 - Advanced Dead Letter Queue Support: Robust DLQ handling, automated routing, seamless Spring Integration.
+```
+@startuml
+title Sequence Diagram: Java Logging Utility with Properties File, Local Caching, and SLF4J
 
-DLQ Functionality: Advanced DLQ with retry, reprocessing, or archival options.
-Error Capture and Routing: Context-aware error routing to multiple DLQs.
-Configuration Simplicity: Declarative DLQ setup via Spring configs or DSL.
-Monitoring and Observability: Detailed metrics (e.g., failure rate, latency) and tracing.
-Spring Integration Leverage: Deep use of Spring Integration’s EIP and messaging.
+participant Client as "Client Code"
+participant Utility as "LoggingUtility"
+participant Cache as "Local Cache"  
+participant Loader as "Properties Loader" 
+participant Formatter as "MessageFormat"
+participant Logger as "SLF4J Logger"
 
+== Bootstrap Log Utility ==
+Client -> Utility: log(key: String, level: LogLevel, params: Object[])
+activate Utility
 
-5 - Enterprise-Grade Dead Letter Queue Support: Exceptional DLQ support, fully automated, optimized with Spring Integration.
+Utility -> Cache: getProperties()  
+activate Cache
 
-DLQ Functionality: Policy-driven DLQ with automated retry, reprocessing, and cleanup.
-Error Capture and Routing: Real-time, context-aware routing with prioritization.
-Configuration Simplicity: Zero-code, auto-configured DLQ with dynamic policies.
-Monitoring and Observability: Real-time dashboards, alerts, and distributed tracing.
-Spring Integration Leverage: Fully leverages Spring Integration, Spring Cloud, and reactive streams.
+alt Cache hit
+    Cache --> Utility: cachedProperties: Properties
+else Cache miss
+    Cache --> Utility: null
+    Utility -> Loader: loadFromFile()  // Load properties from file
+    activate Loader
+    Loader --> Utility: loadedProperties: Properties
+    deactivate Loader
+    Utility -> Cache: store(loadedProperties)  // Cache the loaded properties
+    activate Cache
+    Cache --> Utility: acknowledgment (void)
+    deactivate Cache
+    note over Utility: Use loadedProperties for this call
+end
+
+deactivate Cache
+
+Utility -> Utility: properties = cached or loaded Properties
+
+== Logging ==
+
+Utility -> Utility: getProperty(key) from properties
+alt Key found
+    Utility --> Utility: messageTemplate: String
+else Key not found
+    Utility --> Utility: defaultErrorMessage: String
+end
+
+Utility -> Formatter: format(messageTemplate, params)
+activate Formatter
+Formatter --> Utility: formattedMessage: String
+deactivate Formatter
+
+Utility -> Logger: log(level, formattedMessage)  // e.g., logger.info(formattedMessage)
+activate Logger
+Logger --> Utility: Acknowledgment (void)
+deactivate Logger
+
+Utility --> Client: void (logging complete)
+deactivate Utility
+
+@enduml
+```
