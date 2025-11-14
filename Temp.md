@@ -1,3 +1,4 @@
+```
 # =============================================================================
 # SERVICE LIFECYCLE
 # =============================================================================
@@ -37,3 +38,4 @@ W_DB_SLOW_QUERY=Query took {1}ms: {0}
 W_DB_RECONNECT=Reconnecting to database {0} after failure
 E_DB_CONNECT_FAIL=Failed to connect to database {0}: {1}
 E_DB_QUERY_FAIL=Database query failed: {0} | Error: {1}
+```
