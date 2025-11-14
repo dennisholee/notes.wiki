@@ -1,3 +1,13 @@
+<LEVEL>_<MODULE>_<ACTION>_<ENTITY>
+
+<LEVEL>: I (Info), W (Warn), E (Error)
+<MODULE>: Short, meaningful module name (e.g., AUTH, ORDER, PAY, USER, SVC, DB, HTTP)
+<ACTION>: Verb describing the action (e.g., START, FAIL, SUCCESS, VALIDATE, CALL)
+<ENTITY>: Target object (e.g., SERVICE, REQUEST, DATABASE)
+
+Use uppercase, underscores, and no spaces. Keep keys under 60 characters.
+
+
 ```
 # =============================================================================
 # SERVICE LIFECYCLE
