@@ -1,81 +1,39 @@
-Objectives:
+# =============================================================================
+# SERVICE LIFECYCLE
+# =============================================================================
+I_SVC_START_SERVICE=Service {0} starting on port {1}
+I_SVC_STOP_SERVICE=Service {0} shutting down gracefully
+I_SVC_HEALTHY=Health check passed for service {0}
+W_SVC_UNHEALTHY=Health check failed for {0}: {1}
+E_SVC_STARTUP_FAILED=Failed to start service {0}: {1}
 
-To create a reusable logging utility in Java that decouples log message content from code by storing templates in a properties file, enabling easy maintenance and internationalization.
-To support parameterized logging where dynamic values (parameters) are substituted into message templates for context-specific logs.
-To integrate seamlessly with a standard logging framework like SLF4J, ensuring the utility handles message retrieval, formatting, and logging in a single, efficient call.
-To implement local caching of the properties file to improve performance by minimizing repeated file I/O operations, ensuring thread-safety and efficiency.
-To promote best practices such as external configuration, error handling for missing keys, caching for optimization, and flexibility for different log levels.
+# =============================================================================
+# HTTP / API
+# =============================================================================
+I_HTTP_INCOMING_REQUEST=Received {0} request to {1} from {2}
+I_HTTP_OUTGOING_CALL=Calling external service {0} at {1}
+I_HTTP_RESPONSE_SENT=Sent {0} response for {1} in {2}ms
+W_HTTP_SLOW_REQUEST={0} request to {1} took {2}ms
+W_HTTP_CLIENT_TIMEOUT=Timeout calling {0} after {1}ms
+E_HTTP_CLIENT_ERROR=External call to {0} failed with status {1}: {2}
+E_HTTP_INVALID_INPUT=Invalid request input for {0}: {1}
 
-Requirements:
+# =============================================================================
+# AUTHENTICATION & AUTHORIZATION
+# =============================================================================
+I_AUTH_LOGIN_SUCCESS=User {0} logged in successfully from {1}
+I_AUTH_TOKEN_ISSUED=JWT issued for user {0}, expires in {1} minutes
+W_AUTH_LOGIN_FAILED=Failed login attempt for user {0} from {1}
+W_AUTH_TOKEN_EXPIRED=Expired token rejected for user {0}
+E_AUTH_UNAUTHORIZED=Unauthorized access attempt to {0} by {1}
+E_AUTH_INVALID_TOKEN=Invalid JWT token: {0}
 
-The utility must accept a message key (string) and an array of parameters (objects) as input.
-Messages must be loaded from a properties file (e.g., messages.properties) using Java's Properties or ResourceBundle class.
-Implement local caching (e.g., using a static volatile Properties instance or a cache like ConcurrentHashMap) to load the properties file only once or on demand, with lazy initialization and thread-safety (e.g., via double-checked locking or singleton pattern).
-Message templates in the properties file should use placeholders compatible with MessageFormat or String.format (e.g., "{0} failed with error {1}").
-The utility should format the retrieved message by substituting parameters and handle cases where the key is missing (e.g., log a default error message).
-Logging should be performed via SLF4J's Logger interface, supporting levels like INFO, WARN, ERROR, etc.
-The solution must be thread-safe and efficient, with caching to avoid repeated file loading; refresh mechanisms (e.g., for development) can be optional.
-Assume standard Java libraries and SLF4J; no additional dependencies required for core functionality, though caching could leverage java.util.concurrent if needed.
-
-
-```
-@startuml
-title Sequence Diagram: Java Logging Utility with Properties File, Local Caching, and SLF4J
-
-participant Client as "Client Code"
-participant Utility as "LoggingUtility"
-participant Cache as "Local Cache"  
-participant Loader as "Properties Loader" 
-participant Formatter as "MessageFormat"
-participant Logger as "SLF4J Logger"
-
-== Bootstrap Log Utility ==
-Client -> Utility: log(key: String, level: LogLevel, params: Object[])
-activate Utility
-
-Utility -> Cache: getProperties()  
-activate Cache
-
-alt Cache hit
-    Cache --> Utility: cachedProperties: Properties
-else Cache miss
-    Cache --> Utility: null
-    Utility -> Loader: loadFromFile()  // Load properties from file
-    activate Loader
-    Loader --> Utility: loadedProperties: Properties
-    deactivate Loader
-    Utility -> Cache: store(loadedProperties)  // Cache the loaded properties
-    activate Cache
-    Cache --> Utility: acknowledgment (void)
-    deactivate Cache
-    note over Utility: Use loadedProperties for this call
-end
-
-deactivate Cache
-
-Utility -> Utility: properties = cached or loaded Properties
-
-== Logging ==
-
-Utility -> Utility: getProperty(key) from properties
-alt Key found
-    Utility --> Utility: messageTemplate: String
-else Key not found
-    Utility --> Utility: defaultErrorMessage: String
-end
-
-Utility -> Formatter: format(messageTemplate, params)
-activate Formatter
-Formatter --> Utility: formattedMessage: String
-deactivate Formatter
-
-Utility -> Logger: log(level, formattedMessage)  // e.g., logger.info(formattedMessage)
-activate Logger
-Logger --> Utility: Acknowledgment (void)
-deactivate Logger
-
-Utility --> Client: void (logging complete)
-deactivate Utility
-
-@enduml
-```
+# =============================================================================
+# DATABASE
+# =============================================================================
+I_DB_CONNECT_SUCCESS=Connected to database {0} at {1}
+I_DB_QUERY_EXEC=Executed query [{0}] in {1}ms
+W_DB_SLOW_QUERY=Query took {1}ms: {0}
+W_DB_RECONNECT=Reconnecting to database {0} after failure
+E_DB_CONNECT_FAIL=Failed to connect to database {0}: {1}
+E_DB_QUERY_FAIL=Database query failed: {0} | Error: {1}
