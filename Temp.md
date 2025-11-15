@@ -1,32 +1,40 @@
 ```
 @startuml
-title JMS Channel - Enterprise Integration Pattern
+title Spring Integration JMS Channel with IBM MQ\n(Sequence Diagram)
 
 actor Producer
-participant "JMS Provider\n(Broker)" as Broker
-participant "Message Channel\n(JMS Queue/Topic)" as Channel
-participant Consumer
+participant "Spring App\n(Inbound Adapter)" as AppIn
+participant "JMS Provider\n(IBM MQ)" as MQ
+participant "Spring Integration\nChannel (jmsInputChannel)" as ChannelIn
+participant "ServiceActivator\n(MyMessageProcessor)" as Processor
+participant "Spring Integration\nChannel (jmsOutputChannel)" as ChannelOut
+participant "JMS Provider\n(IBM MQ)" as MQOut
+participant "Consumer" as Consumer
 
-Producer -> Broker: send(message)
-Broker -> Channel: route to channel
-Channel --> Broker: acknowledge
-note right of Channel
-  Point-to-Point (Queue)
-  or Publish-Subscribe (Topic)
+== Message Ingestion ==
+
+Producer -> MQ: PUT message on\nMY.INPUT.QUEUE
+MQ --> AppIn: Poll (inboundAdapter)
+
+AppIn -> ChannelIn: send(Message)
+ChannelIn -> Processor: @ServiceActivator
+
+Processor -> Processor: process(payload)
+Processor -> ChannelOut: send(reply)
+
+== Message Egress ==
+
+ChannelOut -> MQOut: JMS outboundAdapter\n→ MY.OUTPUT.QUEUE
+MQOut --> Consumer: GET message
+
+note right of Processor
+  Business logic runs here.
+  Can enrich, transform,
+  or route message.
 end note
 
-activate Consumer
-Consumer -> Broker: consume(poll/receive)
-Broker -> Channel: fetch message
-Channel --> Broker: deliver
-Broker --> Consumer: message
-deactivate Consumer
-
-note over Producer, Consumer
-  JMS Channel enables
-  asynchronous, reliable
-  messaging between
-  decoupled systems.
+note over AppIn, MQOut
+  Uses CachingConnectionFactory\nwith MQQueueConnectionFactory
 end note
 
 @enduml
