@@ -1,53 +1,14 @@
-```
-   public long markDeprecatedDocuments() {
-        // 1. Define the $lookup stage to join with collectionB
-        LookupOperation lookupOperation = LookupOperation.newLookup()
-                .from("collectionB")
-                .localField("_id")
-                .foreignField("_id")
-                .as("matches");
-
-        // 2. Define the $match criteria to find documents not in B and not already deprecated
-        // The criteria for the update itself is empty, as the pipeline handles the filtering.
-        // We only use the criteria in the pipeline stage.
-        MatchOperation matchOperation = Aggregation.match(
-            new Criteria().andOperator(
-                Criteria.where("matches").size(0), // No match in collectionB
-                Criteria.where("status").ne("deprecated") // Status is not already deprecated
-            )
-        );
-
-        // 3. Define the $set stage to update the status and date
-        AggregationOperation setOperation = Aggregation.set("status").toValue("deprecated");
-        AggregationOperation setDateOperation = Aggregation.set("deprecatedDate").toValue(new Date());
-
-
-        // 4. Define the $unset stage to clean up the temporary field
-        AggregationOperation unsetOperation = Aggregation.unset("matches");
-
-        // 5. Create the AggregationUpdate instance with the pipeline stages
-        AggregationUpdate aggregationUpdate = AggregationUpdate.update()
-                .pipeline(lookupOperation, matchOperation, setOperation, setDateOperation, unsetOperation);
-        
-        // OR define all operations in a list:
-        /*
-        List<AggregationOperation> pipeline = Arrays.asList(
-            lookupOperation,
-            matchOperation,
-            setOperation,
-            setDateOperation,
-            unsetOperation
-        );
-        AggregationUpdate aggregationUpdate = AggregationUpdate.from(pipeline);
-        */
-
-        // 6. Execute the updateMany operation
-        // The first argument is an empty Query because the filtering is done in the aggregation pipeline itself.
-        // The second argument is the AggregationUpdate object.
-        // The third argument is the name of the collection to update ("collectionA")
-        var result = mongoTemplate.updateMulti(new Query(), aggregationUpdate, "collectionA");
-
-        return result.getModifiedCount();
-    }
-}
-```
+Authorization via Open Policy Agent (OPA):
+Integrates the Policy Enforcement Point EIP pattern by making a synchronous call to a sidecar or external OPA instance (which acts as the Policy Decision Point).
+The orchestrator passes context data (user ID, requested operation, resource) to OPA's Rego engine and uses the returned allow/deny decision to route the flow of execution via a Content-Based Router before invoking sensitive internal services.
+Secrets Management:
+Utilizes a Configuration Externalizer pattern to fetch credentials, API keys, and database passwords from a secure, centralized vault service (e.g., HashiCorp Vault, AWS Secrets Manager) at startup or just-in-time, rather than storing them in the container image or environment variables.
+"Mailbox" (Messaging Endpoint):
+Implements a Messaging Endpoint pattern, often via a Channel Adapter, which acts as the orchestrator's input "mailbox".
+This component listens for incoming events on a Message Broker queue (e.g., Kafka topic) using the Event-Driven Consumer pattern, triggering a new workflow instance when a message arrives.
+Resilience via Step Traceability:
+Employs the Message History or Context Enricher pattern to append metadata (timestamp, current step name, status) to the workflow state object as it moves through the process.
+This ensures that every interaction is traceable and provides crucial data for monitoring tools to reconstruct the exact state of the workflow during a failure or recovery operation.
+Guaranteed Delivery:
+Leverages the Guaranteed Delivery pattern internally, often implemented using the Transactional Client pattern.
+The orchestrator ensures that it reliably saves its current workflow state to a persistent database before acknowledging receipt of an input message or proceeding to the next critical external service call, preventing lost work if the container crashes mid-process.
