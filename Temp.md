@@ -1,10 +1,9 @@
-Problem
-We need a consistent way to expose operations that do not map cleanly to standard REST semantics (e.g., GET, POST, PUT, DELETE). These might be highly specific actions like "reindex database," "transfer funds," or "validate session state," which resemble Remote Procedure Calls (RPC).
-The current lack of guidance results in teams implementing these operations inconsistently (e.g., some use POST /resource/action, others use query parameters on GET), making the API unpredictable and hard to document effectively within the OpenAPI contract.
-Background
-While our API generally adheres to REST principles, specific functional requirements necessitate RPC-style interactions where the "operation" is more important than the "resource."
-This decision addresses how to integrate these necessary deviations into our API standard cleanly, specifically focusing on how the invocation mechanism is defined and captured in the API contract.
-Constraints
-The chosen solution must leverage features available within the OpenAPI Specification (OAS) 3.x for clear documentation and code generation.
-The mechanism should balance REST principles with practicality, favoring clarity over strict ideological purity when needed for non-CRUD operations.
-The solution must provide immediate, synchronous responses as per previous constraints.
+```
+
+Option | Description | Pros | Cons | REST Alignment
+-- | -- | -- | -- | --
+1. Custom HTTP Header | Use a generic endpoint path (POST /rpc) with a custom X-RPC-Operation header to define the action. | High consistency across endpoints; keeps URI clean; single contract entry point. | Headers are less visible than URIs; requires custom tooling support; less intuitive for new users. | Low. Relies heavily on custom headers for routing logic, moving the primary identifier out of the resource URI.
+2. Unique URIs | Use descriptive, unique paths for each action (e.g., POST /data-mgmt/reindex). | Highly explicit and discoverable in the contract; uses standard tooling; very intuitive (the URI is the action). | Can lead to a proliferation of endpoints; might feel verbose for many small actions; slightly less "pure resource" focused. | High. This is a widely accepted pragmatic REST pattern for modeling actions as pseudo-resources or sub-resources [1].
+3. Request Body Discriminator | Single endpoint (POST /operations); JSON body uses a method field (discriminator) to define the action and structure. | Encapsulates everything within the payload; good for batching multiple types of operations; maps well to JSON-RPC. | Harder to use standard HTTP caching/logging; requires deep packet inspection to route; ties routing entirely to body schema. | Medium. Aligns with HTTP POST semantics for sending data, but the "resource" is an amorphous "operation handler," blurring resource boundaries.
+4. Query Parameter | Use a generic endpoint with a query parameter to specify the action (e.g., POST /actions?type=reindex). | Easy to implement and test; URL is explicit. | Query parameters are typically for filtering/sorting GET requests; less semantic for non-GET actions [1]. | Medium-Low. A POST request with significant routing logic based purely on a query parameter is counter-intuitive to REST resource addressing.
+```
