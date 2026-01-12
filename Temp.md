@@ -1,8 +1,17 @@
-
-Option | Description | Pros | Cons | REST Alignment
--- | -- | -- | -- | --
-1. Custom HTTP Header | Use a generic endpoint path (POST /rpc) with a custom X-RPC-Operation header to define the action. | High consistency across endpoints; keeps URI clean; single contract entry point. | Headers are less visible than URIs; requires custom tooling support; less intuitive for new users. | Low. Relies heavily on custom headers for routing logic, moving the primary identifier out of the resource URI.
-2. Unique URIs | Use descriptive, unique paths for each action (e.g., POST /data-mgmt/reindex). | Highly explicit and discoverable in the contract; uses standard tooling; very intuitive (the URI is the action). | Can lead to a proliferation of endpoints; might feel verbose for many small actions; slightly less "pure resource" focused. | High. This is a widely accepted pragmatic REST pattern for modeling actions as pseudo-resources or sub-resources [1].
-3. Request Body Discriminator | Single endpoint (POST /operations); JSON body uses a method field (discriminator) to define the action and structure. | Encapsulates everything within the payload; good for batching multiple types of operations; maps well to JSON-RPC. | Harder to use standard HTTP caching/logging; requires deep packet inspection to route; ties routing entirely to body schema. | Medium. Aligns with HTTP POST semantics for sending data, but the "resource" is an amorphous "operation handler," blurring resource boundaries.
-4. Query Parameter | Use a generic endpoint with a query parameter to specify the action (e.g., POST /actions?type=reindex). | Easy to implement and test; URL is explicit. | Query parameters are typically for filtering/sorting GET requests; less semantic for non-GET actions [1]. | Medium-Low. A POST request with significant routing logic based purely on a query parameter is counter-intuitive to REST resource addressing.
+Key Accomplishments
+EIP Framework: Completed deep-dive configurations for NRC MVP-2 and designed a meta-layer for front-end flow authoring.
+Architecture: Defined a graph-based messaging model to enhance flow visualization and usability.
+Global Collaboration: Integrated Xian senior engineers into core architecture roles and the global service catalogue.
+AI Integration: Developed a workflow for LLM-ready design docs to automate story drafting and bot development.
+Operational Model: Established an Inner Source model for cross-team contributions to the core framework.
+Key Benefits
+Efficiency: Automated story drafting and "self-service" framework contributions accelerate delivery.
+Scalability: Graph-based designs and meta-layers simplify complex integration management.
+Talent Synergy: Better utilization of Xian engineering expertise across global projects.
+Transparency: Centralized service catalogue visibility reduces redundant development.
+Action Items
+Inner Source: Finalize governance for core framework contributions.
+Integration: Onboard Xian leads into architecture design cycles.
+Standardization: Deploy templates for LLM-optimized design documentation.
+Roadmap: Align meta-layer milestones with the NRC MVP-2 schedule.
 
