@@ -1,21 +1,26 @@
-Strategic Goal
-Empower non-technical users and designers to compose complex interface configurations through a visual authoring environment. This is achieved by establishing a robust Metadata Layer that standardizes how front-end components and their configurable attributes are described and consumed by the authoring tool.
-User Persona
-Front-End Developers: Need a standardized schema to register components and expose properties for external configuration.
-Product Content Authors: Need a drag-and-drop interface to build and modify page layouts or business flows without writing code.
-Description
-As a Product Owner, this epic focuses on building a "source of truth" metadata framework that acts as the bridge between modular front-end components and a visual configuration engine. By defining a machine-readable meta-layer (e.g., JSON/TypeScript schemas), the framework will automatically generate the UI controls needed to edit component properties in real-time.
-Core Capabilities
-Component Registration Schema: Define a standard format for components to declare their metadata, including input types (string, boolean, select), default values, and validation rules.
-Dynamic Attribute Mapping: Automatically map metadata definitions to corresponding visual authoring controls (e.g., a "color" attribute in metadata renders as a color picker in the UI).
-Composition Engine: Facilitate the nesting and arrangement of components to create complex, hierarchical configuration structures.
-Real-time Preview Sync: Enable a feedback loop where changes in the visual authoring layer immediately update the underlying configuration state and the front-end preview.
-Key Business Outcomes
-Reduced Engineering Overhead: Developers build components once; authors manage all subsequent variations and layouts.
-Increased Agility: Drastically shorten the time-to-market for new page configurations and feature launches.
-Design Consistency: Enforce design system constraints directly through the metadata layer’s validation rules.
-Acceptance Criteria
-Metadata Definition: A standardized schema exists for describing any UI component, its type, and its configurable attributes.
-Visual Control Generator: The authoring tool can parse a component's metadata and render a functional "settings panel" for that component.
-Output Export: The visual composition can be exported as a structured configuration file (e.g., JSON) consumable by the front-end application.
-Extensibility: The framework supports custom attribute types and complex nested component structures.
+Scenario 1: Successful Extraction and Persistence of Trace Headers
+Given an incoming HTTP request contains valid tracing headers (e.g., traceparent, x-request-id, and client-id)
+And the application is configured to whitelist these specific attributes
+When the request is processed by the API middleware
+Then the system should extract these attributes and create a trace document
+And the document must be persisted asynchronously to the MongoDB request_traces collection
+And the trace_id in MongoDB must perfectly match the ID provided in the traceparent header.
+Scenario 2: Handling Requests Without Existing Trace Headers
+Given an incoming HTTP request does not contain any tracing or correlation headers
+When the request enters the system
+Then the application must generate a new, unique correlation_id using the OpenTelemetry standard
+And the system must persist this new ID and metadata to MongoDB to initiate a new trace chain.
+Scenario 3: Security and Data Masking
+Given an incoming HTTP request contains sensitive headers such as Authorization, Cookie, or X-Api-Key
+When the header extraction logic runs for persistence
+Then these sensitive keys must be excluded or masked in the MongoDB document
+And only the non-sensitive metadata specified in the whitelist should be stored in plain text.
+Scenario 4: Performance and Non-Blocking Writes
+Given the system is under high concurrent load
+When a request metadata persistence event is triggered
+Then the write operation to MongoDB must be executed via a non-blocking background thread
+And the primary HTTP response time (latency) must not increase by more than 2ms due to the tracing logic.
+Scenario 5: Automatic Data Retention (TTL)
+Given a trace document has been persisted in the request_traces collection
+When the document age exceeds the defined retention period (e.g., 30 days)
+Then the MongoDB TTL (Time-To-Live) index must automatically remove the record to optimize storage costs and maintain data privacy compliance.
