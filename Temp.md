@@ -1,59 +1,34 @@
+https://www.mongodb.com/docs/manual/reference/change-events/update/#description
+
 ```
-@startuml
-title Enterprise Integration Pattern: Kafka Outbound Gateway
+reactiveMongoTemplate.changeStream("Books", options, Document.class)
+            .doOnNext(event -> {
+                var raw = event.getRaw();
 
-autonumber
-skinparam ParticipantPadding 20
-skinparam BoxPadding 10
+                switch (raw.getOperationType()) {
+                    case INSERT:
+                        System.out.println("New Data Added: " + event.getBody());
+                        break;
 
-box "Enterprise Application" #F8F9FA
-    participant "Integration Flow" as Flow
-    participant "Outbound Gateway" as Gateway
-    participant "Reply Channel" as ReplyChan
-end box
+                    case UPDATE:
+                        UpdateDescription desc = raw.getUpdateDescription();
+                        if (desc != null) {
+                            // A. Identify ADDED or MODIFIED fields
+                            BsonDocument updatedFields = desc.getUpdatedFields();
+                            System.out.println("Added/Modified Fields: " + updatedFields);
 
-box "Kafka Infrastructure" #FFF4E5
-    participant "Request Topic" as ReqTopic
-    participant "Reply Topic" as RespTopic
-end box
+                            // B. Identify REMOVED fields
+                            if (desc.getRemovedFields() != null) {
+                                System.out.println("Removed Fields: " + desc.getRemovedFields());
+                            }
+                        }
+                        // C. Access the final state of the document
+                        System.out.println("Full Updated Doc: " + event.getBody());
+                        break;
 
-participant "External System" as External
-
-== Request Phase ==
-
-Flow -> Gateway : send(Message)
-activate Gateway
-
-Gateway -> Gateway : Create Correlation ID
-Gateway -> Gateway : Enrich Headers (reply-to, correlation-id)
-
-Gateway -> ReqTopic : Produce Record (Async)
-ReqTopic --[#green]> Gateway : Acknowledge (ACK)
-
-== Processing Phase ==
-
-ReqTopic -> External : Consume Request
-activate External
-External -> External : Execute Business Logic
-External -> RespTopic : Produce Response (with Correlation ID)
-deactivate External
-
-== Reply Phase ==
-
-Gateway -> RespTopic : Poll/Listen for Response
-RespTopic -> Gateway : Receive Record
-
-Gateway -> Gateway : Match Correlation ID
-Gateway -> Gateway : Map Kafka Headers to EIP Headers
-
-Gateway -> ReplyChan : send(ResponseMessage)
-deactivate Gateway
-
-== Timeout Scenario ==
-
-Gateway -> Gateway : Start Timeout Timer
-... (Timer Expires) ...
-Gateway -> Flow : throw MessageTimeoutException / Error Channel
-
-@enduml
+                    case DELETE:
+                        System.out.println("Document with ID " + raw.getDocumentKey() + " was removed.");
+                        break;
+                }
+            }).subscribe();
 ```
