@@ -1,16 +1,59 @@
+```
+@startuml
+title Enterprise Integration Pattern: Kafka Outbound Gateway
 
-Enable bidirectional sync/async messaging patterns.
-Link outbound requests to inbound replies automatically.
-Resolve destination topics at runtime based on message content.
-Translate framework headers to/from Kafka RecordHeader.
-Non-blocking message dispatch to maintain high throughput.
-Guarantee no message loss or duplication during transit.
-Decouple payload format from code via registry integration.
-Synchronize Kafka operations with local DB transactions.
-Automated recovery from transient broker or network issues.
-Prevent cascading failures when Kafka is unreachable.
-Fail fast if the reply topic does not respond in time.
-Visualize the full path of a message across the cluster.
-Track health and performance indicators in real-time.
-Enforce enterprise-grade authentication and encryption.
+autonumber
+skinparam ParticipantPadding 20
+skinparam BoxPadding 10
 
+box "Enterprise Application" #F8F9FA
+    participant "Integration Flow" as Flow
+    participant "Outbound Gateway" as Gateway
+    participant "Reply Channel" as ReplyChan
+end box
+
+box "Kafka Infrastructure" #FFF4E5
+    participant "Request Topic" as ReqTopic
+    participant "Reply Topic" as RespTopic
+end box
+
+participant "External System" as External
+
+== Request Phase ==
+
+Flow -> Gateway : send(Message)
+activate Gateway
+
+Gateway -> Gateway : Create Correlation ID
+Gateway -> Gateway : Enrich Headers (reply-to, correlation-id)
+
+Gateway -> ReqTopic : Produce Record (Async)
+ReqTopic --[#green]> Gateway : Acknowledge (ACK)
+
+== Processing Phase ==
+
+ReqTopic -> External : Consume Request
+activate External
+External -> External : Execute Business Logic
+External -> RespTopic : Produce Response (with Correlation ID)
+deactivate External
+
+== Reply Phase ==
+
+Gateway -> RespTopic : Poll/Listen for Response
+RespTopic -> Gateway : Receive Record
+
+Gateway -> Gateway : Match Correlation ID
+Gateway -> Gateway : Map Kafka Headers to EIP Headers
+
+Gateway -> ReplyChan : send(ResponseMessage)
+deactivate Gateway
+
+== Timeout Scenario ==
+
+Gateway -> Gateway : Start Timeout Timer
+... (Timer Expires) ...
+Gateway -> Flow : throw MessageTimeoutException / Error Channel
+
+@enduml
+```
