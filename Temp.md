@@ -1,63 +1,59 @@
 ```
-Skip to main content[Accessibility help](https://support.google.com/websearch/answer/181196?hl=en-HK)
-Accessibility feedback
-AI Mode
-[All](https://www.google.com/search?q=generate+class+level+sequence+diagram+using+mermaid+that+shows+HTTP+filter+extracting+the+the+customer+identifier+(CIN)+from+the+http+header+and+calling+the+materilized+view+in+MongoDB+to+determine+the+market+for+entitlement+checks.+The+entitlement+rules+should+be+composibile.+SOlution+should+be+implemented+in+Java+using+spring+framework.&sca_esv=dfd8ad97cdb7fcc2&rlz=1C5CHFA_enHK1023HK1023&aep=1&biw=1336&bih=759&aic=0&prmd=ivns&sxsrf=ANbL-n5IO5wOe_G2SpbhDPz5uQWHgGkRyw:1769569324081&source=lnms&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKpaEWjvZ2Py1XXV8d8KvlI3o6iwGk6Iv1tRbZIBNIVs-6YKj3ieLLpE5n_AQ7knvnyHmq2hxoqmS0Tx38rbtTMov-wa-bLFI7bo4Svk_fQcOdhqaQZjGtjAaayhJ9Aoac_LUYnO6tJXCSu5koJJlJ33fr2NYSbKOnvY8Dtv_B6gr_h5MfYaOOk1cF_T9ENo458F_EoiA&sa=X&ved=2ahUKEwjxld63n62SAxWnqVYBHZOmC4gQ0pQJegQIBRAF)
-[Images](https://www.google.com/search?q=generate+class+level+sequence+diagram+using+mermaid+that+shows+HTTP+filter+extracting+the+the+customer+identifier+(CIN)+from+the+http+header+and+calling+the+materilized+view+in+MongoDB+to+determine+the+market+for+entitlement+checks.+The+entitlement+rules+should+be+composibile.+SOlution+should+be+implemented+in+Java+using+spring+framework.&sa=X&sca_esv=dfd8ad97cdb7fcc2&rlz=1C5CHFA_enHK1023HK1023&aep=1&biw=1336&bih=759&aic=0&sxsrf=ANbL-n5IO5wOe_G2SpbhDPz5uQWHgGkRyw:1769569324081&udm=2&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKpaEWjvZ2Py1XXV8d8KvlI3o6iwGk6Iv1tRbZIBNIVs-6YKj3ieLLpE5n_AQ7knvnyHmq2hxoqmS0Tx38rbtTMov-wa-bLFI7bo4Svk_fQcOdhqaQZjGtjAaayhJ9Aoac_LUYnO6tJXCSu5koJJlJ33fr2NYSbKOnvY8Dtv_B6gr_h5MfYaOOk1cF_T9ENo458F_EoiA&ved=2ahUKEwjxld63n62SAxWnqVYBHZOmC4gQtKgLegQIBRAH)
-[Shopping](https://www.google.com/search?q=generate+class+level+sequence+diagram+using+mermaid+that+shows+HTTP+filter+extracting+the+the+customer+identifier+(CIN)+from+the+http+header+and+calling+the+materilized+view+in+MongoDB+to+determine+the+market+for+entitlement+checks.+The+entitlement+rules+should+be+composibile.+SOlution+should+be+implemented+in+Java+using+spring+framework.&sa=X&sca_esv=dfd8ad97cdb7fcc2&rlz=1C5CHFA_enHK1023HK1023&aep=1&biw=1336&bih=759&aic=0&sxsrf=ANbL-n5IO5wOe_G2SpbhDPz5uQWHgGkRyw:1769569324081&udm=28&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKpaEWjvZ2Py1XXV8d8KvlI3o6iwGk6Iv1tRbZIBNIVs-6YKj3ieLLpE5n_AQ7knvnyHmq2hxoqmS0Tx38rbtTMov-wa-bLFI7bo4Svk_fQcOdhqaQZjGtjAaayhJ9Aoac_LUYnO6tJXCSu5koJJlJ33fr2NYSbKOnvY8Dtv_B6gr_h5MfYaOOk1cF_T9ENo458F_EoiA&ved=1t:220175&ictx=111)
-[Short videos](https://www.google.com/search?q=generate+class+level+sequence+diagram+using+mermaid+that+shows+HTTP+filter+extracting+the+the+customer+identifier+(CIN)+from+the+http+header+and+calling+the+materilized+view+in+MongoDB+to+determine+the+market+for+entitlement+checks.+The+entitlement+rules+should+be+composibile.+SOlution+should+be+implemented+in+Java+using+spring+framework.&sa=X&sca_esv=dfd8ad97cdb7fcc2&rlz=1C5CHFA_enHK1023HK1023&aep=1&biw=1336&bih=759&aic=0&sxsrf=ANbL-n5IO5wOe_G2SpbhDPz5uQWHgGkRyw:1769569324081&udm=39&fbs=ADc_l-aN0CWEZBOHjofHoaMMDiKpaEWjvZ2Py1XXV8d8KvlI3o6iwGk6Iv1tRbZIBNIVs-6YKj3ieLLpE5n_AQ7knvnyHmq2hxoqmS0Tx38rbtTMov-wa-bLFI7bo4Svk_fQcOdhqaQZjGtjAaayhJ9Aoac_LUYnO6tJXCSu5koJJlJ33fr2NYSbKOnvY8Dtv_B6gr_h5MfYaOOk1cF_T9ENo458F_EoiA&ved=2ahUKEwjxld63n62SAxWnqVYBHZOmC4gQs6gLegQIBRAL)
-More
-
-generate class level sequence diagram using mermaid that shows HTTP filter extracting the the customer identifier (CIN) from the http header and calling the materilized view in MongoDB to determine the market for entitlement checks. The entitlement rules should be composibile. SOlution should be implemented in Java using spring framework.
-mermaid
+%% Add get scope attribute
+%% AD group / scope
+%% scope to Rules - MongoDB and Cache
 sequenceDiagram
     autonumber
-    participant Client
-    participant EF as EntitlementFilter : OncePerRequestFilter
-    participant MS as MarketService : Service
-    participant MV as MarketMVRepository : MongoRepository
+    participant Client as CDMS Consumer
+    participant AF as <<Http Filter>> <br> AAF
+    participant AG as <<System>> <br> Agora
+    participant EF as <<Http Filter>> <br> EntitlementFilter : OncePerRequestFilter
+    participant MS as <<DOM API>> <br> Organization DOM API : Service
+    participant MV as PartyAggregateRepository : MongoRepository
     participant DB as MongoDB : Materialized View
     participant EC as EntitlementChecker : Composite Pattern
 
-    Client->>EF: HTTP Request (Header: X-CIN-ID)
+    note over MS: AKA Party Orchestration Service
+
+    
+    Client->>AF: HTTP Request <br> (Extract CIN from request body or header)
+    activate AF
+    AF ->> AG: Micro Entitlement Checks
+    activate AG
+    AG ->> AG: Execute Policy Evaluation
+    AG -->> AF: Policy Decision
+    deactivate AG
+    
+    AF ->> EF: Call next filter
     activate EF
+    
     EF->>EF: extractCIN(HttpServletRequest)
     
-    EF->>MS: getMarketForCIN(cin)
+    EF->>MS: getPartyByCin(cin)
     activate MS
     MS->>MV: findByCin(cin)
     activate MV
     MV->>DB: query { cin: "123" }
-    DB-->>MV: MarketData (e.g., "US")
-    MV-->>MS: MarketEntity
+    DB-->>MV: PartyAggregate - Party, Relationship, Contact Point (e.g., "UAE")
+    MV-->>MS: PartyAggregate
     deactivate MV
-    MS-->>EF: MarketContext
+    MS-->>EF: PartyAggregate
     deactivate MS
 
-    EF->>EC: isEntitled(MarketContext, Request)
+    EF->>EF: findRule(HttpServletRequest, PartyAggregate) : RuleSet
+    note right of EF: Rule set can be either be properties or MongoDB subject to time constraint.
+    EF->>EC: isEntitled(PartyAggregate, Request)
     activate EC
     Note over EC: Executes Composable Rules<br/>(e.g., RegionalRule AND ProductRule)
     EC-->>EF: Access Granted/Denied
     deactivate EC
 
-    EF->>Client: 200 OK / 403 Forbidden
+    EF->>AF: 200 OK / 403 Forbidden
     deactivate EF
-Use code with caution.
-
-Implementation Overview
-Extraction: A OncePerRequestFilter intercepts the request to extract the CIN (Customer Identifier) using request.getHeader("X-CIN-ID").
-Persistence: The MarketMVRepository interacts with a MongoDB Materialized View designed for high-speed lookups, mapping the CIN to a specific Market.
-Composition: The EntitlementChecker uses the Composite Design Pattern to evaluate a collection of EntitlementRule beans. This allows you to add or remove rules (e.g., GeofencingRule, SubscriptionLevelRule) without modifying the filter logic.
-Spring Integration: Use Spring Data MongoDB for the repository layer and standard Spring Security filters for the interceptor.
-To bring this to life, I can provide concrete Java code examples for the `MarketService`, `MarketMVRepository`, and `EntitlementChecker` with composable rules. Would you like to see those code snippets?
-
-
-
-
-
-
-
-AI Mode response is ready
+    AF->>Client: 200 OK / 403 Forbidden
+  
+    deactivate AF
+    
 ```
 
 ```
