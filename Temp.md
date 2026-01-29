@@ -1,71 +1,13 @@
 ```
-%% Add get scope attribute
-%% AD group / scope
-%% scope to Rules - MongoDB and Cache
-sequenceDiagram
-    autonumber
-    participant Client as CDMS Consumer
-    participant AF as <<Http Filter>> <br> AAF
-    participant AG as <<System>> <br> Agora
-    participant EF as <<Http Filter>> <br> EntitlementFilter : OncePerRequestFilter
-    participant MS as <<DOM API>> <br> Organization DOM API : Service
-    participant MV as PartyAggregateRepository : MongoRepository
-    participant DB as MongoDB : Materialized View
-    participant EC as EntitlementChecker : Composite Pattern
-
-    note over MS: AKA Party Orchestration Service
-
-    
-    Client->>AF: HTTP Request <br> (Extract CIN from request body or header)
-    activate AF
-    AF ->> AG: Micro Entitlement Checks
-    activate AG
-    AG ->> AG: Execute Policy Evaluation
-    AG -->> AF: Policy Decision
-    deactivate AG
-    
-    AF ->> EF: Call next filter
-    activate EF
-    
-    EF->>EF: extractCIN(HttpServletRequest)
-    
-    EF->>MS: getPartyByCin(cin)
-    activate MS
-    MS->>MV: findByCin(cin)
-    activate MV
-    MV->>DB: query { cin: "123" }
-    DB-->>MV: PartyAggregate - Party, Relationship, Contact Point (e.g., "UAE")
-    MV-->>MS: PartyAggregate
-    deactivate MV
-    MS-->>EF: PartyAggregate
-    deactivate MS
-
-    EF->>EF: findRule(HttpServletRequest, PartyAggregate) : RuleSet
-    note right of EF: Rule set can be either be properties or MongoDB subject to time constraint.
-    EF->>EC: isEntitled(PartyAggregate, Request)
-    activate EC
-    Note over EC: Executes Composable Rules<br/>(e.g., RegionalRule AND ProductRule)
-    EC-->>EF: Access Granted/Denied
-    deactivate EC
-
-    EF->>AF: 200 OK / 403 Forbidden
-    deactivate EF
-    AF->>Client: 200 OK / 403 Forbidden
-  
-    deactivate AF
-    
-```
-
-```
-ID,Component,Type,Description,Key Acceptance Criteria,Response/Error
-FR-01,EntitlementFilter,Functional,Extract CIN from X-CIN-ID header,• Valid CIN extracted unchanged<br>• Missing header → reject<br>• Empty/invalid format → reject,400 MISSING_CIN_HEADER<br>400 INVALID_CIN_FORMAT
-FR-02,PartyAggregateRepository,Functional,Retrieve hydrated PartyAggregate by CIN from materialized view,• Returns full aggregate (Party+Relationships+Contacts) in ≤50ms P95<br>• Missing CIN → empty Optional (no exception)<br>• DB failure → circuit breaker after 3 failures,503 on DB failure (fail-fast)
-FR-03,EntitlementChecker,Functional,Evaluate composable rules (AND/OR) via Composite Pattern,• RegionalRule AND ProductRule grants/denies correctly<br>• New rules pluggable without core changes<br>• Denials include specific reason codes,200 OK<br>403 REGION_MISMATCH<br>403 PRODUCT_NOT_ENTITLED
-FR-04,EntitlementFilter,Functional,Enforce decisions as OncePerRequestFilter before controller logic,• Granted requests proceed downstream<br>• Denied requests terminate filter chain immediately<br>• Executes exactly once per request (all dispatch types),403 blocks controller execution
-SR-01,PartyAggregateRepository,Security,Prevent NoSQL injection via CIN sanitization,"• Malicious payloads (e.g., "$where) treated as literals<br>• Special characters handled safely without error leakage,400 on detected injection attempts
-SR-02,EntitlementFilter,Security,Audit entitlement decisions without PII exposure,"• Logs: timestamp, CIN hash (SHA-256), endpoint, decision, correlation ID"<br>"• 403 responses show generic ""Access Denied"" (no rule details)",Structured audit logs emitted
-PR-01,Data Pipeline,Performance,Materialized view freshness ≤5 minutes,• Entitlement reflects source changes within 5m SLA<br>• >5m staleness triggers alert,Alert on >5m data lag
-PR-02,EntitlementFilter,Performance,Filter adds ≤25ms P95 latency at ≤1000 RPS,• Baseline + entitlement ≤65ms P95 at 500 RPS<br>• Circuit breaker activates within 5ms on DB failure,Latency metrics emitted to Prometheus
-OR-01,EntitlementFilter,Observability,Emit decision metrics and alerts,• "entitlement_decisions_total{result, endpoint}" to Prometheus<br>• Alert on >5% 403 rate per endpoint (5m window),PagerDuty alert on denial spikes
-DR-01,MongoDB,Data,PartyAggregate contains required entitlement fields,• Schema validation: cin", "region", "entitledProducts[]", "isActive<br>• Missing region → deny + alert to data team,403 INCOMPLETE_PARTY_DATA%
+ID,Component,Task,Input,Process,Output,Critical Notes
+T1,AAF Filter,Extract CIN & Scope,HttpServletRequest,1. Extract CIN from X-CIN-ID header OR JSON body (use ContentCachingRequestWrapper)<br>2. Extract scope: JWT claim scope", header "X-Request-Scope", or derive from AD groups via security context"<br>3. Set attributes: "request.setAttribute(""cin"", cin)"", ""request.setAttribute(""scope"", scope)",cin" (String), "scope (String),• Fail fast if CIN missing (400)<br>• Scope may be null → use default later<br>• DO NOT consume body – use buffered wrapper
+T2,AAF Filter,Agora Micro-Check (Non-Blocking),cin", "scope", request context",1. Call Agora Policy Engine API<br>2. Store decision in attribute: "request.setAttribute(""agora.decision"", PolicyDecision)"<br>3. Async log decision + metadata,PolicyDecision (ALLOW/DENY) in request attribute,• Non-blocking: Always proceed to next filter<br>• Timeout: 50ms max<br>• Circuit breaker on Agora failures
+T3,EntitlementFilter,Safe CIN Extraction,HttpServletRequest,1. Prefer "request.getAttribute(""cin"")" (from AAF)<br>2. Fallback: Parse X-CIN-ID header<br>3. Validate format (regex: [A-Z]{3}\d+),Validated cin string,Avoids body re-parsing. Fail if invalid (400 INVALID_CIN)
+T4,EntitlementFilter,Scope Resolution,HttpServletRequest", "PartyAggregate,1. Get scope: "request.getAttribute(""scope"")" → PartyAggregate.region" → default ""GLOBAL"""<br>"2. Normalize scope (e.g., ""UAE"" → ""uae"")",Resolved scopeKey (String),Critical for rule lookup. Log resolution path
+T5,Rule Engine,RuleSet Lookup (Cached),scopeKey,1. Check Caffeine cache (key=scopeKey)<br>2. Cache miss? Query MongoDB entitlement_rules collection ({scope: scopeKey})<br>3. DB slow (>10ms) or error? Fallback to application.yml static rules<br>4. Cache hit/DB result → TTL 5m,RuleSet object (list of rule configs),• Schema: "{scope, rules: [{type, config}]}"<br>• Health check endpoint for cache status
+T6,EntitlementChecker,Evaluate Composite Rules,PartyAggregate", "HttpServletRequest", "RuleSet,1. Build rule tree (AND/OR per config)<br>2. Execute: RegionalRule" (validate region), "ProductRule" (check entitled products), etc."<br>3. Short-circuit on first failure (AND logic)<br>4. Capture denial reasons internally,"EntitlementResult { granted: boolean, reasons: List<String> }",• Reasons never exposed in response<br>• Log SHA-256(CIN) + decision + scope
+T7,EntitlementFilter,Enforce Decision,EntitlementResult", "HttpServletResponse,DENIED": Set status 403, body ""{""error"":""Access Denied""}"", return (no chain)"<br>GRANTED: Call filterChain.doFilter(),HTTP 403 (blocked) OR proceeds to controller,• 403 terminates filter chain immediately<br>• Metrics: "entitlement_decisions_total{scope, result}"
+T8,AAF Filter,Final Response Handling,HttpServletResponse (post-chain),1. Log final status code + correlation ID<br>2. Inject audit header: "X-Entitlement-Audit: [timestamp, scope, decision-hash]",Response to client,Only logs – does not alter EF’s decision
+T9,Infra,Rule Management Pipeline,Admin input (JSON),1. REST endpoint to update MongoDB entitlement_rules<br>2. Invalidate cache on update<br>3. Validate rule syntax before persisting,Updated rules in DB + cache,Requires RBAC. Audit trail for changes
+T10,Infra,Resilience Hardening,Runtime metrics,1. Circuit breaker for MongoDB/Rule lookup (3 failures → fallback)<br>2. Timeout: Rule DB query ≤15ms<br>3. Alert if fallback usage >1% of requests,"Fail-fast responses, metrics",Critical for PR-02 latency budget
 ```
