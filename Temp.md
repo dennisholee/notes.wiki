@@ -1,13 +1,1 @@
-```csv
-Test_ID,Test_Object,Test_Type,Test_Parameters,Test_Observation,Key_Metrics
-PT001,"GET /api/v1/users/{id}","Baseline","Concurrent Users: 1; Duration: 5 mins; Payload: N/A","Verify basic connectivity and minimal latency under no load","Avg Response Time < 100ms; Error Rate: 0%; CPU Usage < 10%"
-PT002,"POST /api/v1/orders","Load","Concurrent Users: 100; Duration: 30 mins; Payload: 2KB JSON","System should handle expected peak traffic without degradation","Throughput > 500 req/min; 95th Percentile Latency < 500ms; Error Rate < 1%"
-PT003,"GET /api/v1/products","Stress","Concurrent Users: 500 (Ramp-up 5 mins); Duration: Until failure","Identify breaking point and maximum capacity","Max Throughput achieved; Error Rate spikes > 5%; System Recovery Time"
-PT004,"POST /api/v1/auth/login","Spike","Concurrent Users: 10 to 200 (Instant); Duration: 10 mins","Verify system stability during sudden traffic surges","No Service Crashes; Queue Depth; Latency Spike Duration < 2 mins"
-PT005,"GET /api/v1/health","Soak/Endurance","Concurrent Users: 50; Duration: 12 hours; Payload: N/A","Check for memory leaks or resource exhaustion over time","Memory Usage Stable; No Garbage Collection Pauses; Error Rate Consistent"
-PT006,"PUT /api/v1/profiles","Large Payload","Concurrent Users: 20; Duration: 15 mins; Payload: 5MB Image","Verify handling of large request bodies and timeouts","Upload Time < 5s; Network Bandwidth Usage; No 413/408 Errors"
-PT007,"POST /api/v1/inventory/decrement","Concurrency","Concurrent Users: 100 (Same Item ID); Duration: 10 mins","Ensure data integrity during simultaneous write operations","Data Consistency (No Negative Stock); Database Lock Wait Time; Transaction Rollback Rate"
-PT008,"GET /api/v1/reports","Scalability","Concurrent Users: 50 to 200; Duration: 1 hour; Instances: 1 to 3","Verify auto-scaling triggers and effectiveness","Scale-up Trigger Time; Request Distribution Across Instances; Cost per Request"
-PT009,"DELETE /api/v1/cache","Configuration","Concurrent Users: 10; Duration: 5 mins; Cache: Warm vs Cold","Compare performance with warm cache versus cold start","Cold Start Latency vs Warm Latency; Cache Hit Ratio; Database Load Difference"
-PT010,"POST /api/v1/webhooks","Dependency Failure","Concurrent Users: 50; Duration: 20 mins; Downstream: Simulated Timeout","Verify circuit breaker and fallback mechanisms when 3rd party fails","Circuit Breaker Trigger Time; Fallback Response Time; Error Rate Isolation"
-```
+Ramp up is the time period during which virtual users (or requests) are gradually added to a performance test until the target concurrent user load is reached. Instead of starting all users simultaneously, the test engine incrementally introduces users at a defined rate (e.g., 10 users per minute).
