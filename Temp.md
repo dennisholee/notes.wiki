@@ -1,4 +1,3 @@
-```
 
 Record Lifecycle Status | Business Stage | Description & Data Handling
 -- | -- | --
@@ -9,5 +8,3 @@ Enriched | Loyal / Advocate | Verified record with deep behavioral/transactional
 Merged / Inactive | Churned / Lapsed | Record is either a duplicate linked to a survivor record or represents a customer who has left. Retained for historical reporting but not for active marketing.
 Archived / Blocked | Closed / Former | Record restricted due to legal/privacy requests (e.g., GDPR/CCPA). Data is moved to long-term storage or anonymized according to retention policies.
 
-
-```
