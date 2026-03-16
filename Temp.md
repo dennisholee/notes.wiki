@@ -1,10 +1,6 @@
 
-Record Lifecycle Status | Business Stage | Description & Data Handling
--- | -- | --
-Pending / New | Reach / Lead | Initial record created from awareness activities (e.g., ad clicks, web visits). Data is often unverified and may contain duplicates.
-Validated | Prospect | Record has passed initial data quality checks and identity resolution. Represents a lead showing active consideration/engagement.
-Mastered (Active) | Customer | The "Golden Record." Linked to a transaction (conversion/purchase). Available for critical operations like billing and support.
-Enriched | Loyal / Advocate | Verified record with deep behavioral/transactional history. Used for high-value loyalty programs and personalized expansion efforts.
-Merged / Inactive | Churned / Lapsed | Record is either a duplicate linked to a survivor record or represents a customer who has left. Retained for historical reporting but not for active marketing.
-Archived / Blocked | Closed / Former | Record restricted due to legal/privacy requests (e.g., GDPR/CCPA). Data is moved to long-term storage or anonymized according to retention policies.
-
+Plane | Responsibilities | Key Features | Inputs / Outputs
+--|--|--|--
+Management Plane(The Cockpit) | Migration Orchestration: Defining active domains (e.g., "Profile" vs. "Billing").Policy Authoring: Creating Anti-Corruption Layer (ACL) mapping rules.Lifecycle Management: Versioning APIs and scheduling retirement.Observability: Tracking migration progress metrics. | Centralized Dashboard: UI for "No-Code" configuration.Blue/Green Config: Safe rollout tools for new routing rules.Audit Logging: Tracking policy changes for compliance. | In: Migration Schedule, Data Specs.Out: Policy Configs (YAML), Routing Tables.
+Control Plane(The Brain) | Dynamic Routing: Enforcing "Strangler" logic (Heritage vs. New).Security Enforcement: Validating OAuth/API keys.Service Discovery: Tracking healthy service instances.Rate Limiting: Protecting fragile Heritage systems. | Context-Aware Routing: Decision making based on URL/User.Circuit Breaking: Auto-cutoff for failing legacy nodes.Policy Hot-Swapping: Live rule updates without restarts. | In: Request Headers, System Health.Out: Routing Instructions, Rejection Signals.
+Data Plane(The Muscle) | Protocol Translation: Converting REST to SOAP/Mainframe.Payload Transformation: Executing ACL logic (CSV to JSON).Event Streaming: Buffering messages via Kafka/Solace.File Processing: Ingesting legacy batch flat files. | High Throughput Buffering: Absorbing load spikes.Connector Ecosystem: Native Mainframe/DB adapters.Guaranteed Delivery: Ack/Nack logic for zero data loss. | In: Raw Packets, File Streams.Out: Transformed Payloads, Error Queues.
