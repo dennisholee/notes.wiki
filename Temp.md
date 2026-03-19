@@ -1,2 +1,3 @@
-What is "Banking Persona Taxonomy: User Archetypes"?
-A User Archetype taxonomy classifies banking stakeholders based on who they are and how they behave in the business domain—derived from market research, customer journey mapping, and business analysis.
+Agentic Autonomy: Windsurf’s Flow and Cascade act as autonomous agents, planning multi-step tasks and executing terminal commands independently. Copilot is primarily a suggest-and-approve tool.
+Native Project Context: Windsurf automatically indexes your entire codebase to understand multi-file relationships without manual tagging. Copilot often requires manual context (using @ or #) for project-wide accuracy.
+Predictive "Supercomplete": Windsurf predicts your next logical move—like navigating to a specific line—before you type. Copilot focuses mainly on high-speed inline completion.
