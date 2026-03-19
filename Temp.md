@@ -1,63 +1,9 @@
-
-Feature Name | Banking Domain | Business Impact (1-5) | Change Impact (1-5) | Total RPN | Recommended Regression Pack
--- | -- | -- | -- | -- | --
-Entity Resolution | Data Management | 5 | 5 | 25 | Tier 1 (Critical)
-Customer Onboarding Orchestrator | Customer Onboarding | 5 | 5 | 25 | Tier 1 (Critical)
-Initial Risk Assessment Service | Risk Management | 5 | 4 | 20 | Tier 1 (Critical)
-Consent Manager | Privacy & Compliance | 5 | 4 | 20 | Tier 1 (Critical)
-Regulatory Report Aggregator | Regulatory Compliance | 5 | 4 | 20 | Tier 1 (Critical)
-Party Deactivation Service | Customer Lifecycle | 4 | 4 | 16 | Tier 1 (Critical)
-Retention Policy Engine | Data Governance | 4 | 4 | 16 | Tier 1 (Critical)
-Data Purge Orchestrator | Data Governance | 5 | 3 | 15 | Tier 2 (High)
-Lead Scoring Engine | Customer Analytics | 4 | 3 | 12 | Tier 2 (High)
-Data Enrichment Service | Data Management | 4 | 3 | 12 | Tier 2 (High)
-Market Eligibility Checker | Customer Onboarding | 4 | 3 | 12 | Tier 2 (High)
-Segment Recalculator | Customer Analytics | 3 | 3 | 9 | Tier 2 (High)
-Relationship Mapper | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Tax Profile Updater | Customer Servicing | 3 | 3 | 9 | Tier 2 (High)
-Agreement Service | Customer Servicing | 3 | 3 | 9 | Tier 2 (High)
-Hierarchy Maintenance Service | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Position Sync Service | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Preference Propagation Service | Privacy & Compliance | 3 | 3 | 9 | Tier 2 (High)
-Exit Readiness Checker | Customer Lifecycle | 3 | 3 | 9 | Tier 2 (High)
-Geo Coding Service | Data Management | 2 | 2 | 4 | Tier 3 (Medium/Low)
-Third-party Data Ingestion | Integration | 4 | 3 | 12 | Tier 2 (High)
-Identity Stitching | Data Management | 4 | 4 | 16 | Tier 1 (Critical)
-External Party Data Search & Retrieval | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Address Validation | Data Quality | 3 | 2 | 6 | Tier 3 (Medium/Low)
-External Party Data Monitoring | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Party Data Maintenance | Data Management | 4 | 3 | 12 | Tier 2 (High)
-Party Merge & Purge | Data Governance | 4 | 3 | 12 | Tier 2 (High)
-Data Validation & Exception Management | Data Quality | 4 | 3 | 12 | Tier 2 (High)
-Product Data Integration | Integration | 3 | 3 | 9 | Tier 2 (High)
-Account Validation Services | Data Quality | 3 | 2 | 6 | Tier 3 (Medium/Low)
-Hierarchies & Groupings Data Services | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Roles & Relationship Service | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Consent Master Store | Privacy & Compliance | 4 | 3 | 12 | Tier 2 (High)
-Data Masking | Privacy & Compliance | 4 | 3 | 12 | Tier 2 (High)
-Compliance Rules Engine | Regulatory Compliance | 5 | 3 | 15 | Tier 2 (High)
-Automated Workflow Management | Process Automation | 3 | 3 | 9 | Tier 2 (High)
-Data Quality Engine | Data Quality | 4 | 3 | 12 | Tier 2 (High)
-Matching & Merging Services | Data Management | 4 | 3 | 12 | Tier 2 (High)
-Entitlements Management | Security | 4 | 2 | 8 | Tier 3 (Medium/Low)
-Data Retention Policy Enforcement | Data Governance | 4 | 3 | 12 | Tier 2 (High)
-Data Purge Services | Data Governance | 4 | 3 | 12 | Tier 2 (High)
-Secure Deletion Services | Privacy & Compliance | 4 | 3 | 12 | Tier 2 (High)
-Data Quality Validation | Data Quality | 3 | 2 | 6 | Tier 3 (Medium/Low)
-Financial Crime Risk Scoring | Risk Management | 5 | 3 | 15 | Tier 2 (High)
-Watchlist Screening | KYC/AML | 5 | 3 | 15 | Tier 2 (High)
-Event Publishing | Integration | 3 | 3 | 9 | Tier 2 (High)
-Data Quality Rules Engine | Data Quality | 3 | 3 | 9 | Tier 2 (High)
-Real-time Data Synchronization | Integration | 4 | 3 | 12 | Tier 2 (High)
-Workflow Management | Process Automation | 3 | 2 | 6 | Tier 3 (Medium/Low)
-Audit Trail Generation | Audit & Compliance | 4 | 2 | 8 | Tier 3 (Medium/Low)
-Graph Database Services | Data Management | 3 | 3 | 9 | Tier 2 (High)
-Regulatory Reporting | Regulatory Compliance | 5 | 3 | 15 | Tier 2 (High)
-Data Lineage Tracking | Data Governance | 3 | 2 | 6 | Tier 3 (Medium/Low)
-Case Management Integration | Integration | 3 | 3 | 9 | Tier 2 (High)
-Data Profiling Tools | Data Quality | 2 | 2 | 4 | Tier 3 (Medium/Low)
-Archive Services | Data Governance | 3 | 2 | 6 | Tier 3 (Medium/Low)
-Audit Trail Preservation | Audit & Compliance | 4 | 2 | 8 | Tier 3 (Medium/Low)
-Change Data Capture | Integration | 3 | 3 | 9 | Tier 2 (High)
-Privacy Impact Assessment Tools | Privacy & Compliance | 4 | 2 | 8 | Tier 3 (Medium/Low)
-
+Persona Category | Derived From Capabilities | Key Attributes
+-- | -- | --
+HNWI (High-Net-Worth Individual) | Customer Onboarding Orchestrator, Entity Resolution, Relationship Mapper, Tax Profile Updater, Position Sync Service | Multi-jurisdictional, complex ownership structures, enhanced due diligence requirements
+Corporate Treasurer | Hierarchy Maintenance Service, Agreement Service, Party Data Maintenance, Account Validation Services | Multi-entity management, authorization workflows, bulk operations
+Compliance Officer | Initial Risk Assessment Service, Compliance Rules Engine, Regulatory Report Aggregator, Consent Manager, Data Masking | KYC/AML screening, regulatory reporting, audit trail access
+Fraud Auditor | Identity Stitching, Matching & Merging Services, Data Validation & Exception Management, Automated Workflow Management | Cross-reference analysis, anomaly detection, case management
+Retail Customer | Lead Scoring Engine, Market Eligibility Checker, Geo Coding Service, Address Validation, Preference Propagation Service | Standard onboarding, self-service preferences, basic KYC
+SME Business Owner | External Party Data Search & Retrieval, Party Merge & Purge, Entitlements Management, Roles & Relationship Service | Business verification, multi-user access, product bundling
+Third-Party Data Provider | Third-party Data Ingestion, External Party Data Monitoring, Data Quality Engine, Data Enrichment Service | API integration, data quality SLAs, callback mechanisms
