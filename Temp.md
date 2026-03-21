@@ -1,372 +1,232 @@
+# Software Factory 2.0: Agentic Engineering Blueprint
 
-## Core Design Principles
+## Executive Summary
 
-| Principle | Description | OAS Expression |
-|-----------|-------------|----------------|
-| **Contract‑First DDD** | The Customer Aggregate defines the schema boundary. Entities carry a **globalId** (UUID) and are mutable; Value Objects (e.g., ISO‑4217 currency, CountryCode) are immutable and defined as simple types or schemas without identity. **Value objects MUST include pattern/format constraints for ISO standards (e.g., CountryCode `^[A-Z]{2}$`, CurrencyCode `^[A-Z]{3}$`).** Discriminators (e.g., `partyTypeCode`) enable polymorphic sub‑schemas for entities such as Individual vs Organization. Enums SHOULD include an `'unknown'` fallback value to allow safe extensibility. | `components.schemas.Customer` (Entity) vs. `components.schemas.CurrencyCode` (Value Object) |
-| **Sub‑resource Ownership** | Sub‑resources belong strictly to the root aggregate. Collections are replaced atomically with **PUT**; granular updates use **PATCH (JSON Merge Patch)**. **POST is forbidden for sub‑resource creation unless explicitly allowed by domain specification.** | `PUT /parties/{id}/formalPartyIdentifiers` (replace collection) <br> `PATCH /parties/{id}/formalPartyIdentifiers/{itemId}` (partial) |
-| **POST Search Pattern** | Complex, potentially sensitive queries are expressed via **POST /{resource}/search** to avoid leaking identifiers in URLs and to bypass length limits. **The filter payload MUST follow a structured grammar (see POST Search Pattern section).** | `POST /parties/search` |
-| **State Signalling** | Optimistic locking for the Golden Source of Record (GSoR) uses **ETag**; local read‑replicas expose **Last-Modified** for eventual‑consistency checks. | `GET` responses include `ETag` and `Last-Modified` headers |
-| **Idempotency & Saga Support** | All state‑changing operations require an **X-Idempotency-Key** header. Long‑running sagas return **202 Accepted** with a **Location** header pointing to a status poll endpoint. | `POST /parties` → `202 Accepted`, `Location: /operations/{opId}` |
-| **Regulatory Schema Injection** | GDPR (`isRestricted`, `dataSubjectConsent`) and BCBS 239 (`dataLineage`) objects are **mandatory** in every response payload. | Defined in `components.schemas.BaseResponse` and referenced via `allOf` |
-| **Developer Experience** | Path‑based versioning (`/v1/`), standardized error responses (RFC 7807), and comprehensive examples improve onboarding. | `servers` with versioned paths; `components.responses.ErrorResponse` |
-| **CAP/PACELC Awareness** | Write‑heavy paths (GSoR) prioritize **Consistency over Availability** (CP) due to financial correctness. Read‑heavy paths (local replicas) favor **Availability** (AP) per PACELC trade‑off: *If network partition, choose Availability; else, choose Low Latency*. | Documented in section “Consistency Guarantees” |
+Strategic Shift: Transitioning from Assistive AI (developer copilots) to Agentic AI (autonomous workflows) to compress SDLC cycles by 40-60% while maintaining Tier-1 operational rigor.
 
----
+### Core Architecture: Controlled Autonomy
 
-## Method Level Guidelines
+| Layer      | Agent              | Primary Outcome                                                          |
+|------------|--------------------|--------------------------------------------------------------------------|
+| Inner Loop | Agentic IDE        | 3x faster code iteration; reduced cognitive load for engineers           |
+| Outer Loop | Agent Orchestrator | Autonomous cross-service workflow execution with human-gated checkpoints |
 
-### 1. Global Standards (Baseline)
+### Key Outcomes
+* Velocity with Guardrails: Agentic workflows accelerate delivery, but HITL checkpoints at phase transitions prevent costly rework from misaligned requirements.
+* Audit-Ready by Design: Every agent action generates automated, human-readable ADRs (not opaque logs), satisfying BCBS-239 lineage and GDPR accountability requirements.
+* Context at Scale: RAG-based orchestration overcomes microservice complexity—agents query service context on-demand, eliminating the "50-service context wall."
+* Production-Grade Validation: Agents test against realistic environments (not mocks), reducing escape defects and "lazy testing" debt.
+* Stable Operations: SRE Copilots augment incident response—no auto-ticket spam, only prioritized, context-rich recommendations for human responders.
 
-* **Protocol** – HTTPS only, TLS 1.2+.
-* **Content‑Negotiation** – `application/json` request and response bodies. Support `application/problem+json` for errors.
-* **Character Encoding** – UTF‑8.
-* **Date/Time** – RFC 3339 timestamps, UTC offset `Z`.
-* **Identifier Format** – Global IDs: UUID‑4 (canonical lowercase). Local IDs: domain‑specific strings, max length 64.
-* **Headers** –  
-  * `Accept: application/json`  
-  * `Content-Type: application/json` (for bodies)  
-  * `Trace-Context`: W3C Trace Context header (`traceparent`) for distributed tracing  
-  * `X-Idempotency-Key`: UUID v4 for POST/PUT/PATCH/DELETE (mandatory)  
-  * `ETag` (strong validator) on GET/PUT/PATCH responses  
-  * `Last-Modified` (weak validator) on GET responses from replicas  
-* **Security** – OAuth 2.0 Client Credentials / Authorization Code with JWT bearer tokens; scopes map to aggregate‑level permissions (`party.read`, `party.write`).  
-* **Rate Limiting** – Respond with `429 Too Many Requests` and `Retry-After` header.  
-* **Timeouts** – Server‑side: 30 s for synchronous ops; long‑running ops use async pattern (202). Client‑side recommended: 10 s connect, 30 s read.  
-* **Nullable Fields** – **Optional fields MUST be omitted entirely rather than set to `null`.** Schemas **MUST NOT** include `nullable: true` unless representing a true null state (e.g., `middleName`). Empty arrays (`[]`) denote an intentionally empty collection and are valid where the schema permits.  
-* **Schema Design Rules** –  
-  * All object schemas **MUST** explicitly define `properties` and set `additionalProperties: false` unless explicitly documented as extensible.  
-  * Server‑generated fields (`globalId`, `partyIdentifier`, `dataLineage`) **MUST** be marked `readOnly: true` in request payload schemas (POST/PUT/PATCH) and **OMITTED** from `required` arrays.  
-  * Value objects representing ISO‑standard codes **MUST** include pattern constraints (e.g., `countryCode: { type: string, pattern: '^[A-Z]{2}$', example: 'US' }`, `currencyCode: { type: string, pattern: '^[A-Z]{3}$', example: 'USD' }`).  
-  * Enums **SHOULD** include an `'unknown'` value to allow future extensibility without breaking changes.  
-  * **readOnly** fields appear only in responses; **writeOnly** fields (e.g., raw credentials) appear only in requests and are NEVER returned in responses.  
+### Risk Mitigation Framework
+* Gartner AI TRiSM Alignment: All agentic actions are logged, verified, and traceable.
+* Architectural Integrity Preserved: Agents operate within bounded contexts; no uncontrolled cross-service mutations.
+* Progressive Rollout: Pilot with non-critical workflows; scale only after hitting SLO/quality gates.
 
-### 2. GET (Read)
+## 1. Technical Architecture Diagram (Descriptive)
 
-* **Purpose** – Retrieve a single entity or a read‑only list.  
-* **Path** – `GET /v1/{resource}/{id}`  
-* **Query Parameters** – Only for pagination, filtering non‑sensitive attributes (`page`, `size`, `sort`). Sensitive filters must go via POST search.  
-* **Response** –  
-  * `200 OK` with payload conforming to `BaseResponse`.  
-  * `ETag` (strong) for optimistic locking on updates.  
-  * `Last-Modified` for replica freshness checks.  
-* **Cacheability** – `Cache-Control: private, max-age=60` (adjust per data freshness SLA).  
-* **Errors** – `404 Not Found`, `410 Gone` (if purged), `400 Bad Request` (invalid ID format), `429`, `5xx`.
+The architecture is updated to include Human Gates and a RAG-based Context Layer.
 
-### 3. POST (Create)
+**Layer 1: The Agentic IDE (Inner Loop - Windsurf)**
 
-* **Purpose** – Create a new Aggregate or Entity.  
-* **Create Path** – `POST /v1/parties`  
-* **Search Path** – `POST /v1/parties/search` (see POST Search Pattern).  
-* **Request Body** – Must contain **mandatory** regulatory fields (`isRestricted`, `dataLineage`). Fields such as `globalId`, `partyIdentifier`, and `dataLineage` are **readOnly** for create operations and MUST NOT be supplied; they are generated/populated by the server.  
-* **Idempotency** – `X-Idempotency-Key` required; duplicate key returns same response (including Location header for async).  
-* **Response** –  
-  * Synchronous create: `201 Created`, `Location: /v1/parties/{newId}`, `ETag`.  
-  * Asynchronous long‑running (e.g., global merge): `202 Accepted`, `Location: /v1/operations/{opId}`, `Retry-After`.  
-* **Errors** – `400` (validation), `409 Conflict` (duplicate globalId), `422 Unprocessable Entity` (business rule), `429`, `5xx`.
+* **User:** Senior Developers.
+* **Components:**
+  - Context Engine: Ingests Jira PRDs and Local Repo Context.
+  - Digital Squad Personas: BA, Architect, Dev, Tester, ITSO (configured with HITL constraints).
+  - Testcontainers Engine: Enforces spin-up of local containers for integration testing (no pure mocking).
+  - ADR Generator: Architect Agent outputs Markdown ADRs linked to TRiSM logs.
 
-### 4. POST (Search/Query)
+**Layer 2: The Fleet Orchestrator (Outer Loop - Devin/Cognition)**
+* **User:** Engineering Managers / System Architects.
+* **Components:**
+  - Service Map RAG: A Vector DB (e.g., Pinecone/pgvector) indexed with API specs (OpenAPI), C4 diagrams, and DB schemas for all 50+ services.
+  - Context Retriever: Devin queries the RAG store for specific dependency info rather than holding full system state.
+  - Task Decomposer: Breaks cross-service features into sub-tasks.
+  - Verifier Agent: Independent review of ADRs and Code before merging.
 
-* **Purpose** – Execute complex searches, filtering on sensitive attributes, or using large criteria sets that exceed URL length limits.
-* **Path** – POST /v1/{resource}/search
-* **Request Body** -
-Contains filter criteria (e.g., taxId, legalName).
-Supports advanced operators (match, range, contains).
-Includes pagination and sorting parameters to keep the interface stateless.
-* **Idempotency** – Naturally idempotent as a read operation; X-Idempotency-Key is optional but recommended if the search triggers expensive server-side processing or temporary resource allocation.
-* **Response** –
-200 OK with a wrapped list conforming to BaseResponse.
-Includes metadata for navigation (totalElements, totalPages).
-Cache-Control: no-store (standard for POST) or private if results are stable and non-sensitive.
-* **Errors** – 400 Bad Request (invalid filter syntax), 403 Forbidden (unauthorized filter criteria), 413 Payload Too Large, 429, 5xx. 
+**Layer 3: The SRE Copilot (Operations Support)**
+* **User:** SRE / On-Call Engineers.
+* **Components:**
+  - Telemetry Ingest: Read-only access to Prometheus/Datadog.
+  - Incident Summarizer: On human trigger, aggregates logs, recent PRs, and ADRs related to the alert.
+  - Recommendation Engine: Suggests root cause or rollback, but requires human approval to create tickets or trigger actions.
 
-### 5. PUT (Replace)
+**Layer 4: Governance & TRiSM (The Control Plane)**
+* **User:** Head of Engineering / Security / Compliance.
+* **Components:**
+  - Audit Data Lake: Stores machine-readable logs linked to human-readable ADRs.
+  - HITL Gateway: Enforces manual approval signs off between BA→Arch and Arch→Dev phases.
+  - Kill Switch: Global toggle to revert agents to "Assistive Only" mode.
 
-* **Purpose** – Full‑state replacement of an entity **or** a sub‑resource collection.  
-* **Path** – `PUT /v1/parties/{id}` (entity) or `PUT /v1/parties/{id}/formalPartyIdentifiers` (collection).  
-* **Request** – Must include current `ETag` in `If-Match` header for optimistic locking (GSoR).  
-* **Body** – Complete representation; missing fields are treated as **null** and will be cleared unless the schema marks them `readOnly`. ReadOnly fields (e.g., `globalId`, `partyIdentifier`) are ignored if present and retain their server‑assigned values.  
-* **Idempotency** – `X-Idempotency-Key` required.  
-* **Response** –  
-  * `200 OK` with updated entity and new `ETag`.  
-  * For collection replace: `200 OK` with updated collection array.  
-* **Errors** – `400`, `404`, `409` (version mismatch via `412 Precondition Failed` if `If-Match` missing/mismatch), `422`, `429`, `5xx`.
+## 2. The "Agentic Workflow" Protocol
 
-### 6. PATCH (Partial Update)
+This protocol enforces Human-in-the-Loop checkpoints to ensure cost control and requirement accuracy.
 
-* **Purpose** – Granular, mutable updates to individual fields or sub‑resource items.  
-* **Path** – `PATCH /v1/parties/{id}` (entity) or `PATCH /v1/parties/{id}/formalPartyIdentifiers/{itemId}` (sub‑item).  
-* **Patch Format** – **JSON Merge Patch** (RFC 7386) only. The `Accept-Patch` header MUST be `application/merge-patch+json`; any other value (including `application/json-patch+json`) results in `415 Unsupported Media Type`.  
-* **Precondition** – `If-Match: <current ETag>` required for GSoR writes; optional for replica‑only fields (treated as eventual).  
-* **Idempotency** – `X-Idempotency-Key` required.  
-* **Response** –  
-  * `200 OK` with updated resource and new `ETag`.  
-  * `204 No Content` if the update is semantically empty (still return ETag? recommend 200 with same ETag).  
-* **Errors** – Same as PUT, plus `400` for malformed patch, `422` for illegal state transitions.
+**Phase 1: Requirement Synthesis (BA Agent + HITL Gate)**
 
-### 6. DELETE (Remove)
+* **Ingestion**: Stakeholder notes/PRD uploaded to Windsurf.
+* **Processing**: The BA Agent analyzes text against DDD boundaries and generates draft Gherkin scenarios.
+* **HITL Gate 1 (Requirement Sign-off)**:
+  - The BA Agent outputs a draft but cannot trigger the Architect Agent.
+  - A Human Product Owner or Lead must review and approve the Gherkin scenarios in Jira/Windsurf.
+  - **Constraint**: No API credits are spent on design or code until this gate is passed.
+* **TRiSM Link**: Approved requirements are tagged with a Requirement_ID used in all downstream logs.
 
-* **Purpose** – Logical deletion (soft‑delete) or hard removal where regulated.  
-* **Path** – `DELETE /v1/parties/{id}`  
-* **Precondition** – `If-Match` with current ETag (optional for soft‑delete if using tombstone flag).  
-* **Idempotency** – `X-Idempotency-Key` required; repeat DELETE with same key returns `204` (or `200` with deletion receipt).  
-* **Response** –  
-  * `204 No Content` (successful removal).  
-  * `200 OK` with deletion receipt (includes `deletedAt` timestamp).  
-* **Errors** – `404` (already deleted), `409` (delete blocked by business rule, e.g., active accounts), `412` (ETag mismatch), `429`, `5xx`.
+**Phase 2: Architectural Guardrails (Architect Agent + HITL Gate)**
 
-### 7. HEAD & OPTIONS (Metadata)
+- **Review**: Upon Human Gate 1 approval, the Architect Agent is triggered.
+- **ADR Generation**: The Agent analyzes the requirements and generates/updates a Markdown Architecture Decision Record (ADR) in `/docs/adr/`.
+  * **Content**: Context, Decision, Consequences, and TRiSM Metadata (linked to agent session logs).
+- **HITL Gate 2 (Design Sign-off)**:
+  * A Human System Architect must review the ADR.
+  * **Constraint**: The Developer Agent is locked until the ADR is merged/approved.
+- **RAG Update**: Once approved, the new API contracts are indexed into the Service Map RAG for future Fleet Orchestrator queries.
 
-* **HEAD** – Mirrors GET response headers (ETag, Last-Modified, Cache‑Control) without body. Useful for freshness checks.  
-* **OPTIONS** – Returns `Allow` header listing supported methods; **must** include `Accept-Patch: application/merge-patch+json`.  
-* **Responses** – `200 OK` with minimal body (optional) or `204 No Content`.  
-* **Errors** – `405 Method Not Allowed` if method not supported for the resource.
+**Phase 3: Test-Forward Implementation (Dev & Tester Agents)**
 
-### 8. Common Error Responses by Method
+- **Test Generation (Inverted Test Guardrail)**: The Tester Agent generates integration tests using Testcontainers/LocalStack.
+  * **Constraint**: Pure mocking is forbidden for database and external API interactions. The test must spin up a ephemeral container to verify connectivity and schema validity.
+- **Implementation**: The Developer Agent writes code to pass the containerized tests.
+- **Security Scan**: The ITSO Agent runs local scans (SBOM, secrets).
+- **Pre-Commit Audit**: Aggregates Tester and ITSO reports. If Audit_Status != GREEN, commit is blocked.
 
-All errors follow **RFC 7807** (`application/problem+json`).
+**Phase 4: Fleet Orchestration (Devin / Macro Agent)**
 
-| Status | Title | Typical Use‑Case | Example `type` URI |
-|--------|-------|------------------|--------------------|
-| 400 | Bad Request | Malformed JSON, missing mandatory fields, invalid UUID format | `https://api.example.com/problems/v1/bad-request` |
-| 401 | Unauthorized | Missing or invalid Bearer token | `https://api.example.com/problems/v1/unauthorized` |
-| 403 | Forbidden | Valid token but insufficient scope (`party.write` missing) | `https://api.example.com/problems/v1/forbidden` |
-| 404 | Not Found | Resource does not exist or has been purged | `https://api.example.com/problems/v1/not-found` |
-| 405 | Method Not Allowed | Unsupported HTTP verb on endpoint | `https://api.example.com/problems/v1/method-not-allowed` |
-| 409 | Conflict | Duplicate globalId on CREATE, version mismatch on UPDATE (when not using ETag) | `https://api.example.com/problems/v1/conflict` |
-| 410 | Gone | Resource intentionally removed (GDPR erasure) | `https://api.example.com/problems/v1/gone` |
-| 412 | Precondition Failed | Missing or mismatched `If-Match`/`If-Unmodified-Since` | `https://api.example.com/problems/v1/precondition-failed` |
-| 415 | Unsupported Media Type | Request `Content-Type` not `application/json` | `https://api.example.com/problems/v1/unsupported-media-type` |
-| 422 | Unprocessable Entity | Semantic validation fails (e.g., invalid date range, business rule) | `https://api.example.com/problems/v1/unprocessable-entity` |
-| 429 | Too Many Requests | Rate limit exceeded; include `Retry-After` | `https://api.example.com/problems/v1/too-many-requests` |
-| 500 | Internal Server Error | Unexpected server fault | `https://api.example.com/problems/v1/internal-server-error` |
-| 503 | Service Unavailable | Dependency down or circuit breaker open | `https://api.example.com/problems/v1/service-unavailable` |
+- **Context Retrieval**: Devin queries the Service Map RAG to understand dependencies for the feature (e.g., "Which services consume order.created?").
+- **Coordination**: Devin creates a "Deployment Wave" based on retrieved dependency data.
+- **Verification**: The Verifier Agent checks that code changes align with the approved ADRs.
+- **Approval**: Devin opens a "Meta-PR" tagging the Human Lead for final approval.
 
-All API error responses must adhere to the RFC 7807 (Problem Details) standard. This structure ensures that both machines and humans can consistently interpret failure reasons across all services.
+**Phase 5: SRE Copilot (Human-Triggered Support)**
 
-*All error objects must include:*  
+- **Alert**: Production telemetry breaches threshold.
+- **Human Invocation**: On-call engineer clicks "Analyze with AI" in the dashboard.
+- **Copilot Action**: The SRE Agent gathers logs, recent ADRs, and deployment history related to the service.
+- **Summary**: Agent presents a "Hypothesis Report" (e.g., "Latency spike correlates with PR #1024 deploying new Redis logic").
+- **Decision**: Human decides whether to rollback, hotfix, or create a Technical Debt ticket. No auto-ticketing.
 
-Attribute |	Type |	Description
--|-|-|
-type |	URI	| A URI reference that identifies the problem type (e.g., https://api.example.com).
-title	| String |	A short, human-readable summary of the problem type.
-status |	Integer |	The HTTP status code generated by the origin server for this occurrence.
-detail |	String |	A human-readable explanation specific to this occurrence of the problem.
-instance |	URI |	A URI reference that identifies the specific occurrence of the problem (e.g., a request ID or JSON pointer).
-sourceDetails	| Object	| Metadata regarding the reporting system (EIM ID, App Name, Layer Type).
-errors	| Array	| A recursive collection of error objects used to bubble up errors from downstream systems.
+## 3. TRiSM & Traceability Integration (ADR Focused)
 
-**Unified Error Schema (components.schemas):**
+To satisfy "Zero-Black-Box" while ensuring human readability, we use ADRs as the primary audit artifact.
 
-```yaml
-    SourceDetails:
-      type: object
-      required: [eimId, applicationName, transactionName, layerType]
-      properties:
-        eimId:
-          type: integer
-          example: 239183
-        applicationName:
-          type: string
-          example: "CDMS"
-        transactionName:
-          type: string
-          example: "CUST_UPD_01"
-        layerType:
-          type: string
-          example: "SYSTEM API"
+### The Automated ADR Schema
 
-    ErrorComment:
-      type: object
-      properties:
-        comment:
-          type: string
-          example: "Regex validation failed on field: customerEmail"
+Every architectural decision generated by the Architect Agent must follow this Markdown structure. This serves as the human-readable interface for the TRiSM framework.
 
-    NestedError:
-      type: object
-      required: [type, title, status, detail, sourceDetails]
-      properties:
-        type:
-          type: string
-          example: "/problem-details/types/invalid-email-format"
-        title:
-          type: string
-          example: "Malformed Email Address"
-        status:
-          type: integer
-          example: 400
-        detail:
-          type: string
-          example: "The email address provided 'john.doe@invalid' is missing a top-level domain."
-        sourceDetails:
-          $ref: '#/components/schemas/SourceDetails'
-        errors:
-          type: array
-          items:
-            $ref: '#/components/schemas/ErrorComment'
+```markdown
+# ADR-0042: Selection of Redis for Session Persistence
 
-    ProblemDetails:
-      type: object
-      required:
-        - type
-        - title
-        - status
-        - detail
-        - sourceDetails
-        - errors
-        - instance
-        - extendedDetails
-        - supportTeamName
-        - supportContactEmail
-        - errorDateTime
-      properties:
-        type:
-          type: string
-          format: uri
-          example: "https://api.example.com"
-        title:
-          type: string
-          example: "Invalid Customer Information"
-        status:
-          type: integer
-          example: 400
-        detail:
-          type: string
-          example: "The update request failed because one or more fields contain invalid data or violate business rules."
-        sourceDetails:
-          $ref: '#/components/schemas/SourceDetails'
-        errors:
-          type: array
-          items:
-            $ref: '#/components/schemas/NestedError'
-        instance:
-          type: string
-          example: "/v1/customers/CUST-77421/update"
-        extendedDetails:
-          type: object
-          properties:
-            invalidFields:
-              type: array
-              items:
-                type: string
-            suggestedFix:
-              type: string
-          example:
-            invalidFields: ["email", "postalCode"]
-            suggestedFix: "Ensure email follows RFC 5322..."
-        supportTeamName:
-          type: string
-          example: "Customer Data Management Team"
-        supportContactEmail:
-          type: string
-          format: email
-          example: "cdm-support@example.com"
-        errorDateTime:
-          type: string
-          format: date-time
-          example: "2024-05-20T16:45:12Z"
+## Status
+Accepted
+
+## Context
+Requirement JIRA-101 requires <10ms session lookup. 
+Current DB load is high during peak traffic.
+
+## Agent Decision Log (TRiSM Link)
+- **Agent ID:** windsurf-arch-agent-v4
+- **Session ID:** [Link to Machine-Readable Log]
+- **Reasoning:** Evaluated Memcached vs Redis. Redis chosen for persistence capabilities required by Compliance Agent.
+- **Alternatives Rejected:** Memcached (no persistence), Local In-Memory (no scaling).
+
+## Decision
+We will use Redis Cluster for session storage.
+
+## Consequences
+- Infrastructure cost increase by 5%.
+- New dependency added to SBOM.
+- Requires update to Docker Compose for local testing.
 ```
 
-**Example Error Objects (components.responses):**
+### The Automated Audit Pipeline
 
-```json
-{
-  "type": "https://api.example.com",
-  "title": "Invalid Customer Information",
-  "status": 400,
-  "detail": "The update request failed because one or more fields contain invalid data or violate business rules.",
-  "sourceDetails": {
-    "eimId": 239183,
-    "applicationName": "CDMS",
-    "transactionName": "CUST_UPD_01",
-    "layerType": "SYSTEM API"
-  },
-  "errors": [
-    {
-      "type": "/problem-details/types/invalid-email-format",
-      "title": "Malformed Email Address",
-      "status": 400,
-      "detail": "The email address provided 'john.doe@invalid' is missing a top-level domain.",
-      "sourceDetails": {
-        "eimId": 239183,
-        "applicationName": "CNS",
-        "transactionName": "VAL_SRV",
-        "layerType": "SYSTEM_API"
-      },
-      "errors": [
-        {
-          "comment": "Regex validation failed on field: customerEmail"
-        }
-      ]
-    }
-  ],
-  "instance": "/v1/customers/CUST-77421/update",
-  "extendedDetails": {
-    "invalidFields": ["email", "postalCode"],
-    "suggestedFix": "Ensure email follows RFC 5322 and postal code matches the provided state."
-  },
-  "supportTeamName": "Customer Data Management Team",
-  "supportContactEmail": "cdm-support@example.com",
-  "errorDateTime": "2024-05-20T16:45:12Z"
-}
-```
+- **ADR Validation**: The Verifier Agent checks that every PR modifying core logic links to a valid ADR.
+- **Drift Detection**: If code violates the decision in the ADR (e.g., code uses Local In-Memory despite ADR-0042), the build fails.
+- **Traceability**: The Machine-Readable Log (JSON) is stored in the Audit Data Lake, indexed by the ADR Number. Humans read the ADR; Auditors/Systems read the Log.
 
----
+## 4. Digital Squad Skills (Windsurf Configuration)
 
-## API Lifecycle & Versioning Strategy
+Updated to reflect HITL and Testing constraints.
 
-### Versioning
-* **Path‑Based** – Major version in the URI: `/v1/{resource}...`. Minor/patch versions are **backward‑compatible** and communicated via release notes; no URI change.  
-* **Deprecation** – When a version is to be retired, add a `Deprecation` header with a sunset date (ISO‑8601) and a `Warning` header (per RFC 7234) indicating the removal timeline.  
-* **Sunset** – After the sunset date, the endpoint returns `410 Gone` with a pointer to the new version.  
-* **Tracing** – Use standard W3C Trace Context (`traceparent`) for distributed tracing; custom headers like `X-Request-ID` are deprecated.
+| Persona         | Role Definition                                    | Key Constraint / Guardrail                                                                                   |
+|-----------------|----------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| BA Agent        | Requirement Synthesis. Outputs draft Gherkin.      | HITL: Cannot trigger downstream agents until Human PO approves scenarios.                                    |
+| Architect Agent | Design & ADRs. Generates Markdown ADRs.            | HITL: Cannot authorize dev start until Human Architect merges ADR. Updates Service Map RAG.                  |
+| Developer Agent | Implementation. Writes logic.                      | Must reference valid ADR ID in commit messages.                                                              |
+| Tester Agent    | Quality Assurance. Generates Testcontainers tests. | Inverted Test: Forbidden from using pure mocks for DB/External APIs. Must verify against running containers. |
+| ITSO Agent      | Security Liaison. Scans for secrets/compliance.    | Hard fail on hardcoded secrets; validates SBOM against ADR consequences.                                     |
 
-### Change Management
-* **Breaking Changes** – Only allowed on major version bump. Examples:  
-  * removing a required field,  
-  * changing data type,  
-  * altering HTTP status codes for success scenarios (2xx),  
-  * modifying header semantics (e.g., changing meaning of `ETag` or `Last-Modified`),  
-  * changing error type URIs (including version segment).  
-* **Non‑Breaking** – Adding new optional fields, new endpoints, new enum values (with “unknown” fallback), adding new headers (optional).  
-* **Backward‑Compatibility Checks** – Automated CI job that compares the new OAS file against the released baseline using tools like `openapi-diff`; fails if breaking changes are detected without a major version bump.  
-* **Schema Evolution Guidelines** –  
-  * Use **additive-only** changes for minor/patch versions (add new optional fields, new enum values).  
-  * Mark fields slated for removal with `deprecated: true` and provide a removal timeline in the `description`.  
-  * Never change the type or meaning of an existing field; if required, introduce a new field and deprecate the old.  
-  * For value objects, prefer extending with new pattern‑constrained strings rather than altering existing ones.  
-  * Ensure `readOnly`/`writeOnly` semantics are respected: fields that are server‑generated (`globalId`, `dataLineage`) must be `readOnly: true` in request payloads for CREATE/UPDATE and omitted from `required` arrays.  
-  * All object schemas **MUST** explicitly define `properties` and set `additionalProperties: false` unless explicitly documented as extensible.
+### Persona-to-Persona Handover (With Gates)
 
-### Documentation & DX
-* **Interactive Docs** – Hosted Swagger UI / Redoc at `https://developer.example.com/v1/docs`.  
-* **SDK Generation** – OpenAPI Generator produces client libraries (Java, Go, TypeScript) versioned to match the API major version.  
-* **Mock Server** – Prism or WireMock instances provide contract‑based mocks for consumer‑driven testing.  
-* **Changelog** – Each release includes a `CHANGELOG.md` section summarizing new, deprecated, and removed elements, linked from the `info.x-changeLog` extension.
+- BA → Human: BA Agent proposes specs. Human clicks "Approve Requirements."
+- Human → Architect: Approval triggers Architect Agent.
+- Architect → Human: Architect Agent proposes ADR. Human clicks "Approve Design."
+- Human → Developer: Approval unlocks Developer Agent to write code.
+- Pre-Commit Audit: Tester (Containerized) + ITSO must pass before PR open.
 
----
+## 5. Fleet Orchestrator & RAG Strategy (Addressing Context Limits)
 
-## Appendices (Optional)
+To solve the problem of Devin not knowing all 50 microservices simultaneously:
 
-### A. Sample Party Schema (OAS 3.1 Snippet)
+### The Service Map Index (RAG)
 
+- **Ingestion**: A nightly job scans all 50+ repos for:
+  - openapi.yaml / swagger.json
+  - docker-compose.yml (for dependency info)
+  - /docs/adr/ (for architectural constraints)
+  - Mermaid C4 diagrams.
+- **Vectorization**: These artifacts are embedded and stored in a Vector DB.
+- **Query Protocol**: When Devin plans a cross-service feature:
+  - Prompt: "I need to change the Checkout Service. What depends on it?"
+  - Action: Devin queries Vector DB for embedding("Checkout Service API").
+  - Result: Returns list of downstream consumers and relevant ADRs.
+- **Benefit**: Devin operates with precise, retrieved context rather than trying to fit 50 services into a limited context window.
 
+## 6. Bootstrapping the System (AI Building AI)
 
-### B. Header Reference Table
+### Bootstrap Sequence
 
-| Header | Direction | Required? | Description |
-|--------|-----------|-----------|-------------|
-| `Authorization` | Request | Yes (unless public) | Bearer token (`Bearer <jwt>`). |
-| `Trace-Context` | Request/Response | Yes | W3C Trace Context header (`traceparent`) for distributed tracing. |
-| `X-Idempotency-Key` | Request (POST,PUT,PATCH,DELETE) | Yes | UUID v4; ensures idempotent semantics. |
-| `If-Match` | Request (PUT,PATCH,DELETE) | Conditional | Must match current ETag for GSoR writes. |
-| `If-Unmodified-Since` | Request (GET,HEAD) | Optional | Weak validation for replica reads. |
-| `ETag` | Response | Yes (GET,PUT,PATCH) | Strong validator for optimistic locking. |
-| `Last-Modified` | Response | Yes (GET,HEAD from replica) | Timestamp for freshness checks. |
-| `Content-Type` | Request/Response | Yes | `application/json` (or `application/problem+json` for errors). |
-| `Accept` | Request | Yes | `application/json`. |
-| `Accept-Patch` | Request (PATCH) | Yes | Must be `application/merge-patch+json`; any other value results in 415. |
-| `Deprecation` | Response | Optional | Sunset date for deprecated version. |
-| `Warning` | Response | Optional | Human‑readable deprecation notice. |
-| `Retry-After` | Response | Optional (429, 502, 503) | Seconds until retry. |
+**Step 1: The RAG Indexer (Week 1)**
+* Task: Developer Agent builds the script to scan repos and populate the Vector DB.
+* Oversight: Human Architect validates that sensitive code is not indexed (only specs/ADRs).
+
+**Step 2: The ADR Generator (Week 2)**
+* Task: Architect Agent configured to output Markdown ADRs with TRiSM metadata links.
+* Oversight: Human Architect reviews the ADR template for compliance.
+
+**Step 3: The Testcontainers Library (Week 3)**
+* Task: Tester Agent builds a shared library of container configs (DB, Redis, Kafka) for local testing.
+* Oversight: Human SRE validates resource limits to prevent local machine exhaustion.
+
+**Step 4: The HITL Gates (Week 4)**
+* Task: Platform Eng implements the Jira/Windsurf status checks that block agent progression without human approval.
+* Oversight: Eng Lead verifies that agents cannot bypass these status checks.
+
+## 7. Governance & Senior Oversight
+
+### The "Kill Switch" Mechanism
+
+- **Global Toggle**: CI/CD feature flag (`AGENT_MODE_ENABLED`).
+- **Behavior**:
+  - `TRUE`: Agents can generate ADRs and Code (subject to HITL).
+  - `FALSE`: Agents revert to "Chat/Completion" mode only.
+- **Trigger**: Activated by Engineering Lead if agent quality degrades or RAG returns incorrect dependencies.
+
+### Manual Approval Gates (Reinforced)
+
+- Requirement Gate: Human PO must approve BA Agent output.
+- Design Gate: Human Architect must approve Architect Agent ADR.
+- Production Gate: Humans must approve deployment to Production (Agents can deploy to Staging).
+- Incident Gate: Humans must approve any ticket creation or rollback suggested by the SRE Copilot.
+
+## 8. Implementation Checklist (First Build)
+
+| Priority | Item                        | Owner          | Definition of Done                                                                 |
+|----------|-----------------------------|----------------|------------------------------------------------------------------------------------|
+| P0       | HITL Gate Implementation    | Platform Eng   | Jira/Windsurf workflow blocks agent progression without human status change.       |
+| P0       | ADR Template & Generator    | Architect      | Architect Agent outputs valid Markdown ADRs with TRiSM links.                      |
+| P1       | Service Map RAG Index       | DevOps         | Vector DB populated with API specs and ADRs for all 50 services.                   |
+| P1       | Testcontainers Library      | QA Lead        | Shared library of container configs available for Tester Agent.                    |
+| P2       | SRE Incident Copilot        | SRE Lead       | Dashboard button triggers agent summary (no auto-ticketing).                       |
+| P2       | Verifier Agent Pipeline     | Security Eng   | GitHub Action checks for ADR linkage and Containerized Test pass.                  |
+| P3       | Bootstrap Governance        | Architect      | Agents used to write the OPA policies that govern the agents.                      |
