@@ -1,3 +1,4 @@
+```
 ## Integration Hub: Feature-Driven Architectural Matrix
 
 Phase legend: 1 = Core platform; 2 = Adapter (REST/Kafka/File/IBM MQ); blank = Unassigned.
@@ -48,3 +49,4 @@ Speckit guidance: keep detailed /speckit.specify payloads in dedicated `specs/` 
 | 14 |  | RPC Egress (Sink) | /speckit.specify "Title: RPC Egress. gRPC clients with retries and timeouts." | specs/010-rpc-middleware/spec.md | Increment 9 — gRPC egress: client adapters for calling external RPC services. | gRPC Client Adapters: Resilient client configuration, timeouts and observability. |
 | 17 |  | Legacy Ingress (Source) | /speckit.specify "Title: Legacy Ingress. Parse SOAP/EDI payloads and map to domain." |  | Increment 11 — Legacy ingress: SOAP/EDI intake and mapping into domain messages. | Translation Adapters: Specialized parsers and mappers encapsulated behind ports. |
 | 18 |  | Legacy Egress (Sink) | /speckit.specify "Title: Legacy Egress. Emit to SOAP/EDI sinks with scheduling and retries." |  | Increment 11 — Legacy egress: outbound adapters for legacy systems with scheduling and retries. | Translation Adapters: Encapsulated serializers and transport hooks. |
+```
