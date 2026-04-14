@@ -1,11 +1,21 @@
-Core Capabilities
-•⁠  ⁠Pattern Recognition: The Cascade agent accurately identified Enterprise Integration Patterns (EIP)—such as Routers, Splitters, and Aggregators—within the provided sample files.
-•⁠  ⁠Contextual Reconstruction: It successfully mapped new requirements to the framework's structural layout by synthesizing patterns found in existing configurations.
+As a Tech Lead, here is the technical summary of using Windsurf for our custom EIP framework:
+## Core Advantages
 
-Identified Limitations
-•⁠  ⁠Syntactic Hallucinations: The AI occasionally generated non-existent parameters or invalid attributes when requirements deviated from available samples.
-•⁠  ⁠Logic Inconsistency: Complex integration paths sometimes resulted in fragmented logic or ghost code, specifically regarding state and header consistency.
+* Pattern Synthesis: Cascade accurately identifies and maps existing EIP structures (Routers, Splitters) to new requirements, ensuring structural consistency across the DSL.
+* Multi-File Orchestration: It automates coordinated edits across configurations, headers, and logic, significantly reducing manual refactoring time.
+* Visual Validation: Codemaps provides immediate hierarchical verification of integration flows, while DeepWiki maintains a browsable knowledge base of custom symbols.
 
-Recommendations for Improvement
-•⁠  ⁠Curated Samples: Provide a repository of gold-standard, bug-free examples for each pattern to improve inference accuracy.
-•⁠  ⁠Structured Analysis and Planning: Implement a mandatory analysis phase where the AI must outline the EIP logic and map it to the framework's schema before generating the DSL.
+## Key Technical Risks
+
+* Coordinated Error Propagation: A single misinterpretation ripples across multiple files, creating complex, interconnected "ghost code" that is difficult to debug.
+* Syntactic Hallucinations: The agent may generate invalid attributes or non-existent parameters when requirements deviate from provided samples.
+* Logic Inconsistency: Complex paths often suffer from fragmented state management and header inconsistency across the message lifecycle.
+
+## Recommendation
+Implement a "Plan-then-Generate" workflow:
+
+   1. Provide Gold-Standard samples for each pattern.
+   2. Enforce a Mandatory Analysis Phase to map EIP logic to the schema before code generation.
+
+Should we define the validation criteria for the mandatory analysis phase?
+
