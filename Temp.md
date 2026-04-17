@@ -1,21 +1,8 @@
-As a Tech Lead, here is the technical summary of using Windsurf for our custom EIP framework:
-## Core Advantages
-
-* Pattern Synthesis: Cascade accurately identifies and maps existing EIP structures (Routers, Splitters) to new requirements, ensuring structural consistency across the DSL.
-* Multi-File Orchestration: It automates coordinated edits across configurations, headers, and logic, significantly reducing manual refactoring time.
-* Visual Validation: Codemaps provides immediate hierarchical verification of integration flows, while DeepWiki maintains a browsable knowledge base of custom symbols.
-
-## Key Technical Risks
-
-* Coordinated Error Propagation: A single misinterpretation ripples across multiple files, creating complex, interconnected "ghost code" that is difficult to debug.
-* Syntactic Hallucinations: The agent may generate invalid attributes or non-existent parameters when requirements deviate from provided samples.
-* Logic Inconsistency: Complex paths often suffer from fragmented state management and header inconsistency across the message lifecycle.
-
-## Recommendation
-Implement a "Plan-then-Generate" workflow:
-
-   1. Provide Gold-Standard samples for each pattern.
-   2. Enforce a Mandatory Analysis Phase to map EIP logic to the schema before code generation.
-
-Should we define the validation criteria for the mandatory analysis phase?
-
+| Folder | Primary Purpose | What Belongs Here | What Should Not Go Here | How The LLM Should Use It |
+|---|---|---|---|---|
+| guidelines | Enterprise and team-approved direction | Internal standards, architecture principles, governance rules, modeling guidance, target-state policies | Application-specific implementation notes, vendor manuals, draft proposals | Treat as normative guidance for assessing alignment and generating improvement suggestions |
+| `raw/reference/` | External supporting authority | Regulatory documents, industry standards, vendor documentation, frameworks, reference patterns | Internal policy, canonical enterprise semantics, app-specific current state | Use as contextual support and justification, not as the default enterprise truth |
+| `raw/semantic-models/` | Canonical business semantics | Shared entities, attributes, taxonomies, conceptual models, logical models, canonical contracts | App-only schemas, temporary interface payloads, issue notes | Use as the canonical semantic baseline for normalization, comparison, and model derivation |
+| `raw/domains/` | Business-domain knowledge separated by subject area | Domain overviews, business rules, glossaries, lineage notes, conceptual/logical domain models for areas like tax, customer, risk | Cross-domain enterprise policy, application implementation detail, generic engineering practice | Use to understand domain meaning and compare incumbent application behavior against business intent |
+| `raw/applications/` | Application-specific evidence and change analysis | Current-state docs under `incumbent/`, future-state proposals under `target/`, app decisions, interfaces, workflows, reports, runbooks | Enterprise-wide standards, shared semantic canon, external standards unless directly tied to the app | Use as the source of truth for “what the incumbent application does today” and where gaps exist |
+| `raw/practices/` | Reusable delivery and engineering patterns | Data quality practices, integration conventions, metadata operating practices, naming standards, delivery patterns | Domain-specific rules, app-specific defects, external standards | Use to recommend implementation patterns and remediation approaches once gaps are identified |
