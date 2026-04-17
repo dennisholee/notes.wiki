@@ -1,3 +1,4 @@
+```
 enrich the following skills.md to include how to install, key features, usage guideline
 
 ---
@@ -26,3 +27,5 @@ This skill automates the creation of a high-quality README.md by scanning projec
 - **Be Concise**: Avoid long manifestos; keep it inviting and friendly.
 - **Use Visuals**: Placeholder for screenshots or diagrams where applicable.
 - **No Redundancy**: Do not include LICENSE or CHANGELOG content if those files already exist; link to them instead.
+
+```
