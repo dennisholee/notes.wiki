@@ -1,30 +1,40 @@
-## 1. High-Level Topology
 
-* Control Plane (The "Brain"): A centralized management service exposing REST APIs. It persists flow configurations in MongoDB (replacing PostgreSQL) and uses MongoDB Change Streams to broadcast lifecycle commands (start/stop) to worker nodes in real-time.
-* Worker Nodes (The "Muscle"): Java-based engine instances that subscribe to the MongoDB Change Stream. They react dynamically to configuration changes and execute the Source-Pipeline-Sink logic.
-* Coordination Layer: MongoDB (utilizing TTL indexes and atomic lookups) handles leader election and cluster-wide health monitoring, removing the need for Hazelcast/Redis.
 
-## 2. Component Breakdown
+## Feature Roadmap
 
-* Ingestion Layer (Sources):
-* Use Project Loom (Virtual Threads) for IO-bound polling (SQL/S3/REST).
-   * For parallel ingestion, nodes use MongoDB-based Distributed Locking: a node "claims" a specific source partition or schedule by atomically updating a status field in a coordination collection.
-* Transformation Engine (The Pipeline):
-* Registry Pattern: A ComponentRegistry bean loads composable classes via reflection or Spring Context based on the YAML type.
-   * Chain of Responsibility: The pipeline is a LinkedChain of Processor interfaces.
-   * Async Enrichment: Use MongoDB as the enrichment source or external WebClients via CompletableFuture to prevent blocking threads.
-* Delivery Layer (Sinks):
-* Transactional Wrapper: Sinks implement commit() or rollback() logic.
-   * Internal Buffer: An in-memory TransferQueue manages backpressure between the pipeline and sink.
+This roadmap maps development phases to the product specification in PRODUCT.md. Each phase groups prioritized work that implements the product capabilities: ingestion, processing, delivery, administration/control plane, observability, and scaling.
 
-## 3. Data Flow & Parallelism
+| Phase | Focus | Key Features |
+|---|---|---|
+| 1: Atomic Core (MVP A) | Core runtime & connectors | - `Source`, `Sink`, and `Transformer` interfaces and a sequential Pipeline Runner
+|  |  | - Core connectors (HTTP, File, JDBC/SQL) and a local YAML configuration loader
+|  |  | - Basic metrics (per-flow counters) and structured logging; unit tests
+| 2: Persistent Control Plane (MVP B) | Management & runtime control | - MongoDB-backed configuration store and migrations
+|  |  | - CRUD REST APIs for flow management and a component registry
+|  |  | - Dynamic lifecycle APIs: `/start`, `/stop`, `/pause` per flow; Java 21 virtual-thread friendly model
+| 3: Distributed Coordination | Cluster coordination & scaling | - MongoDB change-stream listeners for auto-config updates
+|  |  | - Atomic leader election for non-parallel sources and node assignment
+|  |  | - TTL-indexed node heartbeats and cluster-wide status aggregation
+| 4: High-Performance Processing | Throughput & parallelism | - Partitioned/parallel execution (Kafka/partitioning support)
+|  |  | - Low-latency internal queues (Disruptor/RingBuffer or equivalent)
+|  |  | - Dynamic parallelism tuning via control-plane APIs; efficient enrichment paths (Redis/DB)
+| 5: Resilience & Governance | Reliability & data quality | - Persistent Dead Letter Queue (DLQ) storage and replay APIs
+|  |  | - JSON Schema validation component, per-record validation and retry policies
+|  |  | - Backpressure signaling, retry/backoff, and delivery mode support (at-least-once / exactly-once)
+| 6: Enterprise Observability | Metrics, tracing, dashboards | - Prometheus metrics (EPS, latency, error rates) and OpenTelemetry tracing
+|  |  | - Structured log correlation (`flow_id`, `trace_id`) and pre-configured Grafana JSON dashboard templates
+| 7: Advanced Intelligence | Extensibility & complex behavior | - Scriptable transformers (Groovy/JS) and content-based routing
+|  |  | - Windowed aggregates with state store (MongoDB or pluggable store) and DLQ replay tooling
+| 8: Automation & Ops | Deployment, security, and scaling | - Configuration versioning and instant rollbacks
+|  |  | - Kubernetes Operator, HPA integration, and Vault/Kubernetes secret management
 
-   1. Distribution: Each node uses an internal Disruptor Pattern or Reactor Flux to process records across all available CPU cores.
-   2. Reliability: Failed records after retries are routed by the ErrorDecorator to a Dead Letter Queue (DLQ) stored in a dedicated MongoDB collection or Kafka topic.
+Notes:
+- Ingestion responsibilities (multi-protocol connectors, parallel ingestion, backpressure) span Phases 1 and 4.
+- Processing (composable components, mapping, enrichment) spans Phases 1, 4, and 7.
+- Delivery guarantees, DLQ, and transactional integrity are concentrated in Phase 5.
+- Administration, REST control APIs, and the component registry appear in Phase 2.
+- Observability and dashboards are Phase 6 priorities.
 
-## 4. Tech Stack Recommendation
+This roadmap intentionally maps one-to-one with the Product Specification to make phase-level scoping and implementation planning straightforward.
 
-* Runtime: Java 21 (Virtual Threads for high-concurrency IO).
-* Framework: Spring Boot 3 + Spring Integration.
-* Cluster Coordination: MongoDB 6.0+ (using Change Streams for messaging and TTL indexes for node heartbeats).
-* Observability: Micrometer for Prometheus metrics and OpenTelemetry Java Agent for tracing.
+Do you want me to expand on the specific technical requirements for the Phase 3 Leader Election logic?
