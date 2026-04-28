@@ -1,41 +1,10 @@
-Key Components:
-Control Plane: Centralized management exposing REST APIs for flow lifecycle control
-Worker Nodes: Java 21/Spring Boot 3 engines executing Source→Pipeline→Sink logic
-MongoDB Coordination: Change Streams for real-time config propagation + TTL indexes for leader election
-Component Registry: Pluggable architecture using reflection/Spring Context for composable processors
-
-
-Data Flow Characteristics:
-Parallel Ingestion: Virtual threads handle IO-bound polling with MongoDB-based distributed locking for partition assignment
-Composable Processing: Registry pattern loads processors dynamically; Chain of Responsibility enables flexible pipeline composition
-Backpressure Management: Internal TransferQueue buffers between pipeline stages to prevent overload
-Reliability: Failed records route to Dead Letter Queue with replay capabilities via Control Plane APIs
-
-
-Security Layers:
-Authentication: JWT/OAuth2 tokens validated at API Gateway with scope-based authorization
-Secrets Management: Kubernetes Secrets or HashiCorp Vault for credentials; never stored in config files
-Encryption: TLS 1.3 for all service communication; MongoDB at-rest encryption for sensitive data
-Network Isolation: Kubernetes Network Policies restrict pod-to-pod communication to required paths only
-Audit Trail: Structured logs with correlation IDs + Prometheus metrics + OpenTelemetry traces for compliance
-
-
-Deployment Strategy:
-Local Development: Docker Compose with MongoDB replica set (required for Change Streams); mvn clean install for building
-Kubernetes Production:
-Control Plane: Stateful deployment with HPA based on CPU/memory + custom QPS metrics
-Worker Nodes: Horizontally scalable deployment; DaemonSet for node-level observability
-MongoDB: StatefulSet with 3-node replica set + persistent volumes for durability
-GitOps Workflow: GitHub Actions for CI → Container Registry → ArgoCD/Flux for declarative CD
-Observability Stack: Prometheus metrics + Grafana dashboards (pre-configured JSON templates) + OpenTelemetry tracing
-
-
-
-Decision | Rationale | Impact
--- | -- | --
-MongoDB as Single Coordination Backend | Eliminates need for separate Redis/Hazelcast; Change Streams enable real-time config propagation | ✅ Reduced operational overhead✅ Simplified failure domains
-Java 21 Virtual Threads | Project Loom provides high-concurrency IO without reactive complexity | ✅ Simpler code (blocking I/O)✅ Better developer productivity
-Component Registry + Reflection | Enables dynamic plugin loading without recompilation | ✅ Extensibility⚠️ Requires careful versioning
-Chain of Responsibility Pipeline | Composable processors enable flexible flow definitions | ✅ Reusability✅ Testability of individual components
-MongoDB-Based Distributed Locking | Atomic updates + TTL indexes handle leader election & partition assignment | ✅ No external coordination service⚠️ Requires MongoDB replica set
-
+Phase | Major Components | Action / Interaction | Outcome
+-- | -- | -- | --
+1. Initialization | Control Plane, Lock Service, Worker Node | Control Plane registers partition claims and broadcasts configurations via Change Streams. | Worker Nodes load required transformer components into the Component Registry via reflection.
+2. Event Trigger | MongoDB, Change Stream Listener | MongoDB Replica Set emits a change event document (e.g., insert/update). | The Change Stream Listener captures the event and prepares for processing.
+3. Claim Strategy | Lock Service (MongoDB), Listener | Listener attempts an atomic claim for the event partition. | Success: Event proceeds to Worker Node.Failure: Event is skipped to prevent duplicate processing.
+4. Transformation | Worker Node, Pipeline, Validator | The Transformation Pipeline executes a chain: Parse → Enrich (IDs/Timestamps) → Validate Schema. | Valid: Moves to masking.Invalid: Routed immediately to Dead Letter Queue (DLQ) with error tags.
+5. Data Refinement | Field Mapper, PII Masker | Sensitive fields are masked and data is mapped to the enterprise format. | A sanitized, compliant payload is ready for routing.
+6. Conditional Routing | Conditional Router, Sinks | Router evaluates business rules (e.g., total >= 1000 or status == cancelled). | High Value: Sent to Kafka.Cancelled: Sent to Analytics MongoDB.Standard: Sent to HTTP Gateway.
+7. Error Handling | Worker Node, DLQ, Gateway | If an HTTP sink returns a 503/Timeout, the Worker applies an exponential backoff retry. | Resolved: Success message sent.Exhausted: Event routed to DLQ for manual replay.
+8. Observability | Control Plane, Metrics/Traces | Worker emits metrics (P99 latency) and trace spans to the Control Plane. | Real-time dashboards updated in Prometheus/Jaeger for system monitoring.
