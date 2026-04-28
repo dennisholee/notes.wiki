@@ -1,3 +1,4 @@
+```
 # CDMS Capability Matrix Extraction and DDD Technical Decomposition
 
 ## 1) Architectural Hierarchy Extracted From Matrix
@@ -316,3 +317,5 @@
 - The matrix is high density and this extraction captures all clearly legible structural elements and labels from the provided image.
 - One label in Prospecting appears as Pre-Fin Services and is retained as shown.
 - Repeated items in support and data rows are intentionally preserved because they indicate reuse across multiple bounded contexts.
+
+```
