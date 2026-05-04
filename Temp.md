@@ -1,6 +1,13 @@
 
-Component | Function | Why It Works
--- | -- | --
-Provenance | Source Validation | Confirms data originates from an authoritative system of record, preventing "garbage-in" from unverified or manual sources.
-Lineage | Process Integrity | Provides an audit trail of every transformation. It ensures accuracy by proving the "math" hasn't been corrupted between the source and the model.
-Semantic Contract | Business Alignment | Defines strict rules for meaning and format. It treats data as a product that must meet specific specs before it is "accepted" for use.
+| Design Inputs & Strategy | Technical Delivery & Execution | New Design Pattern(s) Resulted |
+|---|---|---|
+| Multi-Entity Architecture: Designed a seeding strategy for the CDMS global solution to accommodate specific HK regulatory and functional requirements. | Successfully onboarded both AMH and HASE NRC customer segments within a strict one-month production window. | Regulatory-Aware Multi-Tenant Seed |
+| Bidirectional Data Integrity: Defined the schema mapping and consistency protocols for CUS and CDMS synchronization. | Implemented a robust data sync engine ensuring zero-drift between legacy CUS and strategic CDMS repositories. | Dual-System Source of Truth (Bi-Sync) |
+| Distributed Transaction Patterns: Designed the first customer onboarding orchestration logic to handle dual-system writes. | Engineered an orchestration service that simultaneously creates profiles across CUS and CDMS with built-in rollback capabilities. | Atomic Cross-System Orchestrator |
+| Regional Compliance Framework: Defined granular RBAC models tailored to UAE data residency and privacy laws. | Implemented staff access controls for the UAE region, securing sensitive customer data against unauthorized internal access. | Geo-Fenced Access Control |
+| Audit & Lineage Mapping: Designed a comprehensive E2E metadata flow for CDD to track data mutation. | Deployed a journaling solution between CDMS and ERDS to capture mutations logs of all customer data access events. | Mutation Metadata Journaling |
+| Event-Driven Lifecycle Logic: Designed event handlers to react to CUS's data lifecycle events. | Enabled real-time profile management ensuring CUS state changes are reflected in the CDMS downstream. | Asynchronous State-Hook Projection |
+| API Standardization: Designed standardized E2E API contracts and authentication schemas for developer self-service. | Delivered a production-ready API documentation suite and sample collection to accelerate third-party integration. | Self-Service API Contracts |
+| Customer Journey Modeling: Aligned data models with the "Consent Journey" UX to ensure legal compliance at each touchpoint. | Integrated consent-aware logic into orchestration services to prevent data processing without valid customer mandates. | Consent-Gated Processing Logic |
+| Onboarding Eligibility Logic: Defined the design specs for Screening Customer Checks within the onboarding flow. | Integrated a real-time screening adapter to automate "Pass/Fail" decisions during the initial customer intake. | Customer Onboarding Screening |
+| Strategic Alignment Mapping: Designed a CDMS Capability Matrix to bridge the gap between abstract business requirements and technical features. | Established a traceability framework that ensured every delivered feature mapped directly back to the global solution blueprint. | Capability-to-Feature Traceability Matrix |
