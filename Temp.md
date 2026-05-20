@@ -1,13 +1,25 @@
-
-| Design Inputs & Strategy | Technical Delivery & Execution | New Design Pattern(s) Resulted |
-|---|---|---|
-| Multi-Entity Architecture: Designed a seeding strategy for the CDMS global solution to accommodate specific HK regulatory and functional requirements. | Successfully onboarded both AMH and HASE NRC customer segments within a strict one-month production window. | Regulatory-Aware Multi-Tenant Seed |
-| Bidirectional Data Integrity: Defined the schema mapping and consistency protocols for CUS and CDMS synchronization. | Implemented a robust data sync engine ensuring zero-drift between legacy CUS and strategic CDMS repositories. | Dual-System Source of Truth (Bi-Sync) |
-| Distributed Transaction Patterns: Designed the first customer onboarding orchestration logic to handle dual-system writes. | Engineered an orchestration service that simultaneously creates profiles across CUS and CDMS with built-in rollback capabilities. | Atomic Cross-System Orchestrator |
-| Regional Compliance Framework: Defined granular RBAC models tailored to UAE data residency and privacy laws. | Implemented staff access controls for the UAE region, securing sensitive customer data against unauthorized internal access. | Geo-Fenced Access Control |
-| Audit & Lineage Mapping: Designed a comprehensive E2E metadata flow for CDD to track data mutation. | Deployed a journaling solution between CDMS and ERDS to capture mutations logs of all customer data access events. | Mutation Metadata Journaling |
-| Event-Driven Lifecycle Logic: Designed event handlers to react to CUS's data lifecycle events. | Enabled real-time profile management ensuring CUS state changes are reflected in the CDMS downstream. | Asynchronous State-Hook Projection |
-| API Standardization: Designed standardized E2E API contracts and authentication schemas for developer self-service. | Delivered a production-ready API documentation suite and sample collection to accelerate third-party integration. | Self-Service API Contracts |
-| Customer Journey Modeling: Aligned data models with the "Consent Journey" UX to ensure legal compliance at each touchpoint. | Integrated consent-aware logic into orchestration services to prevent data processing without valid customer mandates. | Consent-Gated Processing Logic |
-| Onboarding Eligibility Logic: Defined the design specs for Screening Customer Checks within the onboarding flow. | Integrated a real-time screening adapter to automate "Pass/Fail" decisions during the initial customer intake. | Customer Onboarding Screening |
-| Strategic Alignment Mapping: Designed a CDMS Capability Matrix to bridge the gap between abstract business requirements and technical features. | Established a traceability framework that ensured every delivered feature mapped directly back to the global solution blueprint. | Capability-to-Feature Traceability Matrix |
+Phase | Section | Requirement ID | Requirement Description | Functional / Technical Specification | Deliverable Artifact
+-- | -- | -- | -- | -- | --
+1. Data Model Proposal | 1.1 Compliance & Architecture | REQ-1.1.1 | Enterprise Blueprint Alignment | Enforce naming conventions, architectural patterns, and corporate governance frameworks. | Enterprise Architecture Sign-off
+  |   | REQ-1.1.2 | Market Standard Adoption | Incorporate industry practices like BIAN, ACORD, or ISO 20022 based on market data. | Reference Industry Map
+  |   | REQ-1.1.3 | Regulatory & Security Tagging | Flag data structures for GDPR, PDPA, and data localization compliance. | Data Privacy & Security Tags
+  | 1.2 Multi-Tier Model | REQ-1.2.1 | Conceptual Model Design | Map high-level business entities and core relationships without technical detail. | Conceptual Data Model (CDM)
+  |   | REQ-1.2.2 | Logical Model Design | Normalize structures up to 3NF or design analytical dimensional schemas. | Logical Data Model (LDM)
+  |   | REQ-1.2.3 | Data Dictionary Compilation | Define strict attributes, data types, domains, and nullability constraints. | Data Dictionary & Metadata Repository
+2. Data Model Calibration | 2.1 Semantic & Ontology | REQ-2.1.1 | Semantic Mapping | Create a translation log matching legacy field definitions to target structures. | Semantic Mapping Matrix
+  |   | REQ-2.1.2 | Ontological Alignment | Link heritage taxonomies with target business domains to resolve structural conflicts. | Business Ontology Graph
+  |   | REQ-2.1.3 | Synonym/Homonym Resolution | Identify and isolate duplicate meanings or shared names for distinct data values. | Conflict Resolution Log
+  | 2.2 Structural Coverage | REQ-2.2.1 | Heritage Entity Coverage Audit | Verify that 100% of active heritage business fields have a valid target structure. | Gap Analysis Report
+  |   | REQ-2.2.2 | Cardinality Calibration | Analyze historical data volumes to ensure target relationships support legacy patterns. | Cardinality Validation Log
+  |   | REQ-2.2.3 | Extensibility Safeguards | Provide extension blocks or flexible schemas for undocumented legacy data. | Extensibility Design Pattern
+  | 2.3 Path & Lineage | REQ-2.2.4 | End-to-End Lineage Mapping | Track data elements from legacy origin, through transformation hubs, to the target. | Data Lineage Diagrams
+  |   | REQ-2.2.5 | Transformation Registry | Document calculations, enrichment rules, and aggregation logic used during data transit. | Data Transformation Catalogue
+  |   | REQ-2.2.6 | Downstream Impact Analysis | Identify and flag dependencies across upstream and downstream systems. | System Dependency Map
+3. Application & Persistence | 3.1 Interface Specification | REQ-3.1.1 | Payload Interface Mapping | Map logical elements to application contracts like JSON schemas, XML, or gRPC definitions. | Interface Mapping Document
+  |   | REQ-3.1.2 | Ingestion Contract Validation | Establish schema definitions for APIs, streaming topics, and batch file interfaces. | API / Event Schema Definitions
+  | 3.2 Application Mapping | REQ-3.2.1 | Domain Model Alignment | Connect object-oriented application entities directly to the logical data model. | Application Domain Class Map
+  |   | REQ-3.2.2 | ORM Strategy Execution | Document concrete ORM strategies such as Table-Per-Class or Table-Per-Hierarchy. | ORM Configuration Specifications
+  |   | REQ-3.2.3 | State Transition Coordination | Align application lifecycle changes with logical database rules and transactions. | State Transition Matrices
+  | 3.3 Persistence Layer | REQ-3.3.1 | Physical Engine Optimization | Convert logical structures to physical DDL for Relational (RDBMS) or NoSQL engines. | Physical Data Model (PDM) / DDL
+  |   | REQ-3.3.2 | Performance Tuning | Define application indexing, partition keys, clustering layouts, and distribution keys. | Indexing & Partitioning Strategy
+  |   | REQ-3.3.3 | Data Lifecycle Configuration | Specify policies for historical data archiving, partition splitting, and data purging. | Data Retention & Archival Policy
