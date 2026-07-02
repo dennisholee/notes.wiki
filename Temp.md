@@ -106,10 +106,10 @@ A centralized **Entitlement Engine** that:
 
 ```
 Actor:      Authenticated user (subject)
-Action:     Attempts to call GET /api/orders/{id}
+Action:     Attempts to call GET /api/parties/{id}
 Engine:     Intercepts request via Spring Boot interceptor,
             constructs CheckPermission(subject="user-1",
-              action="READ", resource="Order:ORD-789",
+              action="READ", resource="Party:PTY-789",
               boundary={tenant, geography, ...}),
             evaluates policy chain
 Required Result:
@@ -123,7 +123,7 @@ Required Result:
 Actor:      Tenant administrator
 Action:     Creates a new policy with ALLOW effect,
             scoped to {tenant: "acme-corp", market: "retail"},
-            targeting "order.read" permission for analyst role
+            targeting "party.read" permission for analyst role
 Engine:     Policy created in DRAFT state.
             Maker-checker requires second admin to approve.
             On approval → Policy transitions to ACTIVE.
@@ -189,6 +189,92 @@ Required Result:
 | Cache hit ratio (steady state) | > 95% | Micrometer cache metrics |
 | Policy propagation (bundle push) | < 15s (OCI push to ClassLoader swap) | End-to-end timing |
 | Stale cache TTL (fallback mode) | ≤ 30 seconds | Configuration |
+
+### 3.5 Resource Model
+
+This section defines the formal resource model that underpins all authorization decisions — what a resource is, how resource types are declared, how resources map to boundary dimensions, how resource hierarchies work, and what attributes resources carry. A clear resource model is essential for security reasoning: without it, policy-to-resource binding is underspecified and enforcement correctness cannot be audited.
+
+#### 3.5.1 Resource Identity & Type System
+
+Every resource in the system is identified by a **(type, id)** pair:
+
+```
+Resource ::= (resourceType: String, resourceId: String)
+```
+
+**Resource Type Registry**: All resource types must be declared in a central registry (stored alongside policies in MongoDB) before they can be referenced in policies. The registry holds:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `resourceType` | String | Unique identifier (e.g., `"party"`, `"document"`, `"account"`) |
+| `description` | String | Human-readable definition of the resource type |
+| `boundaryDimensions` | String[] | Which of the 5 boundary dimensions apply to this type and whether each is required (e.g., `{"tenant": "required", "geography": "optional", "market": "required"}`) |
+| `attributeSchema` | Map | Formal attribute field definitions (see Section 3.5.4) |
+| `hierarchyParent` | String | Parent resource type in hierarchy (if any) |
+| `classificationTags` | String[] | Default tags applied to resource fields (e.g., `["PII", "PCI", "CONFIDENTIAL"]`) |
+| `allowedBoundarySources` | String[] | Which boundary resolution sources are permitted: `"intrinsic"`, `"hierarchy"`, `"type_default"`, `"environment"` |
+
+If a policy references a `resourceType` that does not exist in the registry, the evaluation engine returns `DECISION_INVALID_RESOURCE_TYPE` and fails closed. This prevents security gaps from undeclared resource types.
+
+#### 3.5.2 Resource Hierarchy
+
+Resources may form parent-child relationships that affect policy evaluation. These relationships are stored in the Relationship Graph (see Section 5.3):
+
+| Relationship Type | Cardinality | Semantics |
+|------------------|-------------|-----------|
+| `PARENT` | Many-to-one | Child resource inherits policies scoped to parent, unless overridden by an explicit child policy |
+| `OWNER` | Many-to-one | Owner relationship used for ReBAC traversal (see Use Case 3) |
+| `MEMBER` | Many-to-many | Group membership used for ReBAC (subject-to-group or resource-to-group) |
+
+**Inheritance Rule**: A policy with `resourceType = "folder"` applies to resources of type `"document"` that have a `PARENT` relationship to a matching `"folder"` resource, **unless** there is a direct policy matching `resourceType = "document"` for the same action and subject. This provides a fallback model where parent-level policies serve as defaults while allowing child-level overrides.
+
+**Security Invariant**: Hierarchy inheritance never propagates between different tenants. A cross-tenant `PARENT` relationship is rejected at creation time by the Policy Administration API.
+
+#### 3.5.3 Resource-to-Boundary Mapping
+
+Boundary values are **not** freely caller-supplied. Instead, they are resolved through a strict resolution chain that enforces the security invariant that a resource's boundary is an intrinsic property, not a caller assertion:
+
+1. **Intrinsic resource property** (highest priority): The resource's boundary values are stored as metadata on the resource itself (e.g., a Party record has `tenant`, `geography`, `market` fields in its source-of-truth database). The PDP resolves these through the PIP.
+2. **Resource type default**: If a resource does not carry a particular boundary dimension, the type registry provides a default value.
+3. **Hierarchy inheritance**: If the resource inherits from a parent resource (via `PARENT` relationship), unresolved boundary dimensions are inherited from the parent.
+4. **Environment context** (lowest priority): If all above fail, the runtime request context is used. This path MUST be explicitly enabled per resource type in the `allowedBoundarySources` field of the type registry and is audited at decision time with a `BOUNDARY_FROM_CONTEXT` provenance tag.
+
+**Security invariant**: Any boundary dimension marked `required` in the type registry MUST be resolved from intrinsic properties or hierarchy inheritance. A decision request that supplies a caller-asserted boundary for a required dimension is flagged with `DECISION_BOUNDARY_SUPPLIED_MISMATCH` and evaluated as a boundary violation by Rule 3 (`BoundaryViolationRule`).
+
+**Decision Code `DECISION_BOUNDARY_DENY`** is emitted when:
+- A required boundary dimension is missing after exhausting all allowed resolution sources.
+- A caller-supplied boundary value conflicts with the resource's intrinsic boundary value.
+- The resource type is unknown in the registry (returns `DECISION_INVALID_RESOURCE_TYPE` instead).
+
+#### 3.5.4 Resource Attributes & Classification Scheme
+
+Resources expose attributes that participate in policy conditions and field-level access control:
+
+```
+Attribute ::= (path: String, type: String, classificationTags: String[], defaultValue: Any?)
+```
+
+Attributes are resolved at decision time through the **Policy Information Point (PIP)** layer (see Section 5.3). The resolution order is:
+
+1. **Resource domain service** (primary): The owning microservice exposes resource attributes via a gRPC contract (Phase 1) or in-process attribute resolver (Phase 2+).
+2. **Cached attribute projection**: A materialized view of frequently accessed resource attributes is maintained in the L2 cache and refreshed via Change Stream.
+3. **Policy-embedded default**: If attribute resolution fails and the policy defines a default value, the default is used. If no default exists, the condition evaluates to `FALSE` (fail-closed).
+
+**Field classification tags** (e.g., `PII`, `PCI`, `CONFIDENTIAL`) are resolved from the attribute schema in the type registry and can be overridden per-resource-instance. These tags drive the tag-based field mask levels defined in Section 6.4. For example:
+
+```json
+{
+  "resourceType": "party",
+  "attributeSchema": {
+    "ssn": { "type": "string", "classificationTags": ["PII", "PCI"] },
+    "email": { "type": "string", "classificationTags": ["PII"] },
+    "totalBalance": { "type": "decimal", "classificationTags": ["CONFIDENTIAL"] },
+    "name": { "type": "string", "classificationTags": [] }
+  }
+}
+```
+
+**Attribute type coercion** follows the rules defined in the Condition DSL (Section 6.1.1).
 
 ---
 
@@ -408,7 +494,7 @@ flowchart TB
 | **Policy Decision Point** | PDP | Stateless rule evaluation engine. Executes 8-rule chain (Section 6.2), evaluates caveats, returns decision + field mask + obligations |
 | **Policy Administration Point** | PAP | CRUD APIs for policy lifecycle. Enforces maker-checker, SOD, approval gates. Manages state transitions: DRAFT → VALIDATED → APPROVED → STAGED → ACTIVE |
 | **Policy Information Point** | PIP | Resolves subject attributes (from JWT/OIDC claims, identity directory), resource attributes (from domain services), and environment attributes (request metadata) |
-| **Policy Registry** | — | MongoDB collection for policy documents with version history, state, boundaries, and ownership metadata |
+| **Policy Registry** | — | MongoDB collection for policy documents with version history, state, boundaries, and ownership metadata. Also stores the Resource Type Registry (see Section 3.5.1). |
 | **Relationship Graph** | — | MongoDB collection for ReBAC relationship edges. Supports BFS traversal up to configurable depth. In-memory adjacency list for hot-path |
 | **Audit Pipeline** | — | Append-only event stream for decisions and policy mutations. Event-sourced for full reconstruction |
 
@@ -507,12 +593,12 @@ Policies are defined as JSON documents stored in the MongoDB `policies` collecti
 
 ```json
 {
-  "name": "POL.RETAIL.ORDER.READ.ALLOW.v1",
+  "name": "POL.RETAIL.PARTY.READ.ALLOW.v1",
   "version": "v1",
   "state": "ACTIVE",
   "effect": "ALLOW",
   "action": "read",
-  "resourceType": "order",
+  "resourceType": "party",
   "subjectId": null,
   "subjectRole": "analyst",
   "priority": 100,
@@ -535,7 +621,7 @@ Policies are defined as JSON documents stored in the MongoDB `policies` collecti
       "fields": {
         "customer.ssn": "MASK",
         "customer.email": "MASK",
-        "order.total": "READ"
+        "party.total": "READ"
       },
       "tags": {
         "PII": "MASK"
@@ -550,6 +636,87 @@ Policies are defined as JSON documents stored in the MongoDB `policies` collecti
     "nextCertification": "2026-07-15T00:00:00Z",
     "certificationStatus": "CERTIFIED"
   }
+}
+```
+
+### 6.1.1 Condition DSL Specification
+
+Policies support structured conditions that evaluate runtime attributes at decision time. Conditions follow a predicate-expression model encoded in JSON. This section formally defines the condition language — what operators exist, how AND/OR composability works, and how attribute references are resolved.
+
+**Condition grammar**:
+
+```
+Condition ::= SimpleCondition | CompoundCondition
+
+SimpleCondition ::= {
+  "operator": Operator,
+  "field": AttributePath,
+  "value": Literal | AttributeRef
+}
+
+CompoundCondition ::= {
+  "operator": "AND" | "OR",
+  "conditions": [Condition+]
+}
+
+Operator ::= "EQ" | "NEQ" | "GT" | "GTE" | "LT" | "LTE"
+            | "IN" | "NOT_IN" | "BETWEEN" | "CONTAINS"
+            | "MATCHES" | "TIME_BETWEEN" | "IP_IN_CIDR"
+
+AttributePath ::= String (dotted path, e.g., "subject.clearanceLevel")
+
+Literal ::= String | Number | Boolean | Array[Literal]
+
+AttributeRef ::= { "$ref": AttributePath }
+```
+
+**Operator semantics**:
+
+| Operator | Applies To | Semantics |
+|----------|-----------|-----------|
+| `EQ` | String, Number, Boolean | Exact equality |
+| `NEQ` | String, Number, Boolean | Inequality |
+| `GT`, `GTE` | Number, Date/Time | Numeric/chronological comparison |
+| `LT`, `LTE` | Number, Date/Time | Numeric/chronological comparison |
+| `IN` | Array, String | Element in array, or substring match |
+| `NOT_IN` | Array, String | Element not in array, or not substring |
+| `BETWEEN` | Number, Date/Time | Inclusive range `[low, high]` |
+| `CONTAINS` | Array | Array contains element |
+| `MATCHES` | String | Regex pattern match |
+| `TIME_BETWEEN` | Time string | Evaluates if `requestTime` falls within `[start, end]` with timezone |
+| `IP_IN_CIDR` | IP string | Evaluates if `sourceIp` falls within CIDR block |
+
+**Condition evaluation rules**:
+
+1. **AND conditions**: All sub-conditions must evaluate to `TRUE` for the AND to pass. Evaluation short-circuits on the first `FALSE`.
+2. **OR conditions**: At least one sub-condition must evaluate to `TRUE`. Evaluation short-circuits on the first `TRUE`.
+3. **Attribute resolution**: When a condition references an attribute via `$ref`, the PIP resolves it. If resolution fails and no default exists, the condition evaluates to `FALSE` (fail-closed behavior).
+4. **Type coercion**: Values are coerced to the attribute's declared type (from the type registry or resource attribute schema) before comparison. Coercion failure results in a `DECISION_CONDITION_TYPE_ERROR` with the condition returning `FALSE`.
+
+**Example compound condition**:
+
+```json
+{
+  "operator": "AND",
+  "conditions": [
+    {
+      "operator": "TIME_BETWEEN",
+      "field": "environment.requestTime",
+      "value": { "start": "06:00", "end": "22:00", "timezone": "America/New_York" }
+    },
+    {
+      "operator": "GTE",
+      "field": "subject.clearanceLevel",
+      "value": 3
+    },
+    {
+      "operator": "OR",
+      "conditions": [
+        { "operator": "EQ", "field": "resource.classification", "value": "PUBLIC" },
+        { "operator": "IP_IN_CIDR", "field": "environment.sourceIp", "value": "10.0.0.0/8" }
+      ]
+    }
+  ]
 }
 ```
 
@@ -575,6 +742,28 @@ The engine evaluates 8 rules in strict priority order. Higher-priority rules sho
 4. **Default is DENY** — no match means deny
 5. **Consistency token mismatch** forces re-read if strict consistency is requested
 
+**Intra-Tier Composition Rules**:
+
+Within a given priority tier (rules 6 and 7 can have multiple matching policies), conflicts are resolved as follows:
+
+| Scenario | Resolution Rule |
+|----------|-----------------|
+| Multiple ALLOW policies match, same priority tier | **Most-specific-wins**: The policy with the greatest number of matching non-wildcard fields (`subjectId`, `subjectRole`, `conditions`) is selected. If tied, the policy with the highest numeric `priority` field value wins. If still tied, the policy with the earliest `createdAt` timestamp wins. |
+| Multiple DENY policies match, same priority tier | Any matching DENY at Rule 1 (`ExplicitDenyRule`) produces DENY. The first policy evaluated (by highest `priority`, then earliest `createdAt`) provides the decision code. |
+| ReBAC multiple relationship paths (Rule 6) | The shortest relationship path (fewest hops) is used. If multiple paths have the same length, the path with the highest aggregate edge confidence score is selected. If still tied, ALLOW is returned. |
+| Caveat partial failure (Rule 7) | Caveats are evaluated independently per policy. If the selected ALLOW policy has a caveat that evaluates to FAIL, the engine falls back to the next matching ALLOW policy (if any) within the same tier. If no ALLOW policy passes caveat evaluation, the decision proceeds to Rule 8 (`DefaultDenyRule`). |
+
+**Example — Multiple ALLOW policies with intra-tier composition**:
+
+```json
+[
+  { "subjectRole": "analyst", "resourceType": "party", "effect": "ALLOW", "priority": 100 },
+  { "subjectRole": "analyst", "resourceType": "party", "effect": "ALLOW", "priority": 200, "conditions": { "timeWindow": { ... } } }
+]
+```
+
+Both policies match `subjectRole=analyst` on `resourceType=party`. The second policy has `priority=200` (higher) and adds a time-window condition, making it more specific. It is selected for evaluation. If its caveat fails, the first policy (`priority=100`) becomes the fallback within the same tier.
+
 ### 6.3 Caveat Evaluators
 
 Caveats add runtime attribute conditions that modify or enrich a decision without changing the binary allow/deny outcome:
@@ -596,8 +785,8 @@ The engine computes a per-subject, per-resource field mask:
       "customer.ssn": "MASK",
       "customer.email": "MASK",
       "customer.dob": "NONE",
-      "order.total": "READ",
-      "order.items": "READ",
+      "party.total": "READ",
+      "party.items": "READ",
       "payment.cardNumber": "NONE"
     },
     "tagAccess": {
@@ -641,8 +830,8 @@ The engine computes a per-subject, per-resource field mask:
   },
   "action": "READ",
   "resource": {
-    "type": "order",
-    "id": "ORD-789"
+    "type": "party",
+    "id": "PTY-789"
   },
   "boundaryContext": {
     "tenant": "acme-corp",
@@ -665,11 +854,11 @@ The engine computes a per-subject, per-resource field mask:
 {
   "decision": "ALLOW",
   "decisionCode": "ALLOW_WITH_CAVEATS",
-  "matchedPolicies": ["POL.RETAIL.ORDER.READ.ALLOW.v1"],
+  "matchedPolicies": ["POL.RETAIL.PARTY.READ.ALLOW.v1"],
   "attributeAccessMap": {
     "customer.email": "MASK",
     "customer.ssn": "NONE",
-    "order.total": "READ"
+    "party.total": "READ"
   },
   "obligations": [
     {
@@ -707,7 +896,7 @@ The engine computes a per-subject, per-resource field mask:
 {
   "subject": { "type": "human", "id": "user-123" },
   "action": "READ",
-  "resourceType": "order",
+  "resourceType": "party",
   "boundaryContext": {
     "tenant": "acme-corp",
     "geography": "EU",
@@ -721,7 +910,7 @@ The engine computes a per-subject, per-resource field mask:
 **LookupResources Response**:
 ```json
 {
-  "resourceIds": ["ORD-789", "ORD-790", "ORD-791"],
+  "resourceIds": ["PTY-789", "PTY-790", "PTY-791"],
   "nextPageToken": "cursor-v2"
 }
 ```
@@ -738,7 +927,7 @@ The engine computes a per-subject, per-resource field mask:
 **Create Policy Request**:
 ```json
 {
-  "name": "POL.RETAIL.ORDER.READ.ALLOW.v2",
+  "name": "POL.RETAIL.PARTY.READ.ALLOW.v2",
   "effect": "ALLOW",
   "owner": "payments-platform-team",
   "author": "alice",
@@ -753,7 +942,7 @@ The engine computes a per-subject, per-resource field mask:
   "targetState": "APPROVED",
   "approvers": ["bob"],
   "simulationCoverage": 92,
-  "changeRationale": "Grant read access to order analysts in retail market",
+  "changeRationale": "Grant read access to party analysts in retail market",
   "rollbackReference": "v1"
 }
 ```
@@ -766,18 +955,18 @@ The OAC platform provides two integration approaches for Spring Boot services:
 
 ```java
 @RestController
-public class OrderController {
+public class PartyController {
 
-    @RequireAccess(action = "READ", resourceType = "Order")
-    @GetMapping("/api/orders/{id}")
-    public Order getOrder(@PathVariable String id) {
-        return orderService.findById(id);
+    @RequireAccess(action = "READ", resourceType = "Party")
+    @GetMapping("/api/parties/{id}")
+    public Party getParty(@PathVariable String id) {
+        return partyService.findById(id);
     }
 
-    @RequireAccess(action = "DELETE", resourceType = "Order")
-    @DeleteMapping("/api/orders/{id}")
-    public void deleteOrder(@PathVariable String id) {
-        orderService.delete(id);
+    @RequireAccess(action = "DELETE", resourceType = "Party")
+    @DeleteMapping("/api/parties/{id}")
+    public void deleteParty(@PathVariable String id) {
+        partyService.delete(id);
     }
 }
 ```
@@ -875,7 +1064,7 @@ oac:
 | PII masking in logs | `AttributeAccessMap` marks PII/PCI fields. Audit pipeline never logs field values for tagged fields. Opaque references stored instead |
 | Encrypted transport | TLS 1.3 for all service-to-service, service-to-database, and service-to-cache communication |
 | Encryption at rest | MongoDB encrypted storage engine (or application-level field encryption for sensitive policy attributes) |
-| PII classification | Tag-based classification with configurable patterns (`pii-classification.yml` or MongoDB collection). Resolved at decision time before logging |
+| PII classification | Tag-based classification with configurable patterns (`pii-classification.yml` or MongoDB collection). Resolved at decision time before logging. See Section 3.5.4 for the resource attribute classification scheme. |
 | Data residency | Boundary dimensions (tenant, geography) enable data segregation. Policies and audit records scoped by tenant. Future: per-geography MongoDB deployments |
 | Minimal attribute retention | Decision logs store attribute evidence references (opaque URIs) rather than raw attribute values where feasible |
 
@@ -904,13 +1093,13 @@ oac:
   "occurredAt": "2026-06-25T08:30:00.123Z",
   "metadata": {
     "action": "READ",
-    "resourceType": "order",
-    "resourceId": "ORD-789",
+    "resourceType": "party",
+    "resourceId": "PTY-789",
     "boundaries": {
       "tenant": "acme-corp",
       "geography": "EU"
     },
-    "matchedPolicies": ["POL.RETAIL.ORDER.READ.ALLOW.v1"],
+    "matchedPolicies": ["POL.RETAIL.PARTY.READ.ALLOW.v1"],
     "policyVersion": 3,
     "caveatContext": {
       "timeWindow": "evaluated",
@@ -940,8 +1129,8 @@ oac:
 # fail-open-endpoints.properties
 # Format: endpointKey=class
 GET:/api/public/status=FAIL_OPEN
-GET:/api/orders/=FAIL_CLOSED
-POST:/api/orders/=FAIL_CLOSED
+GET:/api/parties/=FAIL_CLOSED
+POST:/api/parties/=FAIL_CLOSED
 ```
 
 - **FAIL_OPEN**: Allow access during PDP outage (with audit warning)
@@ -958,7 +1147,7 @@ POST:/api/orders/=FAIL_CLOSED
 | Rate limiting | Per-client rate limiting on decision endpoint (configurable via admin API) |
 | Audit integrity | Append-only storage prevents tampering. Hash-chain continuity for evidence reconstruction |
 | Secrets rotation | Keys and secrets rotatable without service interruption |
-| Tenant isolation | Boundary enforcement ensures cross-tenant access requires explicit policy + auditable justification |
+| Tenant isolation | Boundary enforcement ensures cross-tenant access requires explicit policy + auditable justification. See Section 3.5.3 for resource-boundary resolution chain. |
 | Deny-by-default | No implicit allow. Every decision requires a matching policy |
 
 ---
@@ -1153,7 +1342,3 @@ gantt
 | Decision API Contract | `/contracts/decision-api.yaml` | OpenAPI 3.1 specification for decision endpoints |
 | Admin API Contract | `/contracts/admin-api.yaml` | OpenAPI 3.1 specification for policy administration |
 | Architecture Comparison | `/docs/Comparison Matrix.md` | Trade-off analysis of 4 candidate architectures |
-
----
-
-*Document Version: 0.1 | Status: Draft / For Review | Author: OAC Architecture Team*
