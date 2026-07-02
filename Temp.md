@@ -1,3 +1,4 @@
+```
 # Entitlement Engine: Architecture & Design Document
 
 ## 1. Document Overview & Context
@@ -1321,3 +1322,4 @@ POST:/api/parties/=FAIL_CLOSED
 ---
 
 *Document Version: 0.1 | Status: Draft / For Review | Author: OAC Architecture Team*
+```
