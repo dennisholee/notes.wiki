@@ -29,7 +29,7 @@ Reviewers are asked to validate trade-offs documented in Section 4 (Key Design D
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 0.1 | 2026-02-07 | OAC Architecture Team | Initial draft for review |
+| 0.1 | 2026-02-07 | CDMS Core Engineering Team | Initial draft for review |
 
 ### Required Reviewers
 
@@ -46,25 +46,15 @@ Reviewers are asked to validate trade-offs documented in Section 4 (Key Design D
 
 ### 2.1 Business Problem
 
-Enterprises operating 100+ Spring Boot microservices face compounding authorization challenges:
+Enterprises operating Spring Boot microservices face compounding authorization challenges:
 
-- **Authorization sprawl**: Each service duplicates permission logic (`if (user.role == "ADMIN")` scattered across 40+ services), leading to inconsistent enforcement and vulnerabilities. A single policy change requires coordinated releases across multiple teams.
+- **Authorization sprawl**: Each service duplicates permission logic, leading to inconsistent enforcement and vulnerabilities. A single policy change requires coordinated releases across multiple teams.
 - **Compliance friction**: Auditors must inspect every service to verify controls. Separation-of-duties (SOD) violations are discovered weeks or months after the fact. Quarterly audits consume 4+ weeks and 6+ full-time employees.
 - **Delivery bottlenecks**: Adding a new permission or role requires code changes, testing, and deployment in multiple services, slowing feature velocity by days or weeks per change.
 - **Data leakage risk**: In-memory field-level filtering depends on every developer remembering to mask sensitive fields. Omissions lead to PII/PCI data leaks in API responses and logs.
 
-### 2.2 Current-State Pain Points
 
-| Pain Point | Impact | Frequency |
-|-----------|--------|-----------|
-| Hard-coded `if (role == "ADMIN")` in 40+ services | Inconsistent enforcement, audit failures | Every release |
-| No attribute-level filtering | PII/PCI exposure risk, manual redaction in logs | Daily |
-| Ad-hoc role explosion (RBAC-only) | 300+ roles across 5 markets, no clear ownership | Quarterly |
-| Manual SOD reviews | Audit takes 4 weeks, 6 FTEs | Quarterly |
-| No decentralized policy governance | Market-level admins cannot manage local rules | Ongoing |
-| Synchronous PDP calls per request | Added 20-50ms latency to API paths | Every request |
-
-### 2.3 Desired State
+### 2.2 Desired State
 
 A centralized **Entitlement Engine** that:
 
@@ -96,7 +86,7 @@ A centralized **Entitlement Engine** that:
 | Consistency Token | Etag-based optimistic concurrency for policy mutations and causal safety |
 | Fail-Open / Fail-Closed | Configurable degradation behavior per protected endpoint |
 | Local Dev / Test | In-process PDP for offline policy testing with local JSON/YAML |
-| Caching | Multi-tier: L1 (Caffeine) → L2 (Redis) → Triple Cache (compiled bundles + adjacency list + Change Stream) |
+| Caching | Multi-tier: L1 (Caffeine) → L2 (Distributed Cache) → Triple Cache (compiled bundles + adjacency list + Change Stream) |
 
 ### 3.2 Out of Scope
 
@@ -177,7 +167,7 @@ Required Result:
 Actor:      High-throughput API gateway
 Action:     10,000 concurrent calls to CheckPermission
 Engine:     PDP serves from Caffeine L1 cache (95%+ hit rate).
-            Cache misses resolve via Redis L2 → MongoDB in <5ms P95.
+            Cache misses resolve via Distibuted Cache L2 → MongoDB in <5ms P95.
             Pipeline: stateless, horizontally auto-scaled.
 Required Result:
   P95 latency ≤ 5ms for simple decisions.
@@ -343,7 +333,7 @@ flowchart TB
         end
         
         ATTR[Attribute Resolver Layer\nPIP]
-        CACHE[Multi-Tier Cache\nL1 Caffeine → L2 Redis → L3 Triple]
+        CACHE[Multi-Tier Cache\nL1 Caffeine → L2 Distributed Cache → L3 Triple]
     end
 
     IDP --> GW
@@ -849,25 +839,25 @@ oac:
 **Multi-Tier Cache Architecture**:
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  L1: Caffeine Cache (per PDP instance)                      │
-│  ├── Key: SHA256(subjectId + action + resourceId + boundaryHash)
-│  ├── Value: Complete DecisionOutcome                        │
-│  ├── TTL: 5 minutes (configurable)                          │
-│  ├── Size: Up to 100,000 entries                            │
-│  └── Invalidation: Redis pub/sub on policy/relationship write │
-├─────────────────────────────────────────────────────────────┤
-│  L2: Redis Cache (shared across PDP instances)              │
-│  ├── Key: Same as L1                                        │
-│  ├── Value: Serialized DecisionOutcome                      │
-│  ├── TTL: 5 minutes (configurable)                          │
-│  └── Invalidation: Redis pub/sub on policy/relationship write │
-├─────────────────────────────────────────────────────────────┤
-│  L3: In-Memory Structures (Java Policy Engine)              │
-│  ├── Compiled Policy ClassLoader (atomic swap)              │
-│  ├── Flattened Relationship Adjacency List                  │
-│  └── MongoDB Change Stream Incremental Updates (Phase 2+)   │
-└─────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────┐
+│  L1: Caffeine Cache (per PDP instance)                           │
+│  ├── Key: SHA256(subjectId + action + resourceId + boundaryHash) |
+│  ├── Value: Complete DecisionOutcome                             │
+│  ├── TTL: 5 minutes (configurable)                               │
+│  ├── Size: Up to 100,000 entries                                 │
+│  └── Invalidation: pub/sub on policy/relationship write.         │
+├──────────────────────────────────────────────────────────────────┤
+│  L2: Distributed Cache (shared across PDP instances)             │
+│  ├── Key: Same as L1                                             │
+│  ├── Value: Serialized DecisionOutcome                           │
+│  ├── TTL: 5 minutes (configurable)                               │
+│  └── Invalidation: pub/sub on policy/relationship write          │
+├──────────────────────────────────────────────────────────────────┤
+│  L3: In-Memory Structures (Java Policy Engine)                   │
+│  ├── Compiled Policy ClassLoader (atomic swap)                   │
+│  ├── Flattened Relationship Adjacency List                       │
+│  └── MongoDB Change Stream Incremental Updates (Phase 2+)        │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
 **Cache Hit Ratio Targets**:
@@ -1021,12 +1011,12 @@ gantt
          │                        │                        │
          └────────────────────────┼────────────────────────┘
                                   │ HTTP / gRPC
-                         ┌────────▼─────────┐
-                         │  PDP Cluster      │
-                         │  (3+ replicas)    │
-                         │  ├── L1 Caffeine  │
-                         │  └── L2 Redis     │
-                         └────────┬─────────┘
+                         ┌────────▼──────────────────┐
+                         │  PDP Cluster              │
+                         │  (3+ replicas)            │
+                         │  ├── L1 Caffeine          │
+                         │  └── L2 Distribyted Cache │
+                         └────────┬──────────────────┘
                                   │
                          ┌────────▼─────────┐
                          │  MongoDB 7.0     │
@@ -1092,24 +1082,24 @@ gantt
 **Testing Pyramid**:
 
 ```
-            ╱╲
-           ╱  ╲          E2E: Full service integration
-          ╱    ╲         with Docker + Testcontainers MongoDB
-         ╱ E2E  ╲       (3 test suites)
-        ╱────────╲
-       ╱          ╲
-      ╱    BDD     ╲     BDD: Business behavior specifications
-     ╱             ╲    Cucumber JVM + Spring (32 scenarios)
-    ╱───────────────╲
-   ╱                 ╲
-  ╱   Architecture    ╲   ArchUnit: Package structure, hexagonal layering
- ╱                   ╲  dependency rules, annotation convention
-╱─────────────────────╲
-                       ╲
-                        ╲  Unit: Isolated service/domain logic
-                         ╲ JUnit 5 + Mockito (metrics, adapters)
-                          ╲
-                           ╲
+                 ╱╲
+                ╱  ╲          E2E: Full service integration
+               ╱    ╲         with Docker + Testcontainers MongoDB
+              ╱ E2E  ╲        (3 test suites)
+             ╱────────╲
+            ╱          ╲
+           ╱    BDD     ╲     BDD: Business behavior specifications
+          ╱              ╲     Cucumber JVM + Spring (32 scenarios)
+         ╱────────────────╲
+        ╱                  ╲
+       ╱   Architecture     ╲    ArchUnit: Package structure, hexagonal layering
+      ╱                      ╲     dependency rules, annotation convention
+     ╱────────────────────────╲
+    ╱                          ╲
+   ╱                            ╲    Unit: Isolated service/domain logic
+  ╱                              ╲   JUnit 5 + Mockito (metrics, adapters)
+ ╱                                ╲
+╱                                  ╲
 ```
 
 | Test Level | Scope | Technology | Execution Trigger |
