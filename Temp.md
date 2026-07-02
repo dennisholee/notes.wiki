@@ -1156,36 +1156,11 @@ POST:/api/parties/=FAIL_CLOSED
 
 ### 9.1 Phased Delivery Roadmap
 
-```mermaid
-gantt
-    title OAC Entitlement Engine — Phased Delivery
-    dateFormat  YYYY-MM
-    axisFormat  %Y-%m
-
-    section Phase 1: Foundation
-    Central PDP + API Contracts       :done, p1a, 2025-08, 2025-11
-    Spring Boot SDK + Samples         :done, p1b, 2025-10, 2025-12
-    ABAC + Boundary Enforcement       :done, p1c, 2025-10, 2026-01
-    Governance (Maker-Checker, Audit) :done, p1d, 2025-11, 2026-01
-
-    section Phase 2: Advanced Authorization
-    ReBAC + Relationship Graph        :active, p2a, 2026-01, 2026-03
-    Field-Level Access Control        :p2b, 2026-02, 2026-04
-    Policy Simulation & Conflict Detection :p2c, 2026-03, 2026-05
-    Delegated Administration          :p2d, 2026-04, 2026-06
-
-    section Phase 3: Enterprise Scale
-    In-Process Java Policy Engine     :p3a, 2026-05, 2026-08
-    Multi-Tier Cache (L1/L2/Triple)   :p3b, 2026-06, 2026-09
-    Governance Console (React SPA)    :p3c, 2026-07, 2026-10
-    Multi-Region HA + DR Runbooks     :p3d, 2026-09, 2026-12
-```
-
-| Phase | Capabilities | Timeline | Dependencies |
-|-------|-------------|----------|-------------|
-| **1: Foundation** | Central REST PDP, ABAC, boundary enforcement, Spring Boot SDKs, maker-checker governance, audit trail | ✅ Complete | MongoDB 7.0, Docker Compose |
-| **2: Advanced Auth** | ReBAC (SpiceDB integration or MongoDB traversal), field-level access control, policy simulation, delegated admin, causal consistency | Weeks 1-16 | Phase 1 foundation |
-| **3: Enterprise Scale** | In-process Java Policy Engine (sub-0.5ms), policy compiler, triple cache, governance console UI, multi-region HA, SLO dashboards | Weeks 17-40 | Phase 2 ReBAC + field masks |
+| Phase | Capabilities | Dependencies |
+|-------|-------------|-------------|
+| **1: Foundation** | Central REST PDP, ABAC, boundary enforcement, Spring Boot SDKs, maker-checker governance, audit trail | MongoDB 7.0, Docker Compose |
+| **2: Advanced Auth** | ReBAC (SpiceDB integration or MongoDB traversal), field-level access control, policy simulation, delegated admin, causal consistency | Phase 1 foundation |
+| **3: Enterprise Scale** | In-process Java Policy Engine (sub-0.5ms), policy compiler, triple cache, governance console UI, multi-region HA, SLO dashboards | Phase 2 ReBAC + field masks |
 
 ### 9.2 Deployment Topology
 
@@ -1342,3 +1317,7 @@ gantt
 | Decision API Contract | `/contracts/decision-api.yaml` | OpenAPI 3.1 specification for decision endpoints |
 | Admin API Contract | `/contracts/admin-api.yaml` | OpenAPI 3.1 specification for policy administration |
 | Architecture Comparison | `/docs/Comparison Matrix.md` | Trade-off analysis of 4 candidate architectures |
+
+---
+
+*Document Version: 0.1 | Status: Draft / For Review | Author: OAC Architecture Team*
