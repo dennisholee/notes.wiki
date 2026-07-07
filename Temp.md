@@ -1,7 +1,7 @@
 
 hypermedia-Driven Events or Restful Events
 
-
+```
 {
   "eventId": "evt_987654321",
   "eventType": "OrderPlaced",
@@ -17,3 +17,4 @@ hypermedia-Driven Events or Restful Events
     "payment": { "href": "https://store.com" }
   }
 }
+```
