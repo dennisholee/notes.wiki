@@ -1,4 +1,4 @@
-```
+
 # Key Decision Document (KDD): Integration Hub Deployment Architecture
 
 | **Document ID** | KDD-INT-HUB-001 |
@@ -307,4 +307,3 @@ Market
 | Resume Token | MongoDB Change Stream cursor token that allows a consumer to resume from the last processed event after a restart. |
 | Event Bridge | Cross-region message replication layer (e.g., Kafka MirrorMaker 2) used in Option B to synchronise events between independent regional stacks. |
 
-```
