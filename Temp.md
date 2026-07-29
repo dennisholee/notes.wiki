@@ -52,10 +52,11 @@
 **Analogy:** A bank worker gets a badge that says "Teller." The badge opens teller systems, not the vault.
 **CDP use case:** "CSR role can read customer accounts but cannot approve credit limit changes."
 
-### Column 2: PBAC — Policy-Based Access Control
-**What it is:** Access is decided by evaluating rules against request attributes (department, time, risk score, data sensitivity).
+### Column 2: PBAC — Policy-Based Access Control (including ABAC)
+**What it is:** Access is decided by evaluating rules against request attributes (department, time, risk score, data sensitivity). Also called ABAC (Attribute-Based Access Control) — implemented via SpEL conditions in the 9-rule chain (priority 5).
 **Analogy:** "Only HR staff during business hours can view salary data."
 **CDP use case:** "An operations team member can only access customer records where `lineOfBusiness == their LOB`."
+**Supported attributes:** `subject.department`, `subject.market`, `environment.hour`, `environment.riskScore`, `resource.requesterId`, and any custom attribute resolved at runtime.
 
 ### Column 3: ReBAC — Relationship-Based Access Control
 **What it is:** Access is granted because the requester has a relationship to the target data (ownership, management chain, delegation).
@@ -86,7 +87,7 @@
 **Policy (compact):**
 ```json
 {"name":"POL.RETAIL.OPS.READ.ALLOW.v1","effect":"ALLOW",
- "subjectId":"ops-retail-user","action":"read",
+ "state":"ACTIVE","subjectId":"ops-retail-user","action":"read",
  "resourceType":"party","market":"retail","lineOfBusiness":"retail"}
 ```
 BoundaryViolationRule (priority 3) denies cross-LOB automatically.
@@ -97,10 +98,10 @@ BoundaryViolationRule (priority 3) denies cross-LOB automatically.
 **Policy (compact):**
 ```json
 {"name":"POL.HK.CSR.ACCESS.ALLOW.v1","effect":"ALLOW",
- "subjectRole":"csr","requiredRelationship":"assigned_csr",
+ "state":"ACTIVE","requiredRelationship":"assigned_csr",
  "geography":"HK","market":"retail"}
 ```
-Multiple relationships or cross-market relationship → engine denies.
+Multiple relationships or cross-market relationship → engine denies. The `requiredRelationship` field constrains access to users with a matching relationship edge — no `subjectRole` field needed.
 
 ### Use Case 3: Private Bank RM + Group Access
 **Business need:** Private Bank RM and their managed group can access all customer data for customers they manage.
@@ -108,7 +109,7 @@ Multiple relationships or cross-market relationship → engine denies.
 **Policy (compact):**
 ```json
 {"name":"POL.PB.RM.GROUP.ACCESS.ALLOW.v1","effect":"ALLOW",
- "subjectRole":"private_bank_rm","requiredRelationship":"manages",
+ "state":"ACTIVE","requiredRelationship":"manages",
  "market":"wealth-management","channel":"staff"}
 ```
 Graph traversal: `Associate-1 → delegate_of → RM1 → manages → Customer-A`.
@@ -138,7 +139,7 @@ Graph traversal: `Associate-1 → delegate_of → RM1 → manages → Customer-A
 | Pattern | Why the CDP Needs It | OPA Support | OAC Support |
 |---------|---------------------|-------------|-------------|
 | **RBAC** | Staff roles (CSR, RM, Ops) need consistent permission sets across 50+ services | ✅ Rego-based | ✅ Built-in policy fields |
-| **PBAC** | Access depends on attributes: department, market, LOB, risk score, time of day | ✅ Rego native | ✅ SpEL conditions |
+| **PBAC (including ABAC)** | Access depends on attributes: department, market, LOB, risk score, time of day — implemented via SpEL conditions at rule chain priority 5 | ✅ Rego native | ✅ SpEL conditions |
 | **ReBAC** | Staff should only see customers they manage (via org chart, delegation, or assignment) | ⚠️ Requires external data integration (OPA-envoy-plugin, custom gRPC sidecar) | ✅ Native MongoDB $graphLookup with bounded BFS |
 | **5 orthogonal boundaries** | Cross-tenant, cross-geography, cross-LOB data isolation is a regulatory requirement | ⚠️ Must encode in every Rego rule; no built-in violation check | ✅ Engine-first class with BoundaryViolationRule (priority 3) |
 | **Field-level masking** | PII fields (SSN, email) must be masked or removed per staff role and context | ⚠️ Partial — achievable via custom response manipulation in Rego | ✅ Native fieldMask caveat evaluator |
