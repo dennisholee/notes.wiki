@@ -1,3 +1,4 @@
+```
 # Entitlement & Access Control — Feature Matrix One-Pager
 
 > **Source:** `CDP_Entitlement_Access_Control_Blueprint.md` — MECE Decomposition for Global Enterprise CDP  
@@ -357,3 +358,4 @@
 > 2. Update **Build Complete %** for each DoD criterion in Section B based on actual implementation status.  
 > 3. Section B percentages may be averaged to derive the Section A maturity percentage, or Section A can be an independent expert assessment.  
 > 4. DoD criteria are extracted directly from the blueprint's implementation requirements and edge case treatments.
+```
