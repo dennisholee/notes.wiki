@@ -135,17 +135,17 @@ Graph traversal: `Associate-1 → delegate_of → RM1 → manages → Customer-A
 
 ### Column 1: CDP Access Control Patterns
 
-| Pattern | OPA Support | OAC Support |
-|---------|-------------|-------------|
-| **RBAC** (role-to-permission mapping) | ✅ Rego-based | ✅ Built-in policy fields |
-| **PBAC** (attribute conditions) | ✅ Rego native | ✅ SpEL conditions |
-| **ReBAC** (graph relationship traversal, ≤3 hops) | ⚠️ Requires external data integration (OPA-envoy-plugin, custom gRPC sidecar) | ✅ Native MongoDB $graphLookup with bounded BFS |
-| **5 orthogonal boundaries** (tenant, geo, market, LOB, channel) | ⚠️ Must encode in every Rego rule; no built-in violation check | ✅ Engine-first class with BoundaryViolationRule (priority 3) |
-| **Field-level masking** (PII redaction) | ⚠️ Partial — achievable via custom response manipulation in Rego | ✅ Native fieldMask caveat evaluator |
-| **Consistency tokens** (read-after-write safety) | ❌ No built-in mechanism | ✅ ConsistencyTokenRule (priority 5) |
-| **Fail-open / fail-closed per endpoint** | ⚠️ Requires custom proxy logic or sidecar configuration | ✅ Configurable per endpoint class |
-| **Maker-checker policy lifecycle** | ❌ OPA has no governance workflow | ✅ Policy state machine + SOD enforcement |
-| **Emergency break-glass** | ❌ Not supported | ✅ Time-bounded break-glass with approval trace |
+| Pattern | Why the CDP Needs It | OPA Support | OAC Support |
+|---------|---------------------|-------------|-------------|
+| **RBAC** | Staff roles (CSR, RM, Ops) need consistent permission sets across 50+ services | ✅ Rego-based | ✅ Built-in policy fields |
+| **PBAC** | Access depends on attributes: department, market, LOB, risk score, time of day | ✅ Rego native | ✅ SpEL conditions |
+| **ReBAC** | Staff should only see customers they manage (via org chart, delegation, or assignment) | ⚠️ Requires external data integration (OPA-envoy-plugin, custom gRPC sidecar) | ✅ Native MongoDB $graphLookup with bounded BFS |
+| **5 orthogonal boundaries** | Cross-tenant, cross-geography, cross-LOB data isolation is a regulatory requirement | ⚠️ Must encode in every Rego rule; no built-in violation check | ✅ Engine-first class with BoundaryViolationRule (priority 3) |
+| **Field-level masking** | PII fields (SSN, email) must be masked or removed per staff role and context | ⚠️ Partial — achievable via custom response manipulation in Rego | ✅ Native fieldMask caveat evaluator |
+| **Consistency tokens** | Permission revocations (employee termination) must take effect immediately, not eventually | ❌ No built-in mechanism | ✅ ConsistencyTokenRule (priority 5) |
+| **Endpoint resiliency mode** | Read-only reporting can stay available during PDP outage; payment approval must deny | ⚠️ Requires custom proxy logic or sidecar configuration | ✅ Configurable per endpoint class |
+| **Maker-checker policy lifecycle** | Regulators require that no single person can author and approve their own access rules | ❌ OPA has no governance workflow | ✅ Policy state machine + SOD enforcement |
+| **Emergency break-glass** | Incident response may need temporary override of normal access rules with full audit trail | ❌ Not supported | ✅ Time-bounded break-glass with approval trace |
 
 ### Column 2: Differentiation
 **Scaling for global deployment:**
@@ -430,11 +430,29 @@ Zone 3: Data Store (MongoDB 7.0 cluster, encrypted at rest)
    └── consistency_tokens collection (causal safety)
 ```
 
-**Security controls:**
-- **Mutual TLS (mTLS):** Every service-to-service call is mutually authenticated — no plain HTTP between enforcement library and PDP
-- **Workload identity:** Service accounts use distinct credentials from human users; workload identity never inherits human permissions
-- **Sensitive attribute minimization:** Only attributes required by active policy set are resolved; regulated data (PII) is not stored in decision logs
-- **Tamper-evident audit:** MongoDB `audit_events` collection uses strict append-only access; deletion requires separate privilege elevation with audit
+**Macro access controls (platform-level — guard the perimeter and enforce common standards):**
+
+1. **Centralized API Gateway with DSP policies** — All external traffic terminates at the gateway. Digital Service Provider (DSP) policies at this layer enforce request-level guardrails: rate limiting, IP allowlisting, TLS protocol enforcement, and OAuth2 token validation before traffic reaches any application.
+
+2. **AuthGuard filter (in-application chain)** — A platform-wide servlet filter that integrates with the enterprise identity and common policy framework. It:
+   - Validates JWT/OIDC tokens and resolves the authenticated principal
+   - Enforces cross-cutting platform policies (e.g., geographic access restrictions, device trust signals)
+   - Propagates resolved identity context (subject, roles, boundary claims) into the request
+   - **Invokes the OAC filter** as the next step in the chain for fine-grained entitlement checks
+
+**Micro access controls (service-level — granular entitlement decisions):**
+
+3. **OAC filter (in-application chain)** — Positioned after AuthGuard in the same request pipeline. It:
+   - Receives the already-resolved identity and boundary context from AuthGuard
+   - Calls the Policy Decision Service via `POST /v1/decisions/check-permission`
+   - Applies the decision outcome: ALLOW → response proceeds (with field masks applied); DENY → HTTP 403
+   - Emits audit events for every decision (correlated via request ID)
+
+**Cross-cutting security:**
+- **Mutual TLS (mTLS):** Every service-to-service call between AuthGuard, OAC filter, PDP, and attribute resolvers is mutually authenticated
+- **Workload identity:** Service accounts use distinct credentials from human users; never inherit human permissions
+- **Sensitive attribute minimization:** Only attributes required by the active policy set are resolved; regulated data (PII) not stored in decision logs
+- **Tamper-evident audit:** MongoDB `audit_events` uses strict append-only access; deletions require separate privilege elevation with audit
 
 ### Column 2: Data Flow + Observability
 
