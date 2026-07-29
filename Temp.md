@@ -1,565 +1,359 @@
-# Orthogonal Access Control for Global Customer Data Platform
+# Entitlement & Access Control — Feature Matrix One-Pager
 
-## 10-Slide Executive & Engineering Presentation
-
----
-
-## Slide 1: The Authorization Problem and Our Solution
-
-**Subtitle:** From fragmented enforcement to a unified orthogonal access control plane
-
-**Layout:** 2 columns
-
-**Key Notes:**
-- Today: authorization logic scattered across 50+ microservices, each team reinventing the same rules
-- Duplicated logic → inconsistent decisions → audit gaps → compliance risk
-- A single policy change today requires coordinated releases across 6+ teams
-
-**Content Body:**
-
-| Before (Current State) | After (With OAC) |
-|------------------------|------------------|
-| Each service embeds permission logic in controllers, services, and repository filters | One shared decision pipeline evaluated externally from business logic |
-| Policy changes require code changes, testing, and deployments per service | Policy changes deploy in minutes via admin API — no code changes |
-| Auditors inspect 50+ services to verify controls | One audit trail with explainable decisions from a single platform |
-| Cross-service access patterns (ReBAC) impossible to enforce consistently | Relationship graph traversal and boundary enforcement in the same engine |
-
-**Key Takeaway:**
-> A global CDP needs consistent, auditable, and changeable access control across 5 orthogonal boundaries (tenant, geography, market, line of business, channel). This solution externalizes authorization so teams can move fast without compromising compliance.
-
-**What we are asking for:**
-> Adopt OAC as the enterprise authorization plane for the Customer Data Platform, starting with the UK core (Parties, Relationship, Contact Point) and a single regional pilot (HK Product Holding).
-
-> 🖼️ **Image Prompt:** Split-screen diagram. Left side: chaotic web of services each with their own lock icon. Right side: clean hub-and-spoke where a central "Policy Decision Service" feeds decisions to all services with a single lock icon.
+> **Source:** `CDP_Entitlement_Access_Control_Blueprint.md` — MECE Decomposition for Global Enterprise CDP  
+> **Purpose:** Feature inventory, maturity assessment, and build-progress cross-check for entitlement capabilities
 
 ---
 
-## Slide 2: Supported Access Control Models
+## Section A — Feature Matrix Overview
 
-**Subtitle:** Three authorization models in one deterministic decision chain
-
-**Layout:** 3 columns
-
-**Key Notes:**
-- Each model addresses a different business pattern
-- They coexist in a single engine — models are not exclusive per service
-- Analogy: think of it as three layers of a security gate, not three separate gates
-
-**Content Body:**
-
-### Column 1: RBAC — Role-Based Access Control
-**What it is:** Permissions are grouped into roles. Users are assigned roles. Access follows the role.
-**Analogy:** A bank worker gets a badge that says "Teller." The badge opens teller systems, not the vault.
-**CDP use case:** "CSR role can read customer accounts but cannot approve credit limit changes."
-
-### Column 2: PBAC — Policy-Based Access Control (including ABAC)
-**What it is:** Access is decided by evaluating rules against request attributes (department, time, risk score, data sensitivity). Also called ABAC (Attribute-Based Access Control) — implemented via SpEL conditions in the 9-rule chain (priority 5).
-**Analogy:** "Only HR staff during business hours can view salary data."
-**CDP use case:** "An operations team member can only access customer records where `lineOfBusiness == their LOB`."
-**Supported attributes:** `subject.department`, `subject.market`, `environment.hour`, `environment.riskScore`, `resource.requesterId`, and any custom attribute resolved at runtime.
-
-### Column 3: ReBAC — Relationship-Based Access Control
-**What it is:** Access is granted because the requester has a relationship to the target data (ownership, management chain, delegation).
-**Analogy:** "A private bank relationship manager can view their own clients, not another RM's clients."
-**CDP use case:** "Private bank RM can access customers assigned to their managed group only."
-
-**Key Takeaway:**
-> The engine evaluates all three models in a fixed order: explicit deny checks first, then boundary enforcement, then relationships, then allow rules. This deterministic chain prevents loophole conflicts between different model types.
+| # | Short Name | Short Description | Maturity % |
+|---|-----------|-------------------|:----------:|
+| 1 | Persona Taxonomy Management | Comprehensive hierarchy of Customer, Staff, and Partner/Third-Party personas with distinct access profiles (§2.1.1) | 0% |
+| 2 | Federated Identity & JIT Provisioning | IdP federation (SAML 2.0/OIDC/SCIM), just-in-time partner provisioning, attribute pipeline from HR/ERP (§2.1.2) | 0% |
+| 3 | Dynamic Role Escalation & Break-Glass | Time-boxed role elevation workflows, vault-released emergency accounts with multi-witness approval (§2.1.2) | 0% |
+| 4 | Multi-Layer Object Taxonomy | 6-layer hierarchical classification of all access-controlled resources (Infra → Dataset → Record/Field → MDM → Lineage → Metadata/Policy) (§2.2.1) | 0% |
+| 5 | Cell-Level Field Addressability | Every data field as a distinct Object for permission evaluation, enabling field-granular access control (§2.2.1 L3) | 0% |
+| 6 | Mandatory Tag-as-Code Enforcement | 6 mandatory metadata tags (sensitivity, jurisdiction, market, LoB, custodian, retention) enforced via deployment pipeline (§2.2.2) | 0% |
+| 7 | Runtime Context Evaluation Engine | Real-time interrogation of time, geolocation, network zone, device posture, operational mode, and consent state (§2.3.1) | 0% |
+| 8 | Context-Aware Policy Enforcement | Dynamic policy decisions where context conditions (e.g., geo, time, consent) modify permission outcomes (§2.3.2) | 0% |
+| 9 | Action Primitive Taxonomy | Typed action primitives per Object type (read, read_masked, write, merge, delete, export, etc.) with semantic constraints (§2.4.1) | 0% |
+| 10 | Granular Action-Level Constraints | DLP scanning on export, dual-approval for merge, DPO counter-signature for PII delete, SoD-linked destructive actions (§2.4.2) | 0% |
+| 11 | PDP/PEP Enforcement Architecture | Stateless PDP engine with PEP interceptors at API gateway, data access layer, and MDM action interface; in-memory decision cache (§3.1.1) | 0% |
+| 12 | Policy-as-Code Engine | OPA/Rego or AWS Cedar policy language, version-controlled Git bundles, CI/CD deployment with namespacing (§3.1.2) | 0% |
+| 13 | Policy Pre-Simulation & Canary Deploy | Historical log simulation before deployment, canary 1% rollout, auto-rollback on anomaly threshold breach (§3.1.2) | 0% |
+| 14 | ABAC (Attribute-Based Access Control) | Primary authorization model evaluating S/O/C/A attributes — RBAC roles are one input attribute among many (§3.2) | 0% |
+| 15 | RBAC Aggregation Layer | Named roles mapped to ABAC attribute sets (e.g., L1_Support_APAC → persona_type=Staff, region=APAC); no direct permission grants (§3.3) | 0% |
+| 16 | Cell-Level Dynamic Data Masking | 6-tier masking (Clear → Tokenized) resolved at runtime per (S,O,C,A); enforced at database, API gateway, and BI tool layers (§3.4) | 0% |
+| 17 | Tokenization & Pseudonymization | Deterministic tokenization, vault-based tokenization for high-value PII, format-preserving encryption for test/dev (§3.5) | 0% |
+| 18 | Immutable Audit & Anomaly Detection | Every PDP decision logged in cryptographically sealed store; weekly access reports; quarterly attestation; anomaly scanning pipeline (§3.6) | 0% |
+| 19 | Segregation of Duties (SoD) Engine | Rules engine preventing conflicting permission combinations (e.g., merge+delete, policy_write+audit_read) within one session (§3.7) | 0% |
+| 20 | Multi-Instance / Multi-Tenant Isolation | Hard isolation (physical/database) for distinct legal entities; soft isolation (RLS/CLS) for shared tenants; cross-instance PDP for federated queries (§3.8) | 0% |
+| 21 | Edge Case Resolution Framework | 10 documented edge cases (EC1–EC10) with resolution rules covering cross-jurisdiction, incident mode, DSR conflicts, etc. (§4.1) | 0% |
+| 22 | Conflict Resolution Principles Engine | 6 governing principles (Default Deny, Least Privilege, Data Sovereignty, Audit Immutability, Consent Override, Human-in-the-Loop) enforced as meta-rules (§4.2) | 0% |
 
 ---
 
-## Slide 3: CDP Use Cases with Policy Examples
+## Section B — Feature Build Cross-Check Tables
 
-**Subtitle:** Three real-world scenarios from the global bank CDP mapped to concrete policies
+### Feature 1 — Persona Taxonomy Management
 
-**Layout:** 3 columns
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Persona Taxonomy Management |
+| **Description** | Comprehensive hierarchy of Customer personas (authenticated, anonymous, consent-withdrawn, delegated, DSR requestor), Staff personas (L1/L2/L3 Support, Data Engineer, Marketing Ops, Data Steward, Compliance Officer, Privacy Officer, SysAdmin), and Partner/Third-Party personas (data provider, data consumer, sub-processor, system integrator) |
+| **Definition of Done** | 1. All 5 Customer persona types implemented and distinguishable in access control evaluation |
+| | 2. All 11 Staff persona types implemented with distinct permission profiles |
+| | 3. All 4 Partner/Third-Party persona types implemented with scoped access boundaries |
+| | 4. Persona type stored as a resolvable subject attribute in the PDP attribute pipeline |
+| | 5. Unit tests verifying each persona receives appropriate default permission set |
+| **Build Complete %** | 0% |
 
-**Key Notes:**
-- Use cases map directly to the domain model (Parties, Relationship, Contact Point, Product Holding)
-- Policies are JSON documents stored in the policy store — no code changes
-- Each policy carries scope (tenant, geography, market, LOB, channel) to enforce orthogonally
+### Feature 2 — Federated Identity & JIT Provisioning
 
-**Content Body:**
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Federated Identity & JIT Provisioning |
+| **Description** | Integration with enterprise IdPs via SAML 2.0, OIDC, and SCIM across all markets. Just-in-time provisioning of external partners. Automated attribute pipeline resolving LoB, market, cost centre, and legal entity from upstream HR/ERP/CRM systems |
+| **Definition of Done** | 1. SAML 2.0 federation implemented and tested with at least one enterprise IdP |
+| | 2. OIDC federation implemented and tested |
+| | 3. SCIM provisioning inbound/outbound operational |
+| | 4. JIT provisioning creates partner subject records on first authentication |
+| | 5. Attribute pipeline ingests and resolves 4+ upstream attributes (LoB, market, cost centre, legal entity) |
+| | 6. Integration tests for IdP-initiated and SP-initiated SSO flows |
+| **Build Complete %** | 0% |
 
-### Use Case 1: Operations Team — LOB-Scoped Access
-**Business need:** Operations staff in Retail Banking should only see customers belonging to Retail, not Enterprise.
-**Model:** PBAC (boundary enforcement)
-**Policy (compact):**
-```json
-{"name":"POL.RETAIL.OPS.READ.ALLOW.v1","effect":"ALLOW",
- "state":"ACTIVE","subjectId":"ops-retail-user","action":"read",
- "resourceType":"party","market":"retail","lineOfBusiness":"retail"}
-```
-BoundaryViolationRule (priority 3) denies cross-LOB automatically.
+### Feature 3 — Dynamic Role Escalation & Break-Glass
 
-### Use Case 2: Single-Relationship Market-Scoped Access
-**Business need:** A CSR in Hong Kong can only access customer records where the single relationship is also in HK.
-**Model:** ReBAC + boundary enforcement
-**Policy (compact):**
-```json
-{"name":"POL.HK.CSR.ACCESS.ALLOW.v1","effect":"ALLOW",
- "state":"ACTIVE","requiredRelationship":"assigned_csr",
- "geography":"HK","market":"retail"}
-```
-Multiple relationships or cross-market relationship → engine denies. The `requiredRelationship` field constrains access to users with a matching relationship edge — no `subjectRole` field needed.
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Dynamic Role Escalation & Break-Glass |
+| **Description** | Approval-based role escalation (e.g., L1→L2 during incidents) with time-boxed duration. Emergency break-glass accounts with vault-released credentials, multi-witness approval, full-record audit, and mandatory post-hoc compliance review |
+| **Definition of Done** | 1. Role escalation workflow with time-bound expiry (configurable TTL) implemented |
+| | 2. Break-glass account registration with credential vaulting implemented |
+| | 3. Multi-witness approval (≥2 distinct approvers) for break-glass activation |
+| | 4. Full audit trail for every escalation and break-glass use |
+| | 5. Mandatory post-incident review workflow triggered on break-glass deactivation |
+| | 6. Escalation cannot bypass cell-level masking or SoD constraints |
+| **Build Complete %** | 0% |
 
-### Use Case 3: Private Bank RM + Group Access
-**Business need:** Private Bank RM and their managed group can access all customer data for customers they manage.
-**Model:** ReBAC (hierarchical, multi-hop)
-**Policy (compact):**
-```json
-{"name":"POL.PB.RM.GROUP.ACCESS.ALLOW.v1","effect":"ALLOW",
- "state":"ACTIVE","requiredRelationship":"manages",
- "market":"wealth-management","channel":"staff"}
-```
-Graph traversal: `Associate-1 → delegate_of → RM1 → manages → Customer-A`.
+### Feature 4 — Multi-Layer Object Taxonomy
 
-**Key Takeaway:**
-> All three use cases are expressed as data (policy JSON + relationship edges), not code. Adding or modifying these rules takes minutes through the admin API — no service redeployment required.
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Multi-Layer Object Taxonomy |
+| **Description** | 6-layer hierarchical classification: Layer 1 (Infrastructure & Platform), Layer 2 (Dataset & Schema), Layer 3 (Record & Field), Layer 4 (MDM Operations), Layer 5 (Lineage), Layer 6 (Metadata & Policy). Each layer has its own permission model and Object type definitions |
+| **Definition of Done** | 1. All 6 layers defined in the metadata registry with distinct Object types |
+| | 2. Object type determines which Action primitives are applicable |
+| | 3. Hierarchical inheritance model defined (layer N+1 inherits from layer N where applicable) |
+| | 4. API endpoints return Object type metadata for PDP decision evaluation |
+| | 5. Integration test validating an access request across all 6 layers |
+| **Build Complete %** | 0% |
 
-> 🖼️ **Image Prompt:** Three-panel illustration. Panel 1: user with "Retail" badge looking through a window at customer records labelled "Retail" (allowed) and "Enterprise" (blocked with red X). Panel 2: staff user in HK connected by one line to a customer node. Panel 3: private bank RM connected to customers, with a team member branching off the RM.
+### Feature 5 — Cell-Level Field Addressability
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Cell-Level Field Addressability |
+| **Description** | Every individual data field within a record is addressable as a distinct Object for permission evaluation. Enables scenarios such as "read email but not phone" under different role+context combinations |
+| **Definition of Done** | 1. Field-level Object identifiers resolvable in PDP policy evaluation |
+| | 2. Masking policies can target specific fields independently |
+| | 3. Database-level enforcement (e.g., PostgreSQL RLS + custom masking functions) for JDBC/ODBC access |
+| | 4. API gateway field-level masking (JSON/Protobuf response rewriting) |
+| | 5. BI tool masking plugin for query-time enforcement |
+| **Build Complete %** | 0% |
+
+### Feature 6 — Mandatory Tag-as-Code Enforcement
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Mandatory Tag-as-Code Enforcement |
+| **Description** | Every Object must carry 6 mandatory tags (sensitivity, jurisdiction, market, LoB, custodian_team, retention_class) enforced via the deployment pipeline. Tags drive masking tier, residency rules, market isolation, and custodial accountability |
+| **Definition of Done** | 1. All 6 mandatory tag fields defined and validated in the metadata schema |
+| | 2. CI/CD pipeline rejects deployment of Objects missing any mandatory tag |
+| | 3. Tag values are resolvable at runtime in PDP policy evaluation |
+| | 4. Tag mutation (update/delete) requires privileged action and is audited |
+| | 5. Automated compliance scan verifies all production Objects carry valid tags |
+| **Build Complete %** | 0% |
+
+### Feature 7 — Runtime Context Evaluation Engine
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Runtime Context Evaluation Engine |
+| **Description** | Real-time interrogation of 7 context attributes: time (business/out-of-hours), geolocation (IP/country, device GPS), network zone (VPN/corporate, partner extranet, public internet), device posture (managed/BYOD, patch level), operational mode (Normal/Incident/Emergency/Maintenance), consent state (Given/Withdrawn/Expired), and data residency check |
+| **Definition of Done** | 1. Time-based context resolver (business hours vs. out-of-hours, timezone-aware) implemented |
+| | 2. Geolocation resolver (IP-to-country, GPS coordinate mapping) implemented |
+| | 3. Network zone detection and classification implemented |
+| | 4. Device posture interrogation (MDM integration or agent-based) implemented |
+| | 5. Operational mode state machine (Normal→Incident→Emergency→Maintenance) implemented |
+| | 6. Consent state lookup integrated with CMP (consent management platform) |
+| | 7. All context attributes available as input variables in PDP policy evaluation |
+| **Build Complete %** | 0% |
+
+### Feature 8 — Context-Aware Policy Enforcement
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Context-Aware Policy Enforcement |
+| **Description** | Policy rules that dynamically modify permission outcomes based on context conditions. Examples: L2 accessing EU PII from outside EU → denied; Marketing Ops scheduling at 23:00 → blocked; Customer with withdrawn consent → erasure-only |
+| **Definition of Done** | 1. Reference policies implemented for 4+ cross-context scenarios from §2.3.2 |
+| | 2. Policy evaluation correctly factors context attributes alongside S/O/A |
+| | 3. Context conditions can override an otherwise-permissive (S,O,A) combination |
+| | 4. Audit log records context snapshot at time of decision |
+| | 5. Test suite covers 10+ context permutations for a fixed (S,O,A) triple |
+| **Build Complete %** | 0% |
+
+### Feature 9 — Action Primitive Taxonomy
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Action Primitive Taxonomy |
+| **Description** | Typed action primitives defined per Object type: Customer Profile (read, read_masked, write, merge, unmerge, delete, export, lock, unlock); Survival Rule (view, update, override, rollback); Lineage Node (view_node, view_upstream, view_downstream, export_graph); Access Policy (create, read, update, delete, simulate, deploy); Consent Record (read, update, audit_read) |
+| **Definition of Done** | 1. Complete action primitive catalog defined and enforced for each Object type |
+| | 2. `read` vs. `read_masked` treated as distinct actions with separate permission checks |
+| | 3. Action validation — invalid action for Object type rejected at PEP |
+| | 4. Action primitives extensible — new actions can be added without schema migration |
+| | 5. Policy evaluation correctly denies actions not listed for the Object type |
+| **Build Complete %** | 0% |
+
+### Feature 10 — Granular Action-Level Constraints
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Granular Action-Level Constraints |
+| **Description** | Additional constraints attached to specific actions: Export triggers DLP scan + jurisdiction-specific notification; Merge requires dual-approval (data_custodian + compliance_officer) with 7-day reversibility; Delete (PII) requires DPO counter-signature; Read/Write/Export have separate audit and approval chains |
+| **Definition of Done** | 1. Export action triggers DLP scan before data release |
+| | 2. Merge action requires two distinct approvers (custodian + compliance) |
+| | 3. Merge action provides 7-day reversible window |
+| | 4. Delete action on PII requires DPO approval step in workflow |
+| | 5. Each constrained action produces distinct audit event with constraint metadata |
+| | 6. Integration tests verifying constraint enforcement for each action type |
+| **Build Complete %** | 0% |
+
+### Feature 11 — PDP/PEP Enforcement Architecture
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | PDP/PEP Enforcement Architecture |
+| **Description** | Policy Decision Point (PDP) as stateless, horizontally scalable engine evaluating (S,O,C,A) against stored policies. Policy Enforcement Points (PEP) intercept data-plane operations at API gateway, data access layer, and MDM action interface. In-memory decision cache with TTL (60s max for read, 0 for write/mutation) |
+| **Definition of Done** | 1. Stateless PDP service deployed with horizontal auto-scaling |
+| | 2. PDP evaluates Rego/Cedar policy bundles against S/O/C/A tuple |
+| | 3. PEP interceptor implemented at API gateway (returns Permit/Deny + masking instructions) |
+| | 4. PEP interceptor implemented at data access layer (JDBC/ODBC query rewriting) |
+| | 5. PEP interceptor implemented at MDM action interface |
+| | 6. In-memory PDP decision cache with configurable TTL (≤60s read, 0s write) |
+| | 7. Cache invalidation on context attribute change |
+| | 8. Sub-50ms P99 latency for cached read decisions |
+| **Build Complete %** | 0% |
+
+### Feature 12 — Policy-as-Code Engine
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Policy-as-Code Engine |
+| **Description** | OPA/Rego or AWS Cedar as policy language. Version-controlled policy bundles stored in Git, deployed via CI/CD. Policy namespacing per market, LoB, and jurisdiction with global fallback. Policy pre-simulation against historical access logs before deployment |
+| **Definition of Done** | 1. Rego (or Cedar) policy language chosen and development toolchain established |
+| | 2. Policy bundle versioning in Git with semantic versioning |
+| | 3. CI/CD pipeline builds and tests policy bundles on every commit |
+| | 4. Policy namespacing implemented: `market.LoB.jurisdiction` hierarchy with global fallback |
+| | 5. Bundle deployment is zero-downtime (canary + rollback) |
+| | 6. Policy unit test framework operational (e.g., OPA test coverage ≥90%) |
+| **Build Complete %** | 0% |
+
+### Feature 13 — Policy Pre-Simulation & Canary Deploy
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Policy Pre-Simulation & Canary Deploy |
+| **Description** | Before deployment, new policies are simulated against historical access log samples to detect unintended deny/permit regressions. Deployment proceeds via 1% canary population with automated rollback if anomaly count exceeds threshold |
+| **Definition of Done** | 1. Simulation engine replays historical access logs against new policy bundle |
+| | 2. Diff report generated: Permit→Deny (unexpected denials) and Deny→Permit (permission expansion) |
+| | 3. Configurable anomaly threshold (e.g., >5 unexpected denials → flag) |
+| | 4. Canary deployment targets 1% of subject population first |
+| | 5. Automated rollback on threshold breach, with notification to Policy Oversight Board |
+| | 6. Simulation results included in deployment approval workflow |
+| **Build Complete %** | 0% |
+
+### Feature 14 — ABAC (Attribute-Based Access Control)
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | ABAC (Attribute-Based Access Control) |
+| **Description** | Primary authorization model where policy rules evaluate attributes of Subject (role, team, region, clearance, persona_type), Object (sensitivity, jurisdiction, market, LoB, custodian), Context (time, geo, network, mode, consent), and Action (operation, scope, volume, destination country) |
+| **Definition of Done** | 1. Subject attribute pipeline populates all required S-attributes from IdP + upstream systems |
+| | 2. Object attribute pipeline resolves all O-attributes from metadata registry |
+| | 3. Context attribute pipeline collects C-attributes from runtime interrogation services |
+| | 4. Action attributes inferred from API call parameters and passed to PDP |
+| | 5. Policy evaluation correctly combines all 4 attribute categories as independent variables |
+| | 6. ABAC policies written without hard-coded subject or object identifiers (attribute-based only) |
+| **Build Complete %** | 0% |
+
+### Feature 15 — RBAC Aggregation Layer
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | RBAC Aggregation Layer |
+| **Description** | Roles aggregate coarse permissions into named sets that map into ABAC attributes rather than granting direct permissions. Example: `L1_Support_APAC` → persona_type=Staff, region=APAC, max_action=read_masked. Roles are one attribute among many in ABAC evaluation |
+| **Definition of Done** | 1. Role-to-ABAC-attribute mapping defined for all roles in §3.3 |
+| | 2. Role assignment via IdP groups and SCIM |
+| | 3. No policy rule grants permission based on role alone — role is always evaluated alongside other ABAC attributes |
+| | 4. Role audit report lists mapped ABAC attributes for each role |
+| | 5. Test verifying role inheritance and override semantics |
+| **Build Complete %** | 0% |
+
+### Feature 16 — Cell-Level Dynamic Data Masking
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Cell-Level Dynamic Data Masking |
+| **Description** | 6-tier masking (T0 Clear, T1 Partial, T2 Truncated, T3 Redacted, T4 Nullified, T5 Tokenized). Masking tier determined at runtime by evaluating (S,O,C,A) against masking policies. Enforced at database level (PostgreSQL RLS + custom functions), API gateway (response rewriting), and BI tool (query-time plugin) |
+| **Definition of Done** | 1. All 6 masking tiers (T0–T5) implemented and visually verified |
+| | 2. Masking policy resolution engine returns tier per field based on (S,O,C,A) |
+| | 3. Database-level masking implemented for JDBC/ODBC access paths |
+| | 4. API gateway masking implemented (JSON/Protobuf response rewriting) |
+| | 5. BI tool masking plugin integrated with at least one BI tool (Tableau/PowerBI/Looker) |
+| | 6. Masking policies are part of policy-as-code bundles and versioned |
+| | 7. Test suite verifies correct masking tier for 10+ (S,O,C,A) combinations |
+| **Build Complete %** | 0% |
+
+### Feature 17 — Tokenization & Pseudonymization
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Tokenization & Pseudonymization |
+| **Description** | Three modes: (1) Deterministic tokenization — SHA-256(email + market_salt) for cross-boundary joins without raw value exposure; (2) Vault-based tokenization — for PAN, SSN, biometric data, raw value never leaves vault; (3) Format-preserving encryption (FPE) — for test/dev environments with dual-custodian key access |
+| **Definition of Done** | 1. Deterministic tokenization service operational (consistent tokens per input + salt) |
+| | 2. Vault-based tokenization service with detokenization access controlled by PDP |
+| | 3. FPE implementation for test/dev data masking |
+| | 4. FPE key access requires dual-custodian approval workflow |
+| | 5. Tokenization policies defined per field/sensitivity level in policy-as-code |
+| | 6. Audit trail for every tokenization/detokenization operation |
+| **Build Complete %** | 0% |
+
+### Feature 18 — Immutable Audit & Anomaly Detection
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Immutable Audit & Anomaly Detection |
+| **Description** | Every PDP decision logged: (S,O,C,A,result,timestamp,trace_id,policy_revision,justification). Logs written to cryptographically sealed append-only store. Weekly automated entitlement reports per market×LoB. Quarterly attestation with JIT evidence. Anomaly detection pipeline scanning for out-of-profile PDP decisions |
+| **Definition of Done** | 1. Every PDP decision produces a complete audit record with all 9 fields |
+| | 2. Audit store implements append-only with cryptographic immutability (e.g., hash chain, write-once-read-many storage) |
+| | 3. Weekly entitlement report generation automated for each market×LoB |
+| | 4. Quarterly attestation campaign with evidence collection automated |
+| | 5. Anomaly detection pipeline deployed (e.g., sudden Deny spike, unexpected Permit pattern) |
+| | 6. Anomaly alerts routed to Privacy/Compliance team with context |
+| | 7. Even system administrators cannot delete or alter audit records |
+| **Build Complete %** | 0% |
+
+### Feature 19 — Segregation of Duties (SoD) Engine
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Segregation of Duties (SoD) Engine |
+| **Description** | Rules engine preventing conflicting permission combinations within a single subject session. 4+ SoD rules: merge+delete disallowed together; policy_write+audit_read disallowed; approve_break_glass+use_break_glass requires distinct approvers; grant_entitlement to self auto-revoked and flagged |
+| **Definition of Done** | 1. SoD rules configurable in policy-as-code (not hard-coded) |
+| | 2. Session-level SoD check: disallow conflicting action pair within same session |
+| | 3. merge + delete SoD rule enforced across all Object types |
+| | 4. policy_write + audit_read SoD rule enforced |
+| | 5. Self-grant detection and auto-revocation implemented |
+| | 6. Multi-witness requirement enforced for break-glass SoD |
+| | 7. SoD violation produces distinct audit event and blocks the action |
+| **Build Complete %** | 0% |
+
+### Feature 20 — Multi-Instance / Multi-Tenant Isolation
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Multi-Instance / Multi-Tenant Isolation |
+| **Description** | Hard isolation (physical/database level) for distinct legal entities. Soft isolation (row-level + column-level access control) for markets sharing a tenant. Cross-instance federated query engine with mandatory PDP injection. Instance routing based on Object jurisdiction tag |
+| **Definition of Done** | 1. Hard isolation: distinct database instances per legal entity configuration |
+| | 2. Soft isolation: row-level security + column-level permissions for shared-tenancy markets |
+| | 3. Cross-instance PDP intercepts any query crossing instance boundaries |
+| | 4. Cross-instance `union` blocked unless data federation agreement is registered |
+| | 5. Instance routing resolves Object jurisdiction tag to correct physical instance |
+| | 6. Data-sharing agreement terms encoded as policy rules in cross-instance PDP |
+| **Build Complete %** | 0% |
+
+### Feature 21 — Edge Case Resolution Framework
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Edge Case Resolution Framework |
+| **Description** | 10 documented edge cases (EC1–EC10) covering cross-jurisdictional global custodian access, L2 incident + biometric, DSR portability with third-party data, LoB custodial merge conflicts, partner bulk cross-jurisdiction feeds, erasure vs. lineage conflict, PHI marketing restriction, anonymous visitor enrichment, policy misconfiguration auto-rollback, and anonymised dataset re-identification risk. Each has specific resolution rules |
+| **Definition of Done** | 1. EC1 (Global Custodian cross-jurisdiction) — Justified Elevation workflow with B2B DPA addendum |
+| | 2. EC2 (L2 Support + biometric + incident) — dynamic masking up-tier to T4 for non-Custodian roles |
+| | 3. EC3 (DSR Art. 20 with third-party data) — bounded export with partner-data exclusion wrapper |
+| | 4. EC4 (LoB merge conflict) — custodial escalation framework with 48h SLA |
+| | 5. EC5 (Partner bulk cross-jurisdiction feed) — jurisdictional split-feed implementation |
+| | 6. EC6 (erasure vs. lineage) — tombstone pattern: hash retained, PII erased |
+| | 7. EC7 (Marketing + PHI segment) — segment policy guard with restricted_attributes catalogue |
+| | 8. EC8 (anonymous enrichment) — consent gate blocking enrichment without CMP consent |
+| | 9. EC9 (policy misconfiguration) — canary + auto-rollback on anomaly threshold |
+| | 10. EC10 (anonymised dataset re-identification risk) — anonymisation certification gate (k-anonymity >5, l-diversity >3) |
+| | 11. Integration test suite for each edge case scenario |
+| **Build Complete %** | 0% |
+
+### Feature 22 — Conflict Resolution Principles Engine
+
+| Field | Description |
+|-------|------------|
+| **Feature Name** | Conflict Resolution Principles Engine |
+| **Description** | 6 governing principles enforced as meta-rules that override all other policies: (P1) Default Deny — no access without affirmative allow rule; (P2) Least Privilege — quarterly review of all role/attribute assignments; (P3) Data Sovereignty Primacy — jurisdictional residency overrides unless B2B DPA registered; (P4) Audit Immutability — no action can erase audit logs; (P5) Consent Rules Override All — withdrawn consent blocks all non-erasure processing; (P6) Human-in-the-Loop — irreversible/destructive actions require multi-person approval |
+| **Definition of Done** | 1. P1 — Default Deny: any request not matching an allow rule is denied; verified by integration test |
+| | 2. P2 — Least Privilege: automated quarterly entitlement review report generated |
+| | 3. P3 — Data Sovereignty: jurisdictional override blocked unless B2B DPA + transfer mechanism registered |
+| | 4. P4 — Audit Immutability: verified that even SysAdmin cannot delete audit records |
+| | 5. P5 — Consent Override: pre-condition rule injected into all policies blocking non-erasure actions when consent=Withdrawn |
+| | 6. P6 — Human-in-the-Loop: destructive actions (delete_all, export_bulk, grant_admin) require ≥2 approvers |
+| | 7. Principles are enforced as meta-rules that cannot be bypassed by lower-level policy changes |
+| | 8. Integration tests verify each principle takes precedence over conflicting allow rules |
+| **Build Complete %** | 0% |
 
 ---
 
-## Slide 4: Comparison — Open Policy Agent vs. OAC
-
-**Subtitle:** Why a general-purpose policy engine falls short for orthogonal, relationship-rich CDP requirements
-
-**Layout:** 2 columns
-
-**Key Notes:**
-- OPA is a capable general-purpose policy engine (CNCF graduated). It handles PBAC well.
-- OPA lacks native constructs for ReBAC graph traversal, five-dimensional boundary enforcement, and enterprise policy governance workflows.
-- OAC was designed specifically for these missing patterns — not as a Rego alternative but as a purpose-built orthogonal + relational engine.
-
-**Content Body:**
-
-### Column 1: CDP Access Control Patterns
-
-| Pattern | Why the CDP Needs It | OPA Support | OAC Support |
-|---------|---------------------|-------------|-------------|
-| **RBAC** | Staff roles (CSR, RM, Ops) need consistent permission sets across 50+ services | ✅ Rego-based | ✅ Built-in policy fields |
-| **PBAC (including ABAC)** | Access depends on attributes: department, market, LOB, risk score, time of day — implemented via SpEL conditions at rule chain priority 5 | ✅ Rego native | ✅ SpEL conditions |
-| **ReBAC** | Staff should only see customers they manage (via org chart, delegation, or assignment) | ⚠️ Requires external data integration (OPA-envoy-plugin, custom gRPC sidecar) | ✅ Native MongoDB $graphLookup with bounded BFS |
-| **5 orthogonal boundaries** | Cross-tenant, cross-geography, cross-LOB data isolation is a regulatory requirement | ⚠️ Must encode in every Rego rule; no built-in violation check | ✅ Engine-first class with BoundaryViolationRule (priority 3) |
-| **Field-level masking** | PII fields (SSN, email) must be masked or removed per staff role and context | ⚠️ Partial — achievable via custom response manipulation in Rego | ✅ Native fieldMask caveat evaluator |
-| **Consistency tokens** | Permission revocations (employee termination) must take effect immediately, not eventually | ❌ No built-in mechanism | ✅ ConsistencyTokenRule (priority 5) |
-| **Endpoint resiliency mode** | Read-only reporting can stay available during PDP outage; payment approval must deny | ⚠️ Requires custom proxy logic or sidecar configuration | ✅ Configurable per endpoint class |
-| **Maker-checker policy lifecycle** | Regulators require that no single person can author and approve their own access rules | ❌ OPA has no governance workflow | ✅ Policy state machine + SOD enforcement |
-| **Emergency break-glass** | Incident response may need temporary override of normal access rules with full audit trail | ❌ Not supported | ✅ Time-bounded break-glass with approval trace |
-
-### Column 2: Differentiation
-**Scaling for global deployment:**
-- OPA bundles are stateless — you manage distribution and signed delivery yourself.
-- OAC pre-positions signed policy bundles, enabling local enforcement during control-plane outages. Core domains (Parties, Relationship, Contact Point) in UK host the global PDP; regional PDPs in HK, SG, etc. host regional Product Holding policies with local policy sync.
-
-**Key Takeaway:**
-> OPA solves PBAC well. OAC solves the full orthogonal + relational matrix that a global CDP needs. If your only model is attribute conditions, OPA works. If you also need ReBAC, five-boundary enforcement, governance workflows, and consistency-guaranteed decision paths, OAC eliminates the integration work you would otherwise build on top of OPA.
-
----
-
-## Slide 5: Global Deployment — UK Core with Regional Domains
-
-**Subtitle:** Data residency, latency, and resilience for a globally distributed customer data platform
-
-**Layout:** 2 columns
-
-**Key Notes:**
-- Core domains (Parties, Relationship, Contact Point) are global, hosted in UK with data residency compliance
-- Regional domains (Product Holding) are local to each region (HK, SG, EU, etc.)
-- Policy evaluation must work across both core and regional domains without cross-region latency on every call
-
-**Content Body:**
-
-### Column 1: Deployment Topology
-
-```
-UK (Primary Region)                          HK (Regional Region)
-┌─────────────────────────┐                 ┌─────────────────────────┐
-│  Core PDP Cluster       │                 │  Regional PDP Cluster   │
-│  ┌───────────────────┐  │   Policy Sync   │  ┌───────────────────┐  │
-│  │ Policy Decision   │◄─┼─────────────────┼─┤│ Policy Decision   │  │
-│  │ Service           │  │                 │  │ Service           │  │
-│  └───────────────────┘  │                 │  └───────────────────┘  │
-│  ┌───────────────────┐  │                 │  ┌───────────────────┐  │
-│  │ Core Policy Store │  │                 │  │ Regional Policy   │  │
-│  │ + Relationship DB │  │                 │  │ Store (cached)    │  │
-│  └───────────────────┘  │                 │  └───────────────────┘  │
-│  ┌───────────────────┐  │                 │  ┌───────────────────┐  │
-│  │ Domains:          │  │                 │  │ Domains:          │  │
-│  │ • Parties (core)  │  │                 │  │ • Product Holding │  │
-│  │ • Relationship    │  │                 │  │   (regional)      │  │
-│  │ • Contact Point   │  │                 │  └───────────────────┘  │
-│  └───────────────────┘  │                 └─────────────────────────┘
-└─────────────────────────┘
-```
-
-**Disaster recovery targets:**
-- **RTO:** < 15 minutes for regional PDP failover
-- **RPO:** < 5 minutes policy data replication window
-
-### Column 2: How Decisions Cross Regions
-- **Core-to-regional queries:** UK PDP evaluates global policies (Parties, Relationship). Decision includes regional context if needed for Product Holding.
-- **Regional queries to core:** HK PDP evaluates Product Holding policies locally. For Party or Relationship data, it calls UK PDP with consistency token for causal safety.
-- **Resilience:** Each region pre-positions signed policy bundles. If the UK control plane becomes unavailable, regional PDPs continue enforcing the last known good policy set with default-deny semantics for un-cached resources.
-
-**Key Takeaway:**
-> The architecture avoids requiring a synchronous call from HK to UK for every decision. Core-domain policies are evaluated in UK; regional policies are evaluated locally. Pre-positioned bundles ensure business continuity during control-plane outages.
-
-> 🖼️ **Image Prompt:** World map with UK and Hong Kong highlighted. UK region shows larger data center icon with "Core Domains: Parties, Relationship, Contact Point". HK region shows smaller icon with "Regional Domain: Product Holding". Dashed line between them labelled "Policy Sync (async, signed bundles)". A local request arrow inside HK stays within HK for Product Holding decisions.
-
----
-
-## Slide 6: Alignment with the Semantic Data Contract
-
-**Subtitle:** How a single semantic contract drives consistency across aggregates, APIs, and entitlements
-
-**Layout:** 1 column
-
-**Key Notes:**
-- The semantic contract is the source of truth — not JSON, not YAML, not code
-- Three artifacts generated from one contract: aggregate models, OpenAPI specs, and entitlement policies
-- Contract changes flow through to all three artifacts, preventing drift between "what the API says" and "what access control enforces"
-
-**Content Body:**
-
-```
-                         ┌──────────────────────────┐
-                         │   Semantic Data Contract  │
-                         │  (Unified domain model)  │
-                         └──────────────────────────┘
-                                   │
-                    ┌──────────────┼──────────────┐
-                    │              │              │
-                    ▼              ▼              ▼
-         ┌────────────────┐ ┌────────────┐ ┌────────────────┐
-         │ Aggregate      │ │ OpenAPI    │ │ Entitlement    │
-         │ Domain Models  │ │ Contracts  │ │ Policies       │
-         │ (Java POJOs)   │ │ (REST API) │ │ (JSON rules)   │
-         └────────────────┘ └────────────┘ └────────────────┘
-                    │              │              │
-                    └──────────────┼──────────────┘
-                                   │
-                                   ▼
-                         ┌──────────────────────────┐
-                         │  Enforcement Runtime     │
-                         │  (PDP + PEP Library)     │
-                         └──────────────────────────┘
-```
-
-**How it works for entitlements:**
-- The contract defines domain resources (Party, Relationship, ContactPoint, ProductHolding) with their attributes
-- Entitlement policies reference these resource types and attributes directly — e.g., `resourceType: "party"`, `fieldMask: "party.contact.email"`
-- When the contract evolves (e.g., a new Party subtype is added), policy authors can immediately reference the new attribute in policies without waiting for a platform release
-- The policy store validates that resource types and attributes referenced in policies exist in the current contract version
-
-**Key Takeaway:**
-> Centralizing the semantic contract eliminates the most common source of access control bugs: the disconnect between how services model resources and how policies reference them. Policies stay in sync because they share the same vocabulary as the APIs they protect.
-
-> 🖼️ **Image Prompt:** Central pillar labelled "Semantic Data Contract" at top, with three output arrows flowing to labelled boxes: "Domain Models (Java)", "API Contracts (OpenAPI)", "Entitlement Policies (JSON)". All three feed into a single "Consistent Enforcement" box at bottom. Use consistent colour scheme to show shared lineage.
-
----
-
-## Slide 7: Entitlement Decision Engine — Performance & Resilience
-
-**Subtitle:** High-availability, sub-5ms decisions with horizontal scalability
-
-**Layout:** 2 columns
-
-**Key Notes:**
-- Engine is stateless — horizontally scalable behind a load balancer
-- Local policy bundles cached in the enforcement library eliminate network round-trips for repeat decisions
-- Consistency tokens provide causal safety without global distributed transactions
-
-**Content Body:**
-
-### Column 1: Performance Targets
-
-| Metric | Target | How Achieved |
-|--------|--------|-------------|
-| P95 latency, single-point CheckPermission | < 5 ms | Rule chain short-circuits at first match. Cached SpEL compilation. Local policy cache in enforcement library. |
-| P99 latency, complex 3-hop ReBAC traversal | < 15 ms | MongoDB $graphLookup bounded to 3 hops. Indexed on `(subjectId, resourceId, relationshipType)`. |
-| Cache hit ratio (steady state) | > 95% | Enforcement library caches recent decisions. Policy bundles signed and pre-positioned. |
-| Throughput per PDP instance | 10,000+ decisions/sec | Stateless horizontal scaling. No per-request database queries for cached policies. |
-
-**Resilience mechanisms:**
-- **Fail-closed by default:** If the PDP is unreachable and no cached decision exists, the request is denied unless the endpoint is explicitly approved for fail-open
-- **Pre-positioned bundles:** Signed policy bundles are pushed to regional PDPs and enforcement libraries ahead of need
-- **Timeout isolation:** Attribute resolvers have independent timeout budgets — a slow resolver does not block the full decision chain
-- **Health check gates:** PDP exposes `/health` that checks MongoDB connectivity, policy store integrity, and relationship store reachability
-
-**Adoption path (typical):**
-> Add starter dependency → Configure properties → Annotate endpoints → Publish initial policies → Enforcing in under 4 hours.
-
-### Column 2: Policy Hierarchy & 9-Rule Precedence Chain
-
-```
-Global Guardrail Policies
-    └── Market-Level Policies (retail, enterprise, wealth)
-           └── LOB-Level Policies (cards, supply-chain, platform)
-                  └── Relationship-Specific Policies (per-type)
-                         └── Break-Glass Policies (time-bounded)
-```
-
-**9-Rule Chain (deterministic precedence, high to low):**
-
-| Prio | Rule | What It Evaluates | Deny Outcome |
-|------|------|-------------------|--------------|
-| 1 | ExplicitDeny | Policy has effect=DENY | Immediate deny |
-| 2 | MissingBoundaryContext | 5 boundary fields present? | Missing context deny |
-| 3 | BoundaryViolation | Subject vs resource boundary alignment | Cross-boundary deny |
-| 4 | DependencyOutage | MongoDB reachable? Endpoint classified? | Fail-closed or approved fail-open |
-| 5 | SpelCondition | Attribute-based condition passes? | Condition-failed deny |
-| 6 | ConsistencyToken | Request token matches latest stored? | Stale-token deny |
-| 7 | ReBacRelationship | Graph path subject→resource with required type? | No-relationship deny |
-| 8 | AllowRule | ALLOW policy matched? Caveats pass? | Caveat-failed deny |
-| 9 | DefaultDeny | No rule matched | Default deny |
-
-**Key Takeaway:**
-> The engine achieves high throughput and low latency because it is stateless, caches aggressively, short-circuits evaluation on first match, and pre-positions policies. It achieves high availability through fail-closed defaults, pre-positioned bundles, and independent timeout budgets per resolver.
-
----
-
-## Slide 8: Policy Lifecycle and Conflict Resolution
-
-**Subtitle:** Maker-checker governance, deterministic conflict handling, and supported enforcement features
-
-**Layout:** 2 columns
-
-**Key Notes:**
-- Every policy moves through a defined state machine with separation of duties
-- Policy authors cannot self-approve — enforced by the admin API
-- Conflicts are resolved by a fixed precedence order, not by "last write wins"
-
-**Content Body:**
-
-### Column 1: Policy Lifecycle State Machine
-
-```
-DRAFT ──(validate)──► VALIDATED ──(approve)──► APPROVED ──(publish)──► ACTIVE
-  ▲                        │                        │                    │
-  │                        │                        │                    │
-  └──(edit)────────────────┘                        │                    │
-                                                     │                    │
-                                                     ▼                    ▼
-                                              DEPRECATED ──(retire)──► RETIRED
-```
-
-| State | Editable | Evaluated by Engine | Requires Approval For Next State |
-|-------|----------|-------------------|----------------------------------|
-| DRAFT | ✅ Yes | ❌ No | — |
-| VALIDATED | ❌ No | ❌ No | ✅ Approver |
-| APPROVED | ❌ No | ❌ No | ✅ Release gate |
-| ACTIVE | ❌ No | ✅ Yes | — |
-| DEPRECATED | ❌ No | ✅ Yes (until expiry) | — |
-| RETIRED | ❌ No | ❌ No | — |
-
-**Governance controls:**
-- **Maker-checker:** Policy author cannot self-approve
-- **Release gates for promotion:** Syntax validation → conflict analysis → simulation → blast-radius classification → required approvals
-- **Certification cadence:** Critical guardrails every 90 days, standard policies every 365 days
-- **Emergency break-glass:** Time-bounded policy override with mandated approval trace and post-event review within 24 hours
-
-### Column 2: Conflict Resolution & Features
-
-**Deterministic precedence (simplified):**
-```
-Explicit DENY > Boundary Violation > SpEL Condition > Consistency >
-ReBAC > ALLOW (with caveats) > Default DENY
-```
-
-**What this means in practice:**
-- An explicit DENY policy always wins, regardless of other ALLOW policies
-- A boundary violation (wrong market, wrong channel) cannot be bypassed by any ALLOW rule
-- A caveat (time window, IP range) that fails downgrades an ALLOW to DENY — not a "soft deny"
-- No matching policy → DENY by default
-
-**Policy features supported:**
-
-| Feature | Mechanism | Example |
-|---------|-----------|---------|
-| Time windows | Caveat evaluator | "Only 09:00-17:00 UTC" |
-| Source IP restrictions | Caveat evaluator | "Only from 10.0.0.0/8" |
-| Field-level masking | Caveat evaluator | "SSN → NONE, Email → MASK" |
-| SpEL conditions | Expression language | "subject.department == 'compliance'" |
-| ReBAC relationships | Graph traversal | "Must manage the resource owner" |
-| Break-glass | Time-bounded override | Emergency access for incident response |
-| Consistency tokens | Causal guarantee | "Token-based read-after-write safety" |
-
-**Key Takeaway:**
-> Policy governance is not an afterthought — it is enforced at the platform level. Authors write, approvers validate, the engine evaluates. The precedence chain guarantees that security guardrails (DENY, boundaries) always take priority over convenience rules (ALLOW with conditions).
-
-> 🖼️ **Image Prompt:** Left side shows a traffic light hierarchy: red "DENY" at top, then orange "Boundary", then yellow "Dependency/Consistency", then green "ALLOW" at bottom. Right side shows a flowchart-like state machine: DRAFT → VALIDATED (with "approver signature" icon) → APPROVED → ACTIVE, with a side door labelled "BREAK GLASS (Time-bounded)".
-
----
-
-## Slide 9: Deployment and Security Architecture
-
-**Subtitle:** Secure, resilient policy enforcement across UK core and regional deployments
-
-**Layout:** 2 columns
-
-**Key Notes:**
-- Three trust zones: public internet (terminated at gateway), internal service mesh (mutual-auth), and policy store (direct access from PDP only)
-- Every inter-component channel uses mTLS with workload identity certificates
-- Audit trail is tamper-evident — policy and decision changes are recorded in append-only structures
-
-**Content Body:**
-
-### Column 1: Security Perimeters
-
-```
-Zone 1: External (Internet)
-   │
-   ├── API Gateway / Load Balancer (TLS termination, rate limiting)
-   │
-Zone 2: Internal Service Mesh (mTLS between all services)
-   │
-   ├── Spring Boot Services (with enforcement library)
-   │     │
-   │     ├── PDP (Policy Decision Service) ─── mTLS ───► MongoDB
-   │     │
-   │     ├── PAP (Policy Admin API) ─── mTLS ───► MongoDB
-   │     │
-   │     └── Attribute Resolvers (directory, risk service)
-   │
-Zone 3: Data Store (MongoDB 7.0 cluster, encrypted at rest)
-   │
-   ├── policies collection (policy documents)
-   ├── relationships collection (ReBAC edges)
-   ├── audit_events collection (immutable append-only)
-   └── consistency_tokens collection (causal safety)
-```
-
-**Macro access controls (platform-level — guard the perimeter and enforce common standards):**
-
-1. **Centralized API Gateway with DSP policies** — All external traffic terminates at the gateway. Digital Service Provider (DSP) policies at this layer enforce request-level guardrails: rate limiting, IP allowlisting, TLS protocol enforcement, and OAuth2 token validation before traffic reaches any application.
-
-2. **AuthGuard filter (in-application chain)** — A platform-wide servlet filter that integrates with the enterprise identity and common policy framework. It:
-   - Validates JWT/OIDC tokens and resolves the authenticated principal
-   - Enforces cross-cutting platform policies (e.g., geographic access restrictions, device trust signals)
-   - Propagates resolved identity context (subject, roles, boundary claims) into the request
-   - **Invokes the OAC filter** as the next step in the chain for fine-grained entitlement checks
-
-**Micro access controls (service-level — granular entitlement decisions):**
-
-3. **OAC filter (in-application chain)** — Positioned after AuthGuard in the same request pipeline. It:
-   - Receives the already-resolved identity and boundary context from AuthGuard
-   - Calls the Policy Decision Service via `POST /v1/decisions/check-permission`
-   - Applies the decision outcome: ALLOW → response proceeds (with field masks applied); DENY → HTTP 403
-   - Emits audit events for every decision (correlated via request ID)
-
-**Cross-cutting security:**
-- **Mutual TLS (mTLS):** Every service-to-service call between AuthGuard, OAC filter, PDP, and attribute resolvers is mutually authenticated
-- **Workload identity:** Service accounts use distinct credentials from human users; never inherit human permissions
-- **Sensitive attribute minimization:** Only attributes required by the active policy set are resolved; regulated data (PII) not stored in decision logs
-- **Tamper-evident audit:** MongoDB `audit_events` uses strict append-only access; deletions require separate privilege elevation with audit
-
-### Column 2: Data Flow + Observability
-
-```
-User Request                              Policy Sync (UK ↔ HK)
-     │                                          │
-     ▼                                          ▼
-┌──────────────┐                       ┌──────────────────┐
-│ Spring Boot  │──POST /v1/decisions──►│  PDP (UK or Reg) │
-│ Service w/   │    check-permission   │                  │
-│ Enforcement  │◄──── ALLOW/DENY ──────│ Policy Store     │
-│ Library      │    + field masks      │ Relationship DB  │
-└──────────────┘                       │ Audit Event Log  │
-     │                                 └──────────────────┘
-     ▼
-┌──────────────┐
-│ Data Store   │── Decision outcome enforced before data returned
-└──────────────┘
-```
-
-**Key design decisions:**
-- The enforcement library sends a decision request **before** accessing data — never after
-- The PDP reads policies from a local cache (updated via signed bundles) — it does not query MongoDB on every decision
-- Audit events are published asynchronously to avoid adding latency to the decision path
-- Regional policy sync is asynchronous with signed bundle delivery — stale bundles are better than no bundles
-
-**Observability (metrics exported):**
-- Decision latency histograms (P50/P95/P99)
-- Deny rate by boundary dimension (tenant, geo, market, LOB, channel)
-- Cache hit ratio per enforcement library instance
-- Policy sync lag (seconds since last signed bundle received)
-
-**Key Takeaway:**
-> Security is layered: the outermost layer (API gateway) authenticates users, the service mesh (mTLS) authenticates service-to-service calls, and the policy engine enforces data-level authorization. Every layer is independently verifiable and auditable.
-
-> 🖼️ **Image Prompt:** Three-zone security diagram. Zone 1 (red): Internet with a firewall icon. Zone 2 (blue): Internal mesh with Spring Boot service box, PDP box, and Admin API box connected by mTLS lines (padlock icons). Zone 3 (green): MongoDB cluster with three collections labelled. Arrows show decision flow: User → Service → PDP → Decision returned → Data accessed.
-
----
-
-## Slide 10: Enforcing Policies from External Realms — The Data Fabric
-
-**Subtitle:** Ingest, normalize, validate, and enforce — OAC as the single enforcement point for all authorization domains
-
-**Layout:** 2 columns
-
-**Key Notes:**
-- The entitlement engine is not the only source of policies — data fabric, IGA systems, regulatory frameworks, and business agreement systems all produce access rules
-- OAC becomes the unified enforcement point without requiring every policy to be authored within OAC
-- The ingestion pipeline normalizes external policies into the same JSON format and lifecycle as native policies
-
-**Content Body:**
-
-### Column 1: External Policy Ingestion Pipeline
-
-```
-External Sources                           OAC Pipeline
-┌──────────────────┐       ┌─────────────────────────────────┐
-│ Data Fabric      │──────►│ Ingest Adapters                 │
-│ (governance      │       │ ┌──────┐ ┌──────┐ ┌──────────┐ │
-│  layer)          │       │ │Data  │ │IGA   │ │Regulatory│ │
-└──────────────────┘       │ │Fabric│ │Sync  │ │Compliance│ │
-                           │ └──┬───┘ └──┬───┘ └────┬─────┘ │
-┌──────────────────┐       │    └───┬────┘          │       │
-│ IGA System       │──────►│        │               │       │
-│ (identity        │       │        ▼               │       │
-│  governance)     │       │ ┌──────────────┐       │       │
-└──────────────────┘       │ │Normalization │◄──────┘       │
-                           │ │ - Map schema │               │
-┌──────────────────┐       │ │ - Validate   │               │
-│ Regulatory       │──────►│ │ - Assign     │               │
-│ Compliance       │       │ │   owner      │               │
-│ (BCBS 239, SOX)  │       │ └──────┬───────┘               │
-└──────────────────┘       │        ▼                       │
-                           │ ┌──────────────┐               │
-                           │ │ Policy Store │               │
-                           │ └──────────────┘               │
-                           └─────────────────────────────────┘
-                                  ↓
-                           Enforced by OAC PDP
-```
-
-### Column 2: How It Works + Sizing
-
-| Step | What Happens | Guarantees |
-|------|-------------|------------|
-| **1. Ingest** | External system pushes policy definitions via OAC admin API or webhook | Idempotent — duplicates are merged, not duplicated |
-| **2. Normalize** | External policy mapped to OAC policy schema (fields, effects, scope, conditions) | Unknown scope attributes flagged for manual mapping |
-| **3. Validate** | Syntax checks, boundary scope validation, conflict detection with existing policies | Conflicts produce warnings; ingestion continues with explicit override rules |
-| **4. Enforce** | Policy stored as ACTIVE or PENDING_APPROVAL depending on origin trust level | Precedence chain applies equally to ingested and native policies |
-| **5. Audit** | Source origin metadata preserved (system + external policy ID + ingestion timestamp) | Full traceability from enforcement outcome back to original external rule |
-
-**Order-of-magnitude sizing (per region):**
-- 3 PDP instances behind load balancer
-- 1 MongoDB 7.0 replica set (3 nodes, minimum)
-- Enforcement library adds < 2 MB to service JAR size
-- Estimated 10,000+ decisions/sec per PDP instance
-
-**Example — Data Fabric policy ingested:**
-```json
-{"name":"DF.RETAIL.PII.MASK.v1","effect":"ALLOW",
- "fieldMasks":[{"field":"customer.ssn","level":"NONE"}],
- "market":"retail","channel":"customer",
- "sourceSystem":"data-fabric","sourcePolicyId":"df-pol-2026-07-001"}
-```
-
-**Key Takeaway:**
-> The entitlement engine does not replace data fabric, IGA, or regulatory controls. It becomes the single enforcement point where policies from those realms converge. This eliminates the need for each realm to build its own PDP — a unified engine means unified audit, unified precedence, and unified governance.
-
-> 🖼️ **Image Prompt:** Multiple pipeline sources (Data Fabric, IGA, Regulatory) feeding into a central "Ingestion & Normalization" funnel. The funnel outputs to the OAC PDP box, which then enforces decisions across Spring Boot services. Each source keeps its own label/colour but all converge into the same policy store format.
+> **Usage Instructions:**  
+> 1. Update **Maturity %** in Section A based on overall capability readiness per feature.  
+> 2. Update **Build Complete %** for each DoD criterion in Section B based on actual implementation status.  
+> 3. Section B percentages may be averaged to derive the Section A maturity percentage, or Section A can be an independent expert assessment.  
+> 4. DoD criteria are extracted directly from the blueprint's implementation requirements and edge case treatments.
