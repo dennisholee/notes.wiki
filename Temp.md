@@ -1,4 +1,4 @@
-```
+
 # OAC Entitlement Platform — Executive Deck
 
 ## 22-Slide Executive Presentation for the Customer Data Platform
@@ -961,4 +961,3 @@ Full 26-scenario catalogue across all lines of business. Each scenario maps to t
 - [PRD.md](../PRD.md) — Product requirements
 - [entitlement-proposal.md](entitlement-proposal.md) — Existing presentation material
 - [executive-entitlement-deck-outline.md](executive-entitlement-deck-outline.md) — Source slide-by-slide outline
-```
