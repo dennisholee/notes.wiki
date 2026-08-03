@@ -1,361 +1,964 @@
 ```
-# Entitlement & Access Control — Feature Matrix One-Pager
+# OAC Entitlement Platform — Executive Deck
 
-> **Source:** `CDP_Entitlement_Access_Control_Blueprint.md` — MECE Decomposition for Global Enterprise CDP  
-> **Purpose:** Feature inventory, maturity assessment, and build-progress cross-check for entitlement capabilities
+## 22-Slide Executive Presentation for the Customer Data Platform
 
----
-
-## Section A — Feature Matrix Overview
-
-| # | Short Name | Short Description | Maturity % |
-|---|-----------|-------------------|:----------:|
-| 1 | Persona Taxonomy Management | Comprehensive hierarchy of Customer, Staff, and Partner/Third-Party personas with distinct access profiles (§2.1.1) | 0% |
-| 2 | Federated Identity & JIT Provisioning | IdP federation (SAML 2.0/OIDC/SCIM), just-in-time partner provisioning, attribute pipeline from HR/ERP (§2.1.2) | 0% |
-| 3 | Dynamic Role Escalation & Break-Glass | Time-boxed role elevation workflows, vault-released emergency accounts with multi-witness approval (§2.1.2) | 0% |
-| 4 | Multi-Layer Object Taxonomy | 6-layer hierarchical classification of all access-controlled resources (Infra → Dataset → Record/Field → MDM → Lineage → Metadata/Policy) (§2.2.1) | 0% |
-| 5 | Cell-Level Field Addressability | Every data field as a distinct Object for permission evaluation, enabling field-granular access control (§2.2.1 L3) | 0% |
-| 6 | Mandatory Tag-as-Code Enforcement | 6 mandatory metadata tags (sensitivity, jurisdiction, market, LoB, custodian, retention) enforced via deployment pipeline (§2.2.2) | 0% |
-| 7 | Runtime Context Evaluation Engine | Real-time interrogation of time, geolocation, network zone, device posture, operational mode, and consent state (§2.3.1) | 0% |
-| 8 | Context-Aware Policy Enforcement | Dynamic policy decisions where context conditions (e.g., geo, time, consent) modify permission outcomes (§2.3.2) | 0% |
-| 9 | Action Primitive Taxonomy | Typed action primitives per Object type (read, read_masked, write, merge, delete, export, etc.) with semantic constraints (§2.4.1) | 0% |
-| 10 | Granular Action-Level Constraints | DLP scanning on export, dual-approval for merge, DPO counter-signature for PII delete, SoD-linked destructive actions (§2.4.2) | 0% |
-| 11 | PDP/PEP Enforcement Architecture | Stateless PDP engine with PEP interceptors at API gateway, data access layer, and MDM action interface; in-memory decision cache (§3.1.1) | 0% |
-| 12 | Policy-as-Code Engine | OPA/Rego or AWS Cedar policy language, version-controlled Git bundles, CI/CD deployment with namespacing (§3.1.2) | 0% |
-| 13 | Policy Pre-Simulation & Canary Deploy | Historical log simulation before deployment, canary 1% rollout, auto-rollback on anomaly threshold breach (§3.1.2) | 0% |
-| 14 | ABAC (Attribute-Based Access Control) | Primary authorization model evaluating S/O/C/A attributes — RBAC roles are one input attribute among many (§3.2) | 0% |
-| 15 | RBAC Aggregation Layer | Named roles mapped to ABAC attribute sets (e.g., L1_Support_APAC → persona_type=Staff, region=APAC); no direct permission grants (§3.3) | 0% |
-| 16 | Cell-Level Dynamic Data Masking | 6-tier masking (Clear → Tokenized) resolved at runtime per (S,O,C,A); enforced at database, API gateway, and BI tool layers (§3.4) | 0% |
-| 17 | Tokenization & Pseudonymization | Deterministic tokenization, vault-based tokenization for high-value PII, format-preserving encryption for test/dev (§3.5) | 0% |
-| 18 | Immutable Audit & Anomaly Detection | Every PDP decision logged in cryptographically sealed store; weekly access reports; quarterly attestation; anomaly scanning pipeline (§3.6) | 0% |
-| 19 | Segregation of Duties (SoD) Engine | Rules engine preventing conflicting permission combinations (e.g., merge+delete, policy_write+audit_read) within one session (§3.7) | 0% |
-| 20 | Multi-Instance / Multi-Tenant Isolation | Hard isolation (physical/database) for distinct legal entities; soft isolation (RLS/CLS) for shared tenants; cross-instance PDP for federated queries (§3.8) | 0% |
-| 21 | Edge Case Resolution Framework | 10 documented edge cases (EC1–EC10) with resolution rules covering cross-jurisdiction, incident mode, DSR conflicts, etc. (§4.1) | 0% |
-| 22 | Conflict Resolution Principles Engine | 6 governing principles (Default Deny, Least Privilege, Data Sovereignty, Audit Immutability, Consent Override, Human-in-the-Loop) enforced as meta-rules (§4.2) | 0% |
+**Presenter:** OAC Security Architecture
+**Audience:** Customers and senior product owners of a global bank's Customer Data Platform
 
 ---
 
-## Section B — Feature Build Cross-Check Tables
+## Slide 1: OAC Entitlement Platform
 
-### Feature 1 — Persona Taxonomy Management
+**Subtitle:** Unified Access Control for the Customer Data Platform
 
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Persona Taxonomy Management |
-| **Description** | Comprehensive hierarchy of Customer personas (authenticated, anonymous, consent-withdrawn, delegated, DSR requestor), Staff personas (L1/L2/L3 Support, Data Engineer, Marketing Ops, Data Steward, Compliance Officer, Privacy Officer, SysAdmin), and Partner/Third-Party personas (data provider, data consumer, sub-processor, system integrator) |
-| **Definition of Done** | 1. All 5 Customer persona types implemented and distinguishable in access control evaluation |
-| | 2. All 11 Staff persona types implemented with distinct permission profiles |
-| | 3. All 4 Partner/Third-Party persona types implemented with scoped access boundaries |
-| | 4. Persona type stored as a resolvable subject attribute in the PDP attribute pipeline |
-| | 5. Unit tests verifying each persona receives appropriate default permission set |
-| **Build Complete %** | 0% |
+**Layout:** 1 column
 
-### Feature 2 — Federated Identity & JIT Provisioning
+**Key Notes:**
+- A single platform for unified, explainable, governed access control across a global bank's CDP
+- Purpose-built for the CDP — not a general-purpose policy engine
+- Seven independent access dimensions evaluated together, not one after another
 
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Federated Identity & JIT Provisioning |
-| **Description** | Integration with enterprise IdPs via SAML 2.0, OIDC, and SCIM across all markets. Just-in-time provisioning of external partners. Automated attribute pipeline resolving LoB, market, cost centre, and legal entity from upstream HR/ERP/CRM systems |
-| **Definition of Done** | 1. SAML 2.0 federation implemented and tested with at least one enterprise IdP |
-| | 2. OIDC federation implemented and tested |
-| | 3. SCIM provisioning inbound/outbound operational |
-| | 4. JIT provisioning creates partner subject records on first authentication |
-| | 5. Attribute pipeline ingests and resolves 4+ upstream attributes (LoB, market, cost centre, legal entity) |
-| | 6. Integration tests for IdP-initiated and SP-initiated SSO flows |
-| **Build Complete %** | 0% |
+**Content Body:**
 
-### Feature 3 — Dynamic Role Escalation & Break-Glass
+> OAC Entitlement Platform
 
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Dynamic Role Escalation & Break-Glass |
-| **Description** | Approval-based role escalation (e.g., L1→L2 during incidents) with time-boxed duration. Emergency break-glass accounts with vault-released credentials, multi-witness approval, full-record audit, and mandatory post-hoc compliance review |
-| **Definition of Done** | 1. Role escalation workflow with time-bound expiry (configurable TTL) implemented |
-| | 2. Break-glass account registration with credential vaulting implemented |
-| | 3. Multi-witness approval (≥2 distinct approvers) for break-glass activation |
-| | 4. Full audit trail for every escalation and break-glass use |
-| | 5. Mandatory post-incident review workflow triggered on break-glass deactivation |
-| | 6. Escalation cannot bypass cell-level masking or SoD constraints |
-| **Build Complete %** | 0% |
+> A single platform for unified, explainable, governed access control across the bank's Customer Data Platform.
 
-### Feature 4 — Multi-Layer Object Taxonomy
+**Presenter:** OAC Security Architecture
+**Date:** February 2026
 
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Multi-Layer Object Taxonomy |
-| **Description** | 6-layer hierarchical classification: Layer 1 (Infrastructure & Platform), Layer 2 (Dataset & Schema), Layer 3 (Record & Field), Layer 4 (MDM Operations), Layer 5 (Lineage), Layer 6 (Metadata & Policy). Each layer has its own permission model and Object type definitions |
-| **Definition of Done** | 1. All 6 layers defined in the metadata registry with distinct Object types |
-| | 2. Object type determines which Action primitives are applicable |
-| | 3. Hierarchical inheritance model defined (layer N+1 inherits from layer N where applicable) |
-| | 4. API endpoints return Object type metadata for PDP decision evaluation |
-| | 5. Integration test validating an access request across all 6 layers |
-| **Build Complete %** | 0% |
-
-### Feature 5 — Cell-Level Field Addressability
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Cell-Level Field Addressability |
-| **Description** | Every individual data field within a record is addressable as a distinct Object for permission evaluation. Enables scenarios such as "read email but not phone" under different role+context combinations |
-| **Definition of Done** | 1. Field-level Object identifiers resolvable in PDP policy evaluation |
-| | 2. Masking policies can target specific fields independently |
-| | 3. Database-level enforcement (e.g., PostgreSQL RLS + custom masking functions) for JDBC/ODBC access |
-| | 4. API gateway field-level masking (JSON/Protobuf response rewriting) |
-| | 5. BI tool masking plugin for query-time enforcement |
-| **Build Complete %** | 0% |
-
-### Feature 6 — Mandatory Tag-as-Code Enforcement
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Mandatory Tag-as-Code Enforcement |
-| **Description** | Every Object must carry 6 mandatory tags (sensitivity, jurisdiction, market, LoB, custodian_team, retention_class) enforced via the deployment pipeline. Tags drive masking tier, residency rules, market isolation, and custodial accountability |
-| **Definition of Done** | 1. All 6 mandatory tag fields defined and validated in the metadata schema |
-| | 2. CI/CD pipeline rejects deployment of Objects missing any mandatory tag |
-| | 3. Tag values are resolvable at runtime in PDP policy evaluation |
-| | 4. Tag mutation (update/delete) requires privileged action and is audited |
-| | 5. Automated compliance scan verifies all production Objects carry valid tags |
-| **Build Complete %** | 0% |
-
-### Feature 7 — Runtime Context Evaluation Engine
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Runtime Context Evaluation Engine |
-| **Description** | Real-time interrogation of 7 context attributes: time (business/out-of-hours), geolocation (IP/country, device GPS), network zone (VPN/corporate, partner extranet, public internet), device posture (managed/BYOD, patch level), operational mode (Normal/Incident/Emergency/Maintenance), consent state (Given/Withdrawn/Expired), and data residency check |
-| **Definition of Done** | 1. Time-based context resolver (business hours vs. out-of-hours, timezone-aware) implemented |
-| | 2. Geolocation resolver (IP-to-country, GPS coordinate mapping) implemented |
-| | 3. Network zone detection and classification implemented |
-| | 4. Device posture interrogation (MDM integration or agent-based) implemented |
-| | 5. Operational mode state machine (Normal→Incident→Emergency→Maintenance) implemented |
-| | 6. Consent state lookup integrated with CMP (consent management platform) |
-| | 7. All context attributes available as input variables in PDP policy evaluation |
-| **Build Complete %** | 0% |
-
-### Feature 8 — Context-Aware Policy Enforcement
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Context-Aware Policy Enforcement |
-| **Description** | Policy rules that dynamically modify permission outcomes based on context conditions. Examples: L2 accessing EU PII from outside EU → denied; Marketing Ops scheduling at 23:00 → blocked; Customer with withdrawn consent → erasure-only |
-| **Definition of Done** | 1. Reference policies implemented for 4+ cross-context scenarios from §2.3.2 |
-| | 2. Policy evaluation correctly factors context attributes alongside S/O/A |
-| | 3. Context conditions can override an otherwise-permissive (S,O,A) combination |
-| | 4. Audit log records context snapshot at time of decision |
-| | 5. Test suite covers 10+ context permutations for a fixed (S,O,A) triple |
-| **Build Complete %** | 0% |
-
-### Feature 9 — Action Primitive Taxonomy
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Action Primitive Taxonomy |
-| **Description** | Typed action primitives defined per Object type: Customer Profile (read, read_masked, write, merge, unmerge, delete, export, lock, unlock); Survival Rule (view, update, override, rollback); Lineage Node (view_node, view_upstream, view_downstream, export_graph); Access Policy (create, read, update, delete, simulate, deploy); Consent Record (read, update, audit_read) |
-| **Definition of Done** | 1. Complete action primitive catalog defined and enforced for each Object type |
-| | 2. `read` vs. `read_masked` treated as distinct actions with separate permission checks |
-| | 3. Action validation — invalid action for Object type rejected at PEP |
-| | 4. Action primitives extensible — new actions can be added without schema migration |
-| | 5. Policy evaluation correctly denies actions not listed for the Object type |
-| **Build Complete %** | 0% |
-
-### Feature 10 — Granular Action-Level Constraints
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Granular Action-Level Constraints |
-| **Description** | Additional constraints attached to specific actions: Export triggers DLP scan + jurisdiction-specific notification; Merge requires dual-approval (data_custodian + compliance_officer) with 7-day reversibility; Delete (PII) requires DPO counter-signature; Read/Write/Export have separate audit and approval chains |
-| **Definition of Done** | 1. Export action triggers DLP scan before data release |
-| | 2. Merge action requires two distinct approvers (custodian + compliance) |
-| | 3. Merge action provides 7-day reversible window |
-| | 4. Delete action on PII requires DPO approval step in workflow |
-| | 5. Each constrained action produces distinct audit event with constraint metadata |
-| | 6. Integration tests verifying constraint enforcement for each action type |
-| **Build Complete %** | 0% |
-
-### Feature 11 — PDP/PEP Enforcement Architecture
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | PDP/PEP Enforcement Architecture |
-| **Description** | Policy Decision Point (PDP) as stateless, horizontally scalable engine evaluating (S,O,C,A) against stored policies. Policy Enforcement Points (PEP) intercept data-plane operations at API gateway, data access layer, and MDM action interface. In-memory decision cache with TTL (60s max for read, 0 for write/mutation) |
-| **Definition of Done** | 1. Stateless PDP service deployed with horizontal auto-scaling |
-| | 2. PDP evaluates Rego/Cedar policy bundles against S/O/C/A tuple |
-| | 3. PEP interceptor implemented at API gateway (returns Permit/Deny + masking instructions) |
-| | 4. PEP interceptor implemented at data access layer (JDBC/ODBC query rewriting) |
-| | 5. PEP interceptor implemented at MDM action interface |
-| | 6. In-memory PDP decision cache with configurable TTL (≤60s read, 0s write) |
-| | 7. Cache invalidation on context attribute change |
-| | 8. Sub-50ms P99 latency for cached read decisions |
-| **Build Complete %** | 0% |
-
-### Feature 12 — Policy-as-Code Engine
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Policy-as-Code Engine |
-| **Description** | OPA/Rego or AWS Cedar as policy language. Version-controlled policy bundles stored in Git, deployed via CI/CD. Policy namespacing per market, LoB, and jurisdiction with global fallback. Policy pre-simulation against historical access logs before deployment |
-| **Definition of Done** | 1. Rego (or Cedar) policy language chosen and development toolchain established |
-| | 2. Policy bundle versioning in Git with semantic versioning |
-| | 3. CI/CD pipeline builds and tests policy bundles on every commit |
-| | 4. Policy namespacing implemented: `market.LoB.jurisdiction` hierarchy with global fallback |
-| | 5. Bundle deployment is zero-downtime (canary + rollback) |
-| | 6. Policy unit test framework operational (e.g., OPA test coverage ≥90%) |
-| **Build Complete %** | 0% |
-
-### Feature 13 — Policy Pre-Simulation & Canary Deploy
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Policy Pre-Simulation & Canary Deploy |
-| **Description** | Before deployment, new policies are simulated against historical access log samples to detect unintended deny/permit regressions. Deployment proceeds via 1% canary population with automated rollback if anomaly count exceeds threshold |
-| **Definition of Done** | 1. Simulation engine replays historical access logs against new policy bundle |
-| | 2. Diff report generated: Permit→Deny (unexpected denials) and Deny→Permit (permission expansion) |
-| | 3. Configurable anomaly threshold (e.g., >5 unexpected denials → flag) |
-| | 4. Canary deployment targets 1% of subject population first |
-| | 5. Automated rollback on threshold breach, with notification to Policy Oversight Board |
-| | 6. Simulation results included in deployment approval workflow |
-| **Build Complete %** | 0% |
-
-### Feature 14 — ABAC (Attribute-Based Access Control)
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | ABAC (Attribute-Based Access Control) |
-| **Description** | Primary authorization model where policy rules evaluate attributes of Subject (role, team, region, clearance, persona_type), Object (sensitivity, jurisdiction, market, LoB, custodian), Context (time, geo, network, mode, consent), and Action (operation, scope, volume, destination country) |
-| **Definition of Done** | 1. Subject attribute pipeline populates all required S-attributes from IdP + upstream systems |
-| | 2. Object attribute pipeline resolves all O-attributes from metadata registry |
-| | 3. Context attribute pipeline collects C-attributes from runtime interrogation services |
-| | 4. Action attributes inferred from API call parameters and passed to PDP |
-| | 5. Policy evaluation correctly combines all 4 attribute categories as independent variables |
-| | 6. ABAC policies written without hard-coded subject or object identifiers (attribute-based only) |
-| **Build Complete %** | 0% |
-
-### Feature 15 — RBAC Aggregation Layer
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | RBAC Aggregation Layer |
-| **Description** | Roles aggregate coarse permissions into named sets that map into ABAC attributes rather than granting direct permissions. Example: `L1_Support_APAC` → persona_type=Staff, region=APAC, max_action=read_masked. Roles are one attribute among many in ABAC evaluation |
-| **Definition of Done** | 1. Role-to-ABAC-attribute mapping defined for all roles in §3.3 |
-| | 2. Role assignment via IdP groups and SCIM |
-| | 3. No policy rule grants permission based on role alone — role is always evaluated alongside other ABAC attributes |
-| | 4. Role audit report lists mapped ABAC attributes for each role |
-| | 5. Test verifying role inheritance and override semantics |
-| **Build Complete %** | 0% |
-
-### Feature 16 — Cell-Level Dynamic Data Masking
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Cell-Level Dynamic Data Masking |
-| **Description** | 6-tier masking (T0 Clear, T1 Partial, T2 Truncated, T3 Redacted, T4 Nullified, T5 Tokenized). Masking tier determined at runtime by evaluating (S,O,C,A) against masking policies. Enforced at database level (PostgreSQL RLS + custom functions), API gateway (response rewriting), and BI tool (query-time plugin) |
-| **Definition of Done** | 1. All 6 masking tiers (T0–T5) implemented and visually verified |
-| | 2. Masking policy resolution engine returns tier per field based on (S,O,C,A) |
-| | 3. Database-level masking implemented for JDBC/ODBC access paths |
-| | 4. API gateway masking implemented (JSON/Protobuf response rewriting) |
-| | 5. BI tool masking plugin integrated with at least one BI tool (Tableau/PowerBI/Looker) |
-| | 6. Masking policies are part of policy-as-code bundles and versioned |
-| | 7. Test suite verifies correct masking tier for 10+ (S,O,C,A) combinations |
-| **Build Complete %** | 0% |
-
-### Feature 17 — Tokenization & Pseudonymization
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Tokenization & Pseudonymization |
-| **Description** | Three modes: (1) Deterministic tokenization — SHA-256(email + market_salt) for cross-boundary joins without raw value exposure; (2) Vault-based tokenization — for PAN, SSN, biometric data, raw value never leaves vault; (3) Format-preserving encryption (FPE) — for test/dev environments with dual-custodian key access |
-| **Definition of Done** | 1. Deterministic tokenization service operational (consistent tokens per input + salt) |
-| | 2. Vault-based tokenization service with detokenization access controlled by PDP |
-| | 3. FPE implementation for test/dev data masking |
-| | 4. FPE key access requires dual-custodian approval workflow |
-| | 5. Tokenization policies defined per field/sensitivity level in policy-as-code |
-| | 6. Audit trail for every tokenization/detokenization operation |
-| **Build Complete %** | 0% |
-
-### Feature 18 — Immutable Audit & Anomaly Detection
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Immutable Audit & Anomaly Detection |
-| **Description** | Every PDP decision logged: (S,O,C,A,result,timestamp,trace_id,policy_revision,justification). Logs written to cryptographically sealed append-only store. Weekly automated entitlement reports per market×LoB. Quarterly attestation with JIT evidence. Anomaly detection pipeline scanning for out-of-profile PDP decisions |
-| **Definition of Done** | 1. Every PDP decision produces a complete audit record with all 9 fields |
-| | 2. Audit store implements append-only with cryptographic immutability (e.g., hash chain, write-once-read-many storage) |
-| | 3. Weekly entitlement report generation automated for each market×LoB |
-| | 4. Quarterly attestation campaign with evidence collection automated |
-| | 5. Anomaly detection pipeline deployed (e.g., sudden Deny spike, unexpected Permit pattern) |
-| | 6. Anomaly alerts routed to Privacy/Compliance team with context |
-| | 7. Even system administrators cannot delete or alter audit records |
-| **Build Complete %** | 0% |
-
-### Feature 19 — Segregation of Duties (SoD) Engine
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Segregation of Duties (SoD) Engine |
-| **Description** | Rules engine preventing conflicting permission combinations within a single subject session. 4+ SoD rules: merge+delete disallowed together; policy_write+audit_read disallowed; approve_break_glass+use_break_glass requires distinct approvers; grant_entitlement to self auto-revoked and flagged |
-| **Definition of Done** | 1. SoD rules configurable in policy-as-code (not hard-coded) |
-| | 2. Session-level SoD check: disallow conflicting action pair within same session |
-| | 3. merge + delete SoD rule enforced across all Object types |
-| | 4. policy_write + audit_read SoD rule enforced |
-| | 5. Self-grant detection and auto-revocation implemented |
-| | 6. Multi-witness requirement enforced for break-glass SoD |
-| | 7. SoD violation produces distinct audit event and blocks the action |
-| **Build Complete %** | 0% |
-
-### Feature 20 — Multi-Instance / Multi-Tenant Isolation
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Multi-Instance / Multi-Tenant Isolation |
-| **Description** | Hard isolation (physical/database level) for distinct legal entities. Soft isolation (row-level + column-level access control) for markets sharing a tenant. Cross-instance federated query engine with mandatory PDP injection. Instance routing based on Object jurisdiction tag |
-| **Definition of Done** | 1. Hard isolation: distinct database instances per legal entity configuration |
-| | 2. Soft isolation: row-level security + column-level permissions for shared-tenancy markets |
-| | 3. Cross-instance PDP intercepts any query crossing instance boundaries |
-| | 4. Cross-instance `union` blocked unless data federation agreement is registered |
-| | 5. Instance routing resolves Object jurisdiction tag to correct physical instance |
-| | 6. Data-sharing agreement terms encoded as policy rules in cross-instance PDP |
-| **Build Complete %** | 0% |
-
-### Feature 21 — Edge Case Resolution Framework
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Edge Case Resolution Framework |
-| **Description** | 10 documented edge cases (EC1–EC10) covering cross-jurisdictional global custodian access, L2 incident + biometric, DSR portability with third-party data, LoB custodial merge conflicts, partner bulk cross-jurisdiction feeds, erasure vs. lineage conflict, PHI marketing restriction, anonymous visitor enrichment, policy misconfiguration auto-rollback, and anonymised dataset re-identification risk. Each has specific resolution rules |
-| **Definition of Done** | 1. EC1 (Global Custodian cross-jurisdiction) — Justified Elevation workflow with B2B DPA addendum |
-| | 2. EC2 (L2 Support + biometric + incident) — dynamic masking up-tier to T4 for non-Custodian roles |
-| | 3. EC3 (DSR Art. 20 with third-party data) — bounded export with partner-data exclusion wrapper |
-| | 4. EC4 (LoB merge conflict) — custodial escalation framework with 48h SLA |
-| | 5. EC5 (Partner bulk cross-jurisdiction feed) — jurisdictional split-feed implementation |
-| | 6. EC6 (erasure vs. lineage) — tombstone pattern: hash retained, PII erased |
-| | 7. EC7 (Marketing + PHI segment) — segment policy guard with restricted_attributes catalogue |
-| | 8. EC8 (anonymous enrichment) — consent gate blocking enrichment without CMP consent |
-| | 9. EC9 (policy misconfiguration) — canary + auto-rollback on anomaly threshold |
-| | 10. EC10 (anonymised dataset re-identification risk) — anonymisation certification gate (k-anonymity >5, l-diversity >3) |
-| | 11. Integration test suite for each edge case scenario |
-| **Build Complete %** | 0% |
-
-### Feature 22 — Conflict Resolution Principles Engine
-
-| Field | Description |
-|-------|------------|
-| **Feature Name** | Conflict Resolution Principles Engine |
-| **Description** | 6 governing principles enforced as meta-rules that override all other policies: (P1) Default Deny — no access without affirmative allow rule; (P2) Least Privilege — quarterly review of all role/attribute assignments; (P3) Data Sovereignty Primacy — jurisdictional residency overrides unless B2B DPA registered; (P4) Audit Immutability — no action can erase audit logs; (P5) Consent Rules Override All — withdrawn consent blocks all non-erasure processing; (P6) Human-in-the-Loop — irreversible/destructive actions require multi-person approval |
-| **Definition of Done** | 1. P1 — Default Deny: any request not matching an allow rule is denied; verified by integration test |
-| | 2. P2 — Least Privilege: automated quarterly entitlement review report generated |
-| | 3. P3 — Data Sovereignty: jurisdictional override blocked unless B2B DPA + transfer mechanism registered |
-| | 4. P4 — Audit Immutability: verified that even SysAdmin cannot delete audit records |
-| | 5. P5 — Consent Override: pre-condition rule injected into all policies blocking non-erasure actions when consent=Withdrawn |
-| | 6. P6 — Human-in-the-Loop: destructive actions (delete_all, export_bulk, grant_admin) require ≥2 approvers |
-| | 7. Principles are enforced as meta-rules that cannot be bypassed by lower-level policy changes |
-| | 8. Integration tests verify each principle takes precedence over conflicting allow rules |
-| **Build Complete %** | 0% |
+**Key Takeaway:**
+> One platform. Seven access dimensions. Every decision explained, governed, and auditable.
 
 ---
 
-> **Usage Instructions:**  
-> 1. Update **Maturity %** in Section A based on overall capability readiness per feature.  
-> 2. Update **Build Complete %** for each DoD criterion in Section B based on actual implementation status.  
-> 3. Section B percentages may be averaged to derive the Section A maturity percentage, or Section A can be an independent expert assessment.  
-> 4. DoD criteria are extracted directly from the blueprint's implementation requirements and edge case treatments.
+## Slide 2: The Authorization Crisis in CDP
+
+**Subtitle:** Every bank team builds its own authorization — inconsistently, slowly, and with audit blind spots
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Fragmented authorization is the root cause of both compliance risk and business friction
+- Regulatory fines are the visible risk; the hidden cost is friction on every new business initiative
+- Three symptoms: inconsistency, slow change, and blind audits
+
+**Content Body:**
+
+### 🔸 Fragmented
+50+ microservices with embedded per-service authorization logic and inconsistent semantics.
+
+### 🐢 Slow
+3-month cycles to add a role, change a market boundary, or onboard a new channel.
+
+### 🕶️ Blind
+Manual evidence assembly for GDPR/CCPA audits — months of effort, error-prone.
+
+---
+
+**The result: Customer data access is inconsistent, untraceable, and non-compliant.**
+
+**Key Takeaway:**
+> Fragmented authorization costs more than fines — it slows every new business initiative and leaves compliance to manual, error-prone effort.
+
+---
+
+## Slide 3: What OAC Delivers
+
+**Subtitle:** One platform that externalizes and unifies authorization across the entire CDP
+
+**Layout:** 2 columns
+
+**Key Notes:**
+- Define once, enforce everywhere
+- Seven orthogonal boundaries evaluated simultaneously
+- Decisions in under 10 milliseconds
+- Complete audit trail with tamper evidence
+
+**Content Body:**
+
+### Column 1: Four Capabilities
+
+| Capability | What It Means |
+|---|---|
+| **Define once, enforce everywhere** | One rule set protects all 50+ microservices |
+| **7 orthogonal boundaries** | Tenant, geography, market, LOB, channel, purpose, regulatory regime |
+| **Sub-10ms decision latency** | Fast enough for every customer-facing interaction |
+| **Complete audit trail** | Tamper-evident, immutable, one-click evidence |
+
+### Column 2: Business Value
+
+- **New market launch:** policy change in hours, not months *(ref S2)*
+- **GDPR audit:** one-click attestation bundle, not weeks of evidence gathering
+- **Data breach response:** platform-wide lockdown in 2 seconds
+
+**Key Takeaway:**
+> OAC turns authorization from a cost centre into a business enabler — speed to market without compliance risk.
+
+---
+
+## Slide 4: Who Benefits from This Platform
+
+**Subtitle:** Five business stakeholders, each with distinct needs served by the same platform
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- The platform is built around the people who own business outcomes, not the engineers
+- Show three personas fully; mention the remaining two
+- Each persona sees the platform in terms of their own day-to-day
+
+**Content Body:**
+
+### Priya — CDP Product Owner
+**Their day:** Owning CDP roadmap and compliance posture.
+**What OAC gives them:** New LOB/brand/market go-live in hours, not months. One-click compliance evidence.
+
+### Raj — Relationship Manager Lead (Commercial)
+**Their day:** Leading 50 RMs across 5 commercial markets.
+**What OAC gives them:** Portfolio access enforced at decision time. Zero cross-portfolio leakage.
+
+### Lin — Regional Operations Director (Retail)
+**Their day:** Managing retail operations across EU/UK.
+**What OAC gives them:** Multi-market, multi-geography scoping without wildcard over-grant.
+
+**Also on this slide:**
+
+| Persona | Their Day | What OAC Gives Them |
+|---|---|---|
+| Priya — Chief Data Protection Officer | Owning GDPR/CCPA compliance | One-click attestation bundle, tamper-evident decision logs |
+| David — Policy Operations Lead | Managing 500+ policies across 15 brands | Bulk operations, domain refactoring, certification automation |
+
+**Key Takeaway:**
+> One platform, five distinct stakeholder outcomes — compliance, portfolio safety, operational reach, audit confidence, and policy management at scale.
+
+---
+
+## Slide 5: How Access Decisions Are Made
+
+**Subtitle:** A simple yes or no — with a full audit trail behind it
+
+**Layout:** 1 column
+
+**Key Notes:**
+- The platform is deliberately simple from the outside: request, check, decide, record
+- Complexity is hidden — teams see one consistent interface
+- Every decision is recorded, so every question can be answered later
+
+**Content Body:**
+
+```
+A person or system requests access
+        ↓
+The request is checked against the defined rules
+        ↓
+The full context is reviewed (brand, region, market, product, purpose)
+        ↓
+Access allowed or denied
+        ↓
+The decision is recorded for audit
+```
+
+**Business example (Commercial RM):**
+
+> Raj's RMs can only access the clients assigned to them. When an RM requests a client's details, the platform asks: *"Is this client assigned to this RM?"* If yes, access is granted. If a different RM tries, access is refused.
+
+**Key Takeaway:**
+> What a customer team sees is a simple yes or no — with a full audit trail behind it.
+
+---
+
+## Slide 6: Seven Orthogonal Boundaries
+
+**Subtitle:** Access is evaluated across 7 independent dimensions simultaneously — no single dimension alone grants access
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Seven dimensions are evaluated together on every request
+- A single dimension never unlocks data by itself
+- Example: a user can have the right market but the wrong purpose — denied
+
+**Content Body:**
+
+| Boundary | CDP Example |
+|---|---|
+| **Tenant** | Brand isolation for multi-brand bank |
+| **Geography** | EU data stays in EU |
+| **Market** | B2C vs. B2B vs. Private separation |
+| **Line of Business** | Retail vs. Commercial vs. Cards |
+| **Channel** | Staff vs. Customer vs. System |
+| **Purpose** | Marketing ≠ Fraud Detection ≠ Support |
+| **Regulatory Regime** | GDPR vs. CCPA rules on the same profile |
+
+**Scenario anchor (S24 — GDPR vs CCPA):**
+
+> GDPR subject profile (EU) → requires `marketing-consent: GRANTED`
+> CCPA subject profile (California) → checks `DNS: false`, no consent check
+> Same principal, different profiles, different rules.
+
+**Business example (Regional Operations):**
+
+> Lin needs her retail operations teams in the EU and UK to see retail and cards customers. Her team does NOT need access to insurance or wealth management customers, or customers in other regions. One set of rules sets exactly that scope — and the platform refuses anything outside it.
+
+**Key Takeaway:**
+> Access is granted only when every relevant dimension is satisfied — no single dimension, alone, unlocks data.
+
+---
+
+## Slide 7: Consent and Privacy by Design
+
+**Subtitle:** Privacy controls are evaluated IN the decision path — not as an afterthought
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Four privacy controls run inside every decision, not bolted on afterwards
+- Purpose limitation and consent operate per-purpose
+- Suppression overrides everything — it cannot be bypassed by consent or policy
+
+**Content Body:**
+
+### 🎯 Purpose Limitation
+Data accessed for marketing CANNOT be used for credit scoring. *(ref S7, S13)*
+
+### ✅ Consent Enforcement
+Per-purpose consent (marketing ≠ analytics ≠ ad-targeting) validated per-access. *(ref S23)*
+
+### 🔒 Data Minimisation
+Return only fields necessary for the declared purpose — PAN masked, CVV never returned. *(ref S13)*
+
+### 🚫 Suppression Override
+DNC, Do-Not-Sell (CCPA), litigation hold, deceased — override all consent. *(ref S17, S25)*
+
+**Business example (Marketing Opt-Out):**
+
+> A retail customer withdraws marketing consent. Within one second, every marketing team across every product line loses access to that customer's data. Fraud detection and regulatory reporting continue, because those have separate legal grounds.
+
+**Key Takeaway:**
+> Customer privacy controls work across the whole bank — not just within one system.
+
+---
+
+## Slide 8: Governance and Change Control
+
+**Subtitle:** No rule goes live unchecked — approval, certification, and full traceability
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Maker-checker: the person who writes the rule cannot approve it
+- Certification cadence: 90 days for critical controls, 180 for high-impact, yearly for the rest
+- Every change is traceable and reversible
+
+**Content Body:**
+
+### 1️⃣ Nothing goes live without approval
+The person who writes the rule cannot be the person who approves it.
+
+### 2️⃣ Rules are re-certified on a regular cycle
+90 days for critical controls, 180 for high-impact, yearly for the rest.
+
+### 3️⃣ Every change is fully traceable
+Who changed what, when, and why, with the option to undo safely.
+
+**Business example (Policy Operations):**
+
+> David manages all access rules: when 47 rules need to be updated after a new regulation, he updates them in one operation with a preview of what will change. No more manually editing rule-by-rule.
+
+**Key Takeaway:**
+> Governance is built into the platform — every rule is approved, certified, and traceable, so compliance evidence is always ready.
+
+---
+
+## Slide 9: Customer Access by Business Context
+
+**Subtitle:** Access follows real business relationships — across markets and product lines, not beyond them
+
+**Layout:** 2 columns
+
+**Key Notes:**
+- The same person can have different access in different business contexts
+- Context is not just "who" — it is "who in which relationship to the customer"
+- The platform checks the actual business connection, not just a role label
+
+**Content Body:**
+
+### Panel A — Retail Context ✅
+
+An analyst in the retail team requests customer profile data.
+
+The platform checks: *"Is this analyst connected to this customer in the retail context?"*
+
+**Yes → Access allowed** 🟢
+
+### Panel B — Wealth Context ❌
+
+The same analyst requests a private banking customer profile.
+
+The platform checks: *"Is this analyst connected to this customer in the wealth context?"*
+
+**No → Access denied** 🔴
+
+**Key Takeaway:**
+> Access follows real business relationships — across markets and product lines, not beyond them.
+
+---
+
+## Slide 10: Multi-Brand Bank, Strictly Separated
+
+**Subtitle:** Cross-brand access is always deliberate, always verified, always recorded
+
+**Layout:** 1 column
+
+**Key Notes:**
+- Brand membership is explicit — no implied access across brands
+- Access follows stated membership, verified at decision time
+- Every cross-brand access is recorded
+
+**Content Body:**
+
+Three brand blocks — Retail EU, Commercial UK, Cards Germany.
+
+> A compliance officer is a member of the **retail-EU** and **commercial-UK** brands. Access is allowed for both. ✅
+
+> The same officer requests access to **cards-Germany** data. Access is refused — they are not a member of that brand. ❌
+
+```
+┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
+│  Retail EU       │  │  Commercial UK   │  │  Cards Germany   │
+│  ✅ Member       │  │  ✅ Member       │  │  ❌ Not member   │
+└──────────────────┘  └──────────────────┘  └──────────────────┘
+```
+
+**Key Takeaway:**
+> Cross-brand access is always deliberate, always verified, and always recorded. No shortcuts.
+
+---
+
+## Slide 11: Customer Segments, Protected at Every Step
+
+**Subtitle:** Segmentation is a governed business tool, not a free-for-all
+
+**Layout:** 2 columns
+
+**Key Notes:**
+- Every segment action has an owner and a protection
+- Small groups are protected by design — totals only until the privacy threshold is met
+- Deletion requires a second approver
+
+**Content Body:**
+
+| Business Action | Protection |
+|---|---|
+| Create a segment | Only approved teams can create |
+| View segment definition | Only the owning team |
+| View segment members | Individual customers hidden until the group is large enough — totals only for small groups |
+| Edit a segment | Only the team that owns it |
+| Export a segment | The platform checks the destination and the required data protections |
+| Delete a segment | Requires both owner approval and a second approver |
+
+**Business example:**
+
+> A campaign team requests customer lists for a group of 12 customers. The platform returns only a summary — no individual rows — until the group exceeds the privacy threshold.
+
+**Key Takeaway:**
+> Segmentation is a governed business tool, not a free-for-all.
+
+---
+
+## Slide 12: Controlled Data Sharing and Export
+
+**Subtitle:** Data leaves the bank only when it is safe and lawful to do so
+
+**Layout:** 2 columns
+
+**Key Notes:**
+- Exports are checked before data leaves — destination, protections, and legal basis
+- Expired agreements block exports automatically
+- Protections like masking or hashing are applied before data leaves
+
+**Content Body:**
+
+```
+Request to export
+        ↓
+The platform checks the destination
+        ↓
+Access allowed with protections OR access denied
+```
+
+| Check | What It Means |
+|---|---|
+| Is the destination approved? | Some destinations are simply not allowed |
+| What protections are needed? | Protections such as masking or hashing are applied before data leaves |
+| Is the legal arrangement current? | If the agreement for sending data to that destination has expired, the export is blocked |
+
+**Business example:**
+
+> A campaign manager exports a segment to a social platform. The legal agreement is current and the required protections are applied — export proceeds. Another destination has an expired agreement — export blocked automatically.
+
+**Key Takeaway:**
+> Data leaves the bank only when it is safe and lawful to do so.
+
+---
+
+## Slide 13: Customer Rights, Automated
+
+**Subtitle:** Data subject requests move from manual, multi-week processes to automated, verifiable workflows
+
+**Layout:** 2 columns
+
+**Key Notes:**
+- Customers are verified as themselves before their own data is released
+- Deletion is tracked across every system, with lawful exceptions noted
+- Deadlines are built into the workflow
+
+**Content Body:**
+
+### Customer requests their own data
+
+- The platform confirms the person is the customer
+- The request is logged with a 30-day deadline
+- The customer receives their full data — no field masking, since it is their own
+
+### Customer requests deletion
+
+- The platform records every system that must erase the data
+- Each system confirms the deletion within 72 hours
+- Where the law requires keeping records (e.g., tax records), the platform notes the exception and blocks deletion of that part
+
+**Key Takeaway:**
+> Data subject requests move from manual, multi-week processes to automated, verifiable workflows.
+
+---
+
+## Slide 14: Customer Self-Service Portal
+
+**Subtitle:** Customers exercise their own rights directly — no call centre, no forms
+
+**Layout:** 1 column
+
+**Key Notes:**
+- The customer is in control of their own consent choices
+- Withdrawals take effect immediately — no staff involvement
+- Each consent type is independent
+
+**Content Body:**
+
+```
+View my consent
+        ↓
+Withdraw my consent
+        ↓
+Submit a data request
+        ↓
+Opt out of data sharing
+        ↓
+Opt out of profiling
+```
+
+**Business example:**
+
+> A customer withdraws marketing consent in the portal. The next marketing campaign sees the withdrawal immediately — no staff involvement. The customer's analytics consent remains valid, because it is a separate choice.
+
+**Key Takeaway:**
+> Customers exercise their own rights directly — no call centre, no forms.
+
+---
+
+## Slide 15: Policy Administration at Scale
+
+**Subtitle:** Manage 500+ policies across 15 brands with operational efficiency
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Bulk operations make policy changes atomic and safe
+- Domain refactoring previews impact before the change
+- Tagging and search give instant answers
+- Compliance packs are generated in one click
+
+**Content Body:**
+
+### Bulk Operations
+Activate / deprecate / re-tag 50 policies in one atomic action.
+
+### Domain Refactoring
+Split `retail` → `retail-b2c` + `retail-b2b` with impact preview.
+
+### Tagging and Search
+"Show all GDPR policies affecting tenant X" — instant.
+
+### Compliance Reporting
+One-click attestation bundle with SHA-256 tamper evidence.
+
+**David's day:**
+
+> Bulk re-tag 47 policies with GDPR. Run a refactor plan when a market splits. Generate the quarterly compliance pack in one click.
+
+**Key Takeaway:**
+> Policy administration at scale — one person can govern 500+ policies across 15 brands without losing control.
+
+---
+
+## Slide 16: Emergency Response and Resilience
+
+**Subtitle:** Platform-wide lockdown in 2 seconds during a security incident
+
+**Layout:** 2 columns
+
+**Key Notes:**
+- Lockdown requires maker-checker activation — no single person
+- Lockdown suspends ALLOW policies but keeps DENY and suppression active
+- Break-glass for incident responders is time-bounded and fully audited
+
+**Content Body:**
+
+```
+Incident
+        ↓
+Lockdown Activation (maker-checker)
+        ↓
+ALLOW policies suspended except emergency allowlist
+        ↓
+DENY + suppression remain active
+        ↓
+Break-glass for incident responders
+        ↓
+Lockdown lifted with full audit trail
+```
+
+| Bottom Metric | Target |
+|---|---|
+| Lockdown activation | < 2 seconds |
+| Consent / suppression / membership propagation | Sub-second |
+| Platform uptime | 99.95% |
+
+**Product owner takeaway:**
+
+> "In a data breach, the platform can be placed in lockdown in under 2 seconds — protecting all customer data across every brand and LOB while the incident is contained."
+
+**Key Takeaway:**
+> In a crisis, the platform protects every customer, every brand, and every LOB in under 2 seconds.
+
+---
+
+## Slide 17: Policy Safe Deployment
+
+**Subtitle:** Preview policy impact before enforcement — no surprises in production
+
+**Layout:** 2 columns
+
+**Key Notes:**
+- Shadow mode observes real traffic without enforcing
+- Canary deployment starts at 10% traffic with auto-rollback
+- No "deploy and pray"
+
+**Content Body:**
+
+### Shadow Mode
+
+```
+DRAFT policy evaluated against live traffic (no enforcement)
+        ↓
+Shadow dashboard (24h observation)
+        ↓
+DENY rate normal?
+        ↓
+Promote to ACTIVE
+```
+
+### Canary Deployment
+
+```
+New Policy Set
+        ↓
+10% traffic
+        ↓
+Auto-rollback if DENY rate spikes >50%
+        ↓
+Full promotion
+```
+
+> 🛡️ **"No 'deploy and pray' — every policy change is validated before enforcement."**
+
+**Key Takeaway:**
+> Every policy change is validated before enforcement — shadow preview and canary deployment make production surprises a thing of the past.
+
+---
+
+## Slide 18: Observability and Audit
+
+**Subtitle:** Every decision is explained, every change is traceable
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Three lenses: policy effectiveness, coverage, and certification health
+- Decisions are tamper-evident with a SHA-256 hash chain
+- Change history is immutable; compliance evidence is one click away
+
+**Content Body:**
+
+### Policy Effectiveness
+- ALLOW / DENY rates
+- Top DENY sources
+
+### Coverage Analysis
+- Uncovered resource types
+- Uncovered purposes and tenants
+
+### Certification Health
+- % within window by tenant and regime
+
+---
+
+> 🔐 **Decisions are tamper-evident with SHA-256 hash chain. Change history is immutable. Compliance evidence is one click away.**
+
+**Key Takeaway:**
+> Every decision is explained, every change is traceable — audit confidence without the audit effort.
+
+---
+
+## Slide 19: Implementation Roadmap
+
+**Subtitle:** Delivered in priority phases aligned to CDP compliance milestones
+
+**Layout:** 1 column
+
+**Key Notes:**
+- P0 delivers the core compliance controls immediately
+- Later phases add governance, automation, and operational tooling
+- Every phase maps to a compliance milestone
+
+**Content Body:**
+
+```
+P0 (Immediate)
+    Consent registry · purpose limitation · data minimisation ·
+    suppression lists · multi-value scoping · composable domains
+
+P1 (Sprint 13–17)
+    Regulatory regime · export restriction · aggregation ·
+    children's data · automated decision gates · erasure ·
+    inheritance · composability · shadow evaluation · lockdown · bulk ops
+
+P2 (Sprint 18–19)
+    Version history · notifications · compliance attestation ·
+    conflict resolution · canary deployment · multi-resource ·
+    linting · tagging
+
+P3 (Sprint 16–20)
+    Domain refactoring · usage dashboard · scheduling ·
+    delegated authoring · quotas
+```
+
+**Key Takeaway:**
+> Aligned to the implementation plan — every phase maps to a compliance milestone.
+
+---
+
+## Slide 20: What This Means for the Bank
+
+**Subtitle:** Summarized in business outcomes, not technical features
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Five outcomes across compliance, speed, efficiency, risk, and trust
+- Each outcome is measurable and auditable
+- This is the close — connect each outcome back to the personas
+
+**Content Body:**
+
+### 1. GDPR/CCPA Compliance
+7 boundary dimensions enforced at decision time, not audit time.
+
+### 2. Speed to Market
+New brand / market / purpose — policy change in hours, not months *(S2)*.
+
+### 3. Operational Efficiency
+Bulk operations, domain refactoring, self-service portal.
+
+### 4. Risk Reduction
+Shadow preview, canary deployment, platform lockdown, immutable audit.
+
+### 5. Customer Trust
+Consent enforcement, data minimisation, purpose limitation — visible and verifiable.
+
+**Key Takeaway:**
+> One platform delivers compliance, speed, efficiency, risk reduction, and trust — business outcomes, not features.
+
+---
+
+## Slide 21: Next Steps
+
+**Subtitle:** Clear call to action
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Action 1: engage LOB stakeholders
+- Action 2: select 3 pilot use cases from the 26 banking scenarios
+- Action 3: stand up the policy governance working group
+
+**Content Body:**
+
+### 1️⃣ Deep-Dive
+Schedule a deep-dive with the LOB stakeholders (CDP Product, Operations, Compliance, RM Leads).
+
+### 2️⃣ Pilot Use Cases
+Identify 3 pilot use cases for P0 phased delivery (from the 26 banking scenarios).
+
+### 3️⃣ Governance Working Group
+Establish policy governance working group (Security + CDP Product + Legal + Compliance).
+
+**Key Takeaway:**
+> Three concrete next steps — deep-dive, pilot selection, and governance — to move from proposal to delivery.
+
+---
+
+## Slide 22: Summary by Persona
+
+**Subtitle:** What each business stakeholder walks away with
+
+**Layout:** 3 columns
+
+**Key Notes:**
+- Close the loop on the five personas
+- Each takeaway is a value statement, not a feature list
+- End with the product owner's own outcome
+
+**Content Body:**
+
+### Priya — CDP Product Owner
+> "New brand or market launch: policy change in hours, not months. Audit-ready evidence in one click."
+
+### Raj — RM Lead
+> "My RMs can only access their own clients — enforced at decision time, proven to compliance."
+
+### Lin — Regional Ops Director
+> "One policy covers EU + UK retail ops. No wildcards, no cross-geography leaks."
+
+| Persona | Takeaway |
+|---|---|
+| Priya — Chief Data Protection Officer | "GDPR audit: one click. Tamper-evident. Auditor-accepted. Consent enforced per-purpose across all LOBs." |
+| David — Policy Ops Lead | "500 policies. Bulk ops. Domain refactoring. Immutable history. Certification on autopilot." |
+
+**Key Takeaway:**
+> Every stakeholder leaves with a clear, measurable outcome — speed, safety, reach, trust, and control.
+
+---
+
+## Appendix A1 — Detailed Policy Example: Purpose Boundary (E14)
+
+**Layout:** 1 column
+
+**Content Body:**
+
+A customer profile resource declares its permitted purpose as `marketing-campaign`. A principal requesting the same profile for `fraud-detection` is denied because the request purpose is not within the resource's permitted purposes.
+
+**Policy:**
+```json
+{
+  "name": "POL.CDP.PROFILE.READ.ALLOW.MARKETING.v1",
+  "effect": "ALLOW",
+  "state": "ACTIVE",
+  "action": "read",
+  "resourceType": "customer-profile",
+  "purpose": "marketing-campaign",
+  "tenant": "acme"
+}
+```
+
+**Resource metadata:**
+```json
+{
+  "resourceId": "prof-1001",
+  "resourceType": "customer-profile",
+  "permittedPurposes": ["marketing-campaign", "customer-support"]
+}
+```
+
+**Request (allow):** purpose = `marketing-campaign`
+
+| Decision | Code | Firing Rule |
+|---|---|---|
+| ALLOW | `DECISION_POLICY_ALLOW` | Rule 11 — `AllowRule` |
+
+**Request (deny):** purpose = `fraud-detection`
+
+| Decision | Code | Firing Rule |
+|---|---|---|
+| DENY | `DECISION_BOUNDARY_DENY` | Rule 5 — `BoundaryViolationRule` |
+
+**Key Takeaway:**
+> Purpose limitation is enforced in the decision path — the same profile is accessible for marketing, denied for fraud detection.
+
+---
+
+## Appendix A2 — Detailed Consent Example: Multi-Type Consent (E16)
+
+**Layout:** 1 column
+
+**Content Body:**
+
+A customer withdrew marketing consent but retained analytics consent. Each consent type is evaluated independently.
+
+**ConsentRegistry document:**
+```json
+{
+  "subjectId": "sub-456",
+  "consentVersion": 47,
+  "consentAttributes": {
+    "marketing-consent": { "status": "WITHDRAWN", "withdrawnAt": "2026-02-01T10:00:00Z" },
+    "analytics-consent": { "status": "GRANTED", "grantedAt": "2026-01-15T09:00:00Z" }
+  }
+}
+```
+
+**Marketing policy** requires `marketing-consent` → **DENY** `DECISION_CONSENT_WITHDRAWN` *(Rule 8 — `SubjectConsentRule`)*.
+
+**Analytics policy** requires `analytics-consent` → **ALLOW** `DECISION_POLICY_ALLOW` *(Rule 8 passes → Rule 11 — `AllowRule`)*.
+
+| Consent Type | Status | Decision |
+|---|---|---|
+| `marketing-consent` | WITHDRAWN | 🔴 DENY (`DECISION_CONSENT_WITHDRAWN`) |
+| `analytics-consent` | GRANTED | 🟢 ALLOW (`DECISION_POLICY_ALLOW`) |
+
+**Key Takeaway:**
+> Consent is per-purpose and evaluated per-access — withdrawing one consent type never affects another.
+
+---
+
+## Appendix A3 — Detailed Suppression Example: DNC (E17)
+
+**Layout:** 1 column
+
+**Content Body:**
+
+A customer has an active Do-Not-Contact suppression flag. Even though marketing consent is granted and a policy allows the read, suppression fires first and cannot be overridden.
+
+**Policy (would otherwise allow):**
+```json
+{
+  "name": "POL.CDP.PROFILE.MARKETING.ALLOW.v1",
+  "effect": "ALLOW",
+  "state": "ACTIVE",
+  "action": "read",
+  "resourceType": "customer-profile",
+  "purpose": "marketing-campaign"
+}
+```
+
+**Suppression state on resource:**
+```json
+{
+  "suppressionFlags": {
+    "DNC": { "active": true, "source": "call-centre-opt-out", "effectiveFrom": "2026-01-20T00:00:00Z" }
+  }
+}
+```
+
+| Decision | Code | Firing Rule |
+|---|---|---|
+| DENY | `DECISION_SUPPRESSED` | Rule 2 — `SuppressionRule` |
+
+**Key Takeaway:**
+> Suppression overrides everything — consent, policy, and boundary checks. A customer's opt-out can never be bypassed.
+
+---
+
+## Appendix A4 — Rule Chain Overview
+
+**Layout:** 1 column
+
+**Content Body:**
+
+Simplified 13-rule decision chain. The first matching rule determines the outcome; every DENY returns a decision code for audit.
+
+| Priority | Rule | Decision Code on DENY |
+|---|---|---|
+| 1 | Explicit Deny | `DECISION_EXPLICIT_DENY` |
+| 2 | Suppression | `DECISION_SUPPRESSED` |
+| 2.5 | Domain Membership | `DECISION_DOMAIN_NOT_IN_SCOPE` |
+| 3 | Cross-Boundary Justification | `DECISION_CROSS_BOUNDARY_NO_JUSTIFICATION` |
+| 4 | Missing Boundary Context | `DECISION_MISSING_BOUNDARY_CONTEXT` |
+| 5 | Boundary Violation | `DECISION_BOUNDARY_DENY` |
+| 6 | Dependency Outage | `DECISION_DEPENDENCY_UNAVAILABLE` |
+| 7 | Attribute Condition | `SPEL_CONDITION_FAILED` / `SPEL_EVALUATION_ERROR` |
+| 8 | Subject Consent | `DECISION_CONSENT_REQUIRED` / `DECISION_CONSENT_WITHDRAWN` / `DECISION_CONSENT_EXPIRED` |
+| 9 | Consistency Token | `CONSISTENCY_VIOLATION` |
+| 10 | Access Relationship | `DECISION_REBAC_NO_RELATIONSHIP` |
+| 11 | Allow | `DECISION_CAVEAT_FAILED` |
+| 12 | Default Deny | `DECISION_DEFAULT_DENY` |
+
+**Decision colour convention:** 🟢 ALLOW (green #c8e6c9) · 🔴 DENY (red #ffcdd2) · 🔵 Neutral (blue #e3f2fd)
+
+**Key Takeaway:**
+> The rule chain is deterministic and fixed — security guardrails (suppression, boundaries, consent) always fire before convenience rules (allow).
+
+---
+
+## Appendix A5 — Banking Scenario Reference Table
+
+**Layout:** 1 column
+
+**Content Body:**
+
+Full 26-scenario catalogue across all lines of business. Each scenario maps to the OAC policy feature that enforces it. The 8 scenarios highlighted in the main deck are marked with ★.
+
+| Ref | Scenario | LOB | Business Access Rule |
+|---|---|---|---|
+| ★ S1 | Ops team single-market access | Retail | Team can only access customers whose relationship is in the same market as the team |
+| ★ S2 | Regional ops multi-market | Retail | Team can access customers in their assigned markets and regions only |
+| S3 | Branch-based access | Retail | Tellers can only access customers assigned to their branch, during branch hours |
+| S4 | Customer self-service | Retail | Customers can view and manage their own data and consent |
+| ★ S5 | RM direct portfolio | Commercial | RMs can only access clients assigned to them |
+| S6 | RM team hierarchy | Commercial | Team leads can access clients of their team members |
+| S7 | Credit analyst purpose constraint | Commercial | Credit analysts access financial data only for credit assessment, not marketing |
+| S8 | Corporate delegation | Commercial | Companies can appoint time-limited delegates with explicit permissions |
+| ★ S9 | Private bank RM exclusive portfolio | Private Banking | Private bank RMs and their teams access only their managed clients |
+| S10 | Cross-border wealth advisory | Private Banking | Cross-border client access requires the client's explicit consent and a valid licence |
+| S11 | HNW portfolio masking | Private Banking | Ops staff see portfolio positions but never total net worth or full asset detail |
+| S12 | Profiling objection | Private Banking | Automated investment recommendations pause while the objection is reviewed manually |
+| ★ S13 | Card ops PCI-DSS restriction | Cards | Card operations see card data for fraud only; card numbers always masked |
+| S14 | Payment M-of-N approval | Payments | Large payments require 2-or-more approvers; no one can approve their own |
+| S15 | Sanctions screening | Payments | Sanctioned destinations are blocked everywhere, no exceptions |
+| S16 | Insurance product scoping | Insurance | Agents only see policies for products they are licensed to sell |
+| ★ S17 | Insurance litigation hold | Insurance | Court-ordered legal hold blocks all access except the legal review team |
+| S18 | Underwriting automated gate | Insurance | Large policies require a human underwriter before approval |
+| ★ S19 | Group compliance cross-LOB | Enterprise | Group auditors can read across all LOBs, always recorded, never modified |
+| S20 | Enterprise analytics aggregation | Enterprise | Analytics return only aggregated results; individual customers hidden below the threshold |
+| S21 | Regional CEO full access | Enterprise | Role-based regional access across all LOBs, always logged for governance review |
+| S22 | Emergency break-glass | Enterprise | Time-limited emergency access during incidents, auto-expiring, post-review required |
+| ★ S23 | Marketing opt-out cascade | Enterprise | Withdrawing marketing consent stops all marketing across all LOBs within 1 second |
+| ★ S24 | GDPR vs CCPA regime | Enterprise | EU and California customers are treated under their own legal regimes |
+| S25 | Deceased customer suppression | Enterprise | Deceased customer records are blocked from marketing and analytics; estate teams retain access |
+| S26 | Trading desk geography fencing | Treasury | Regional desks access only their regional instruments; cross-region requires authorisation |
+
+**Usage:** The full catalogue supports Q&A and internal LOB discussions. The main deck surfaces the 8 starred scenarios as request walkthroughs.
+
+---
+
+## Design Guidelines Applied
+
+| Element | Guidance |
+|---|---|
+| Template | Clean corporate template with OAC brand colours |
+| Diagrams | Simplified slide visuals — reduced text, step flows, and panels |
+| Tables | Banking scenario reference (S1–S26) in Appendix A5 |
+| Tone | Business outcome language — no "SpEL", "ReBAC", "MongoDB $graphLookup" in main slides |
+| Duration | 40 minutes core presentation + 20 minutes Q&A |
+| Color scheme | Green (#c8e6c9) for ALLOW, red (#ffcdd2) for DENY, blue (#e3f2fd) for neutral |
+
+## Related Documents
+
+- [POLICY_ARCHITECTURE.md](../POLICY_ARCHITECTURE.md) — Canonical policy architecture reference (v1.5)
+- [POLICY_EXAMPLES.md](../POLICY_EXAMPLES.md) — Policy examples with BDD test references (v2.1)
+- [PRD.md](../PRD.md) — Product requirements
+- [entitlement-proposal.md](entitlement-proposal.md) — Existing presentation material
+- [executive-entitlement-deck-outline.md](executive-entitlement-deck-outline.md) — Source slide-by-slide outline
 ```
