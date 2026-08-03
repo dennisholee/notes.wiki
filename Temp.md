@@ -1,4 +1,3 @@
-
 # OAC Entitlement Platform — Executive Deck
 
 ## 22-Slide Executive Presentation for the Customer Data Platform
@@ -160,12 +159,17 @@ Access allowed or denied
 The decision is recorded for audit
 ```
 
-**Business example (Commercial RM):**
+**Raj's Story — No More Manual Checking** *(Scenarios S1, S5)*
 
-> Raj's RMs can only access the clients assigned to them. When an RM requests a client's details, the platform asks: *"Is this client assigned to this RM?"* If yes, access is granted. If a different RM tries, access is refused.
+> Raj runs a team of 50 RMs across 5 commercial markets. Every RM must only see clients assigned to them personally — and never a client outside their assigned market. Today, that relies on managers checking manually.
+>
+> **With OAC**, when an RM requests a client's details, the platform asks itself: *"Is this client assigned to this RM?"* and *"Is this client in this RM's market?"*
+>
+> 🟢 Assigned client, correct market → **Access allowed**
+> 🔴 Different RM, wrong market → **Access refused** — every attempt recorded
 
 **Key Takeaway:**
-> What a customer team sees is a simple yes or no — with a full audit trail behind it.
+> What a customer team sees is a simple yes or no — with a full audit trail behind it. Raj's portfolio boundary is enforced at decision time, not by manual supervision.
 
 ---
 
@@ -192,18 +196,25 @@ The decision is recorded for audit
 | **Purpose** | Marketing ≠ Fraud Detection ≠ Support |
 | **Regulatory Regime** | GDPR vs. CCPA rules on the same profile |
 
+**Lin's Story — One Policy, Two Regions, Five Markets** *(Scenario S2)*
+
+> Lin runs retail operations across the EU and UK. Her teams need to see retail and cards customers in both regions — but NOT insurance, NOT wealth management, and NOT customers anywhere else.
+>
+> **With OAC**, one set of rules sets exactly that scope: retail + cards, EU + UK. The platform evaluates all seven dimensions on every request.
+>
+> 🟢 Retail customer, UK, retail ops team → **Access allowed**
+> 🔴 Wealth customer, same region, same team → **Access refused** — market and LOB dimensions do not match
+>
+> No wildcard over-grant. No "one rule for most, manual exception for the rest."
+
 **Scenario anchor (S24 — GDPR vs CCPA):**
 
 > GDPR subject profile (EU) → requires `marketing-consent: GRANTED`
 > CCPA subject profile (California) → checks `DNS: false`, no consent check
 > Same principal, different profiles, different rules.
 
-**Business example (Regional Operations):**
-
-> Lin needs her retail operations teams in the EU and UK to see retail and cards customers. Her team does NOT need access to insurance or wealth management customers, or customers in other regions. One set of rules sets exactly that scope — and the platform refuses anything outside it.
-
 **Key Takeaway:**
-> Access is granted only when every relevant dimension is satisfied — no single dimension, alone, unlocks data.
+> Access is granted only when every relevant dimension is satisfied — no single dimension, alone, unlocks data. Lin's one policy covers her region with zero cross-geography or cross-LOB leakage.
 
 ---
 
@@ -220,24 +231,24 @@ The decision is recorded for audit
 
 **Content Body:**
 
-### 🎯 Purpose Limitation
-Data accessed for marketing CANNOT be used for credit scoring. *(ref S7, S13)*
+### 🎯 Purpose Limitation — *"Fraud is not marketing"* *(Scenario S13)*
+Card operations sees card data for **fraud investigation only**. The same person requesting card data for a marketing campaign is refused — the purpose dimension does not match. *(S7: credit analysts access financials for credit assessment only.)*
 
-### ✅ Consent Enforcement
-Per-purpose consent (marketing ≠ analytics ≠ ad-targeting) validated per-access. *(ref S23)*
+### ✅ Consent Enforcement — *"I withdrew marketing consent"* *(Scenario S23)*
+A retail customer withdraws marketing consent. **Within one second**, every marketing team across every product line loses access. Fraud detection and regulatory reporting continue — separate legal grounds. Analytics consent remains valid — a separate choice.
 
-### 🔒 Data Minimisation
-Return only fields necessary for the declared purpose — PAN masked, CVV never returned. *(ref S13)*
+### 🔒 Data Minimisation — *"Give me what I need, nothing more"* *(Scenario S13)*
+A fraud investigator sees the PAN **masked**; the CVV is **never returned**. Only fields necessary for the declared purpose leave the platform. *(S11: ops staff see portfolio positions but never total net worth.)*
 
-### 🚫 Suppression Override
-DNC, Do-Not-Sell (CCPA), litigation hold, deceased — override all consent. *(ref S17, S25)*
+### 🚫 Suppression Override — *"The court said no one"* *(Scenario S17)*
+A court orders a litigation hold. **No one** except the legal review team can access that customer's data — not with consent, not with a manager's override. DNC, Do-Not-Sell, and deceased records work the same way. *(S25: deceased records blocked from marketing and analytics; estate teams retain access.)*
 
-**Business example (Marketing Opt-Out):**
+**What this means for customers:**
 
-> A retail customer withdraws marketing consent. Within one second, every marketing team across every product line loses access to that customer's data. Fraud detection and regulatory reporting continue, because those have separate legal grounds.
+> Priya (CDPO): "Every privacy control — purpose, consent, minimisation, suppression — is enforced inside the decision itself. Customers see their rights work across the whole bank, not system by system."
 
 **Key Takeaway:**
-> Customer privacy controls work across the whole bank — not just within one system.
+> Customer privacy controls work across the whole bank — not just within one system. Each story is a real regulatory requirement, enforced at decision time.
 
 ---
 
@@ -285,24 +296,28 @@ Who changed what, when, and why, with the option to undo safely.
 
 **Content Body:**
 
-### Panel A — Retail Context ✅
+### Panel A — Retail Context 🟢 *(Scenario S1 flavour)*
 
-An analyst in the retail team requests customer profile data.
+An analyst in the **retail** team requests customer profile data.
 
 The platform checks: *"Is this analyst connected to this customer in the retail context?"*
 
 **Yes → Access allowed** 🟢
 
-### Panel B — Wealth Context ❌
+### Panel B — Wealth Context 🔴 *(Scenario S9)*
 
-The same analyst requests a private banking customer profile.
+The **same analyst** requests a **private banking** customer profile.
 
 The platform checks: *"Is this analyst connected to this customer in the wealth context?"*
 
 **No → Access denied** 🔴
 
+**Raj's Private Bank Counterpart**
+
+> A private bank RM manages a portfolio of 40 high-net-worth clients. They see their own managed clients — never another RM's book. Their team lead sees the team's combined book, nothing beyond. This is Scenario S9: access follows the actual management relationship, not a job title.
+
 **Key Takeaway:**
-> Access follows real business relationships — across markets and product lines, not beyond them.
+> Access follows real business relationships — across markets and product lines, not beyond them. The same person can have different access in different contexts.
 
 ---
 
@@ -321,9 +336,13 @@ The platform checks: *"Is this analyst connected to this customer in the wealth 
 
 Three brand blocks — Retail EU, Commercial UK, Cards Germany.
 
-> A compliance officer is a member of the **retail-EU** and **commercial-UK** brands. Access is allowed for both. ✅
+**David's Story — Group Compliance Review, Cross-LOB** *(Scenario S19)*
 
-> The same officer requests access to **cards-Germany** data. Access is refused — they are not a member of that brand. ❌
+> David's group compliance team must read across all LOBs for regulatory reviews — Retail, Commercial, Cards, Insurance. But that power must be **read-only, fully recorded, and never modifiable**.
+>
+> **With OAC**, an auditor is a member of the **retail-EU** and **commercial-UK** brands — access allowed for both. ✅
+>
+> The same auditor requests **cards-Germany** data — **access refused**, they are not a member of that brand. ❌ A cross-LOB request outside stated membership is always deliberate, always verified, always recorded.
 
 ```
 ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
@@ -333,7 +352,7 @@ Three brand blocks — Retail EU, Commercial UK, Cards Germany.
 ```
 
 **Key Takeaway:**
-> Cross-brand access is always deliberate, always verified, and always recorded. No shortcuts.
+> Cross-brand access is always deliberate, always verified, and always recorded. Auditors read across LOBs — but only where membership exists, and every access is in the audit trail.
 
 ---
 
@@ -908,38 +927,38 @@ Simplified 13-rule decision chain. The first matching rule determines the outcom
 
 **Content Body:**
 
-Full 26-scenario catalogue across all lines of business. Each scenario maps to the OAC policy feature that enforces it. The 8 scenarios highlighted in the main deck are marked with ★.
+Full 26-scenario catalogue across all lines of business. Each scenario maps to the OAC policy feature that enforces it. The ★ marks the 8 persona walkthroughs (S1, S2, S5, S9, S13, S17, S19, S23) plus the S24 GDPR vs CCPA anchor on Slide 6, with the slide reference in the `Walkthrough` column. Supplementary cross-references (S7, S11, S25) appear unstarred on Slide 7.
 
-| Ref | Scenario | LOB | Business Access Rule |
-|---|---|---|---|
-| ★ S1 | Ops team single-market access | Retail | Team can only access customers whose relationship is in the same market as the team |
-| ★ S2 | Regional ops multi-market | Retail | Team can access customers in their assigned markets and regions only |
-| S3 | Branch-based access | Retail | Tellers can only access customers assigned to their branch, during branch hours |
-| S4 | Customer self-service | Retail | Customers can view and manage their own data and consent |
-| ★ S5 | RM direct portfolio | Commercial | RMs can only access clients assigned to them |
-| S6 | RM team hierarchy | Commercial | Team leads can access clients of their team members |
-| S7 | Credit analyst purpose constraint | Commercial | Credit analysts access financial data only for credit assessment, not marketing |
-| S8 | Corporate delegation | Commercial | Companies can appoint time-limited delegates with explicit permissions |
-| ★ S9 | Private bank RM exclusive portfolio | Private Banking | Private bank RMs and their teams access only their managed clients |
-| S10 | Cross-border wealth advisory | Private Banking | Cross-border client access requires the client's explicit consent and a valid licence |
-| S11 | HNW portfolio masking | Private Banking | Ops staff see portfolio positions but never total net worth or full asset detail |
-| S12 | Profiling objection | Private Banking | Automated investment recommendations pause while the objection is reviewed manually |
-| ★ S13 | Card ops PCI-DSS restriction | Cards | Card operations see card data for fraud only; card numbers always masked |
-| S14 | Payment M-of-N approval | Payments | Large payments require 2-or-more approvers; no one can approve their own |
-| S15 | Sanctions screening | Payments | Sanctioned destinations are blocked everywhere, no exceptions |
-| S16 | Insurance product scoping | Insurance | Agents only see policies for products they are licensed to sell |
-| ★ S17 | Insurance litigation hold | Insurance | Court-ordered legal hold blocks all access except the legal review team |
-| S18 | Underwriting automated gate | Insurance | Large policies require a human underwriter before approval |
-| ★ S19 | Group compliance cross-LOB | Enterprise | Group auditors can read across all LOBs, always recorded, never modified |
-| S20 | Enterprise analytics aggregation | Enterprise | Analytics return only aggregated results; individual customers hidden below the threshold |
-| S21 | Regional CEO full access | Enterprise | Role-based regional access across all LOBs, always logged for governance review |
-| S22 | Emergency break-glass | Enterprise | Time-limited emergency access during incidents, auto-expiring, post-review required |
-| ★ S23 | Marketing opt-out cascade | Enterprise | Withdrawing marketing consent stops all marketing across all LOBs within 1 second |
-| ★ S24 | GDPR vs CCPA regime | Enterprise | EU and California customers are treated under their own legal regimes |
-| S25 | Deceased customer suppression | Enterprise | Deceased customer records are blocked from marketing and analytics; estate teams retain access |
-| S26 | Trading desk geography fencing | Treasury | Regional desks access only their regional instruments; cross-region requires authorisation |
+| Ref | Scenario | LOB | Business Access Rule | Walkthrough |
+|---|---|---|---|---|
+| ★ S1 | Ops team single-market access | Retail | Team can only access customers whose relationship is in the same market as the team | Slide 5, Slide 9 |
+| ★ S2 | Regional ops multi-market | Retail | Team can access customers in their assigned markets and regions only | Slide 3, Slide 6 |
+| S3 | Branch-based access | Retail | Tellers can only access customers assigned to their branch, during branch hours | — |
+| S4 | Customer self-service | Retail | Customers can view and manage their own data and consent | — |
+| ★ S5 | RM direct portfolio | Commercial | RMs can only access clients assigned to them | Slide 5 |
+| S6 | RM team hierarchy | Commercial | Team leads can access clients of their team members | — |
+| S7 | Credit analyst purpose constraint | Commercial | Credit analysts access financial data only for credit assessment, not marketing | Slide 7 (purpose) |
+| S8 | Corporate delegation | Commercial | Companies can appoint time-limited delegates with explicit permissions | — |
+| ★ S9 | Private bank RM exclusive portfolio | Private Banking | Private bank RMs and their teams access only their managed clients | Slide 9 |
+| S10 | Cross-border wealth advisory | Private Banking | Cross-border client access requires the client's explicit consent and a valid licence | — |
+| S11 | HNW portfolio masking | Private Banking | Ops staff see portfolio positions but never total net worth or full asset detail | Slide 7 (minimisation) |
+| S12 | Profiling objection | Private Banking | Automated investment recommendations pause while the objection is reviewed manually | — |
+| ★ S13 | Card ops PCI-DSS restriction | Cards | Card operations see card data for fraud only; card numbers always masked | Slide 7 (purpose + minimisation) |
+| S14 | Payment M-of-N approval | Payments | Large payments require 2-or-more approvers; no one can approve their own | — |
+| S15 | Sanctions screening | Payments | Sanctioned destinations are blocked everywhere, no exceptions | — |
+| S16 | Insurance product scoping | Insurance | Agents only see policies for products they are licensed to sell | — |
+| ★ S17 | Insurance litigation hold | Insurance | Court-ordered legal hold blocks all access except the legal review team | Slide 7 (suppression) |
+| S18 | Underwriting automated gate | Insurance | Large policies require a human underwriter before approval | — |
+| ★ S19 | Group compliance cross-LOB | Enterprise | Group auditors can read across all LOBs, always recorded, never modified | Slide 10 |
+| S20 | Enterprise analytics aggregation | Enterprise | Analytics return only aggregated results; individual customers hidden below the threshold | — |
+| S21 | Regional CEO full access | Enterprise | Role-based regional access across all LOBs, always logged for governance review | — |
+| S22 | Emergency break-glass | Enterprise | Time-limited emergency access during incidents, auto-expiring, post-review required | — |
+| ★ S23 | Marketing opt-out cascade | Enterprise | Withdrawing marketing consent stops all marketing across all LOBs within 1 second | Slide 7 (consent) |
+| ★ S24 | GDPR vs CCPA regime | Enterprise | EU and California customers are treated under their own legal regimes | Slide 6 |
+| S25 | Deceased customer suppression | Enterprise | Deceased customer records are blocked from marketing and analytics; estate teams retain access | Slide 7 (suppression) |
+| S26 | Trading desk geography fencing | Treasury | Regional desks access only their regional instruments; cross-region requires authorisation | — |
 
-**Usage:** The full catalogue supports Q&A and internal LOB discussions. The main deck surfaces the 8 starred scenarios as request walkthroughs.
+**Usage:** The full catalogue supports Q&A and internal LOB discussions. The main deck surfaces the 9 starred scenarios as persona-led walkthroughs — the `Walkthrough` column shows exactly which slide tells each story.
 
 ---
 
