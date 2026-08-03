@@ -52,7 +52,7 @@
 3-month cycles to add a role, change a market boundary, or onboard a new channel.
 
 ### 🕶️ Blind
-Manual evidence assembly for GDPR/CCPA audits — months of effort, error-prone.
+Manual evidence assembly for GDPR/UAE PDPL audits — months of effort, error-prone.
 
 ---
 
@@ -128,7 +128,7 @@ Manual evidence assembly for GDPR/CCPA audits — months of effort, error-prone.
 
 | Persona | Their Day | What OAC Gives Them |
 |---|---|---|
-| Klara — Chief Data Protection Officer | Owning GDPR/CCPA compliance | One-click attestation bundle, tamper-evident decision logs |
+| Klara — Chief Data Protection Officer | Owning GDPR/UAE PDPL compliance | One-click attestation bundle, tamper-evident decision logs |
 | Elena — Group Compliance Officer | Running cross-LOB regulatory reviews | Read-only cross-LOB access, always recorded, never modifiable |
 | David — Policy Operations Lead | Managing 500+ policies across 15 brands | Bulk operations, domain refactoring, certification automation |
 
@@ -197,7 +197,7 @@ The decision is recorded for audit
 | **Line of Business** | Retail vs. Commercial vs. Cards |
 | **Channel** | Staff vs. Customer vs. System |
 | **Purpose** | Marketing ≠ Fraud Detection ≠ Support |
-| **Regulatory Regime** | GDPR vs. CCPA rules on the same profile |
+| **Regulatory Regime** | GDPR vs. UAE PDPL rules on the same profile |
 
 **Lin's Story — One Policy, Two Regions, Five Markets** *(Scenario S2)*
 
@@ -210,10 +210,10 @@ The decision is recorded for audit
 >
 > No wildcard over-grant. No "one rule for most, manual exception for the rest."
 
-**Scenario anchor (S24 — GDPR vs CCPA):**
+**Scenario anchor (S24 — GDPR vs UAE PDPL):**
 
 > GDPR subject profile (EU) → requires `marketing-consent: GRANTED`
-> CCPA subject profile (California) → checks `DNS: false`, no consent check
+> UAE PDPL subject profile (UAE) → different obligations apply under its own regime
 > Same principal, different profiles, different rules.
 
 **Key Takeaway:**
@@ -695,7 +695,7 @@ P3 (Sprint 16–20)
 
 **Content Body:**
 
-### 1. GDPR/CCPA Compliance
+### 1. GDPR/UAE PDPL Compliance
 7 boundary dimensions enforced at decision time, not audit time.
 
 ### 2. Speed to Market
@@ -931,7 +931,7 @@ Simplified 13-rule decision chain. The first matching rule determines the outcom
 
 **Content Body:**
 
-Full 26-scenario catalogue across all lines of business. Each scenario maps to the OAC policy feature that enforces it. The ★ marks the 8 persona walkthroughs (S1, S2, S5, S9, S13, S17, S19, S23) plus the S24 GDPR vs CCPA anchor on Slide 6, with the slide reference in the `Walkthrough` column. Supplementary cross-references (S7, S11, S25) appear unstarred on Slide 7.
+Full 26-scenario catalogue across all lines of business. Each scenario maps to the OAC policy feature that enforces it. The ★ marks the 8 persona walkthroughs (S1, S2, S5, S9, S13, S17, S19, S23) plus the S24 GDPR vs UAE PDPL anchor on Slide 6, with the slide reference in the `Walkthrough` column. Supplementary cross-references (S7, S11, S25) appear unstarred on Slide 7.
 
 | Ref | Scenario | LOB | Business Access Rule | Walkthrough |
 |---|---|---|---|---|
@@ -958,7 +958,7 @@ Full 26-scenario catalogue across all lines of business. Each scenario maps to t
 | S21 | Regional CEO full access | Enterprise | Role-based regional access across all LOBs, always logged for governance review | — |
 | S22 | Emergency break-glass | Enterprise | Time-limited emergency access during incidents, auto-expiring, post-review required | — |
 | ★ S23 | Marketing opt-out cascade | Enterprise | Withdrawing marketing consent stops all marketing across all LOBs within 1 second | Slide 7 (consent) |
-| ★ S24 | GDPR vs CCPA regime | Enterprise | EU and California customers are treated under their own legal regimes | Slide 6 |
+| ★ S24 | GDPR vs UAE PDPL regime | Enterprise | EU and UAE customers are treated under their own legal regimes | Slide 6 |
 | S25 | Deceased customer suppression | Enterprise | Deceased customer records are blocked from marketing and analytics; estate teams retain access | Slide 7 (suppression) |
 | S26 | Trading desk geography fencing | Treasury | Regional desks access only their regional instruments; cross-region requires authorisation | — |
 
