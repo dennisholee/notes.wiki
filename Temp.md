@@ -1,1 +1,1 @@
-Yes, I influenced core engineering decisions across the broader organization by shaping the technical architecture and shared services within CDMS. I created detailed design documentation outlining architectural options and trade-offs, hosted stakeholder walkthroughs with architects, data modelers, engineers, delivery leads, and product owners to secure alignment, and successfully resolved foundational platform issues spanning shared service designs, core frameworks, and orchestration services.
+test
