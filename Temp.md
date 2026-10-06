@@ -1,146 +1,62 @@
 ```
-# PoC 1 — Write-Skew Isolation: snapshot vs. serializable
+# ADR-001: Replace Per-Region MongoDB with Geo-Partitioned Distributed SQL
 
-> **Status:** Draft for review · **Owner:** Platform Architecture
-> **Source PoC.** `48_WriteSkewIsolation` — article, `docs/DESIGN.md`, `docs/reports/write-skew-evidence-2026-09-26.md`, ADR-001…006.
-> **Context.** `00-baseline/` (the as-is CDM platform) and `05-validation/concurrency-test-spec.md` (the spec this PoC fulfils).
+## Problem statement
+MongoDB replica sets are deployed per region, so no transaction can span UK and HK. Cross-region consistency across the system services is therefore built in the application as Saga / TCC / outbox compensation, and the three-layer split multiplies the round trips. Composite CDM operations are both slow and complex.
 
-## 1. Goals
+## Background
+Core domains (Party, Relationship, Contact Point) are mastered in the UK; Product Holding is mastered in the HK market. A single onboarding touches both, so the application has to coordinate them. This PoC replaces the transactional core with a geo-partitioned distributed SQL database and collapses experience / process / system into one modular monolith, validated by an end-to-end suite: `A1`, `A2`, `B1`-`B4`, `R1`, `M`, `J`, `MIG`, `RM`.
 
-Prove two propositions with running code:
+## Constraints
+- Data residency: UK data stays in the UK, HK data in HK.
+- No application compensation: no `/try`, `/confirm`, `/cancel` endpoints and no outbox table.
+- Strict serializable isolation for every operation.
+- Self-hostable engine; no single-cloud lock-in.
 
-- **Write skew is a real, unmitigated risk** on the current MongoDB (snapshot) platform: two concurrent transactions that read a common predicate and write **disjoint** rows both commit and silently break a count/absence invariant.
-- **The deciding factor is the isolation level, not the topology**: the same application code cannot produce the anomaly on a serializable engine, and sharding MongoDB would not change the outcome.
+## Assumptions
+- The transactional core can be modelled relationally.
+- MongoDB is retained only for genuinely document-shaped, non-transactional concerns.
+- A third region, if needed for region survival, would hold replicas but no customer data.
 
-## 2. Objectives and outcome
+## Options
 
-| # | Objective (hypothesis) | Outcome |
-| --- | --- | --- |
-| O1 | Concurrent transactions that read the same predicate and write disjoint rows both commit under snapshot isolation. | ✅ Proven — final `authorized` = **0**, no error raised. |
-| O2 | The same code aborts on serializable (CockroachDB) — `SQLSTATE 40001`. | ✅ Proven — final `authorized` = **1**. |
-| O3 | The gap can be closed in application code on snapshot (**hot-row counter**) or absorbed on serializable (**retry loop**). | ✅ Both mitigations hold the invariant. |
-| O4 | The outcome depends on the **isolation level, not the topology** (ADR-006). | ✅ Proven by construction — single-node engines suffice. |
+**Storage and application shape**
 
-**Outcome.** Write skew is **real and silent** under snapshot isolation and **prevented** by serializable isolation with no application coordination. Both MongoDB clients received a success response; the only trace of the breach was the final count.
-
-| Engine | Isolation | Concurrent resignations | Final `authorized` | Verdict |
+| | Distributed SQL + modular monolith | Distributed SQL, three layers retained | MongoDB per region + formalised Saga/TCC | Two independent clusters + async sync |
 | --- | --- | --- | --- | --- |
-| MongoDB | snapshot | 2 / 2 committed, no error | **0** | ❌ Write skew — invariant silently broken |
-| MongoDB + hot-row counter | snapshot + mitigation | 1 / 2 committed, `WriteConflict` (112) | **1** | ✅ Prevented, at the cost of a hot row |
-| CockroachDB | strict serializable | 1 / 2 committed, other aborted `SQLSTATE 40001` | **1** | ✅ Prevented, no application coordination |
-| CockroachDB + retry | serializable + retry | 1 committed, 1 aborted then refused on retry | **1** | ✅ Prevented, transient error absorbed |
+| Summary | One geo-partitioned database; one deployable of domain modules | One geo-partitioned database; experience / process / system kept | Keep the document stores; make the compensation logic a first-class component | Separate single-region clusters reconciled in the application |
+| Description | Rows are homed per region with `REGIONAL BY ROW`; the engine commits cross-region transactions via Raft. Experience / process / system collapse into one Modulith deployable. | Same storage change, but composite operations still traverse three layers and remain separately deployed. | Adds a durable compensation engine, idempotency keys and reconciliation to every cross-region operation. | Each region runs its own cluster; cross-region consistency is an application concern. |
+| Pros | Native distributed ACID; one in-process transaction per composite operation; residency by policy; compensation code disappears. | Storage problem solved while deployment topology stays unchanged. | No database migration. | Full regional autonomy; smallest blast radius per region. |
+| Cons | Requires a schemaless-to-schema migration and new operational capability. | Keeps three hops and the orchestrating process layer. | The complexity the work exists to remove is now permanent. | Cross-region atomicity is unavailable, so compensation stays. |
+| Score (out of 5) | 5 | 3 | 2 | 2 |
+| Remarks | Chosen. Proven by `A1`, `B1`, `B2`, `B4`; no compensation endpoints by `M`. | Half the benefit for the same migration cost. | Rejected: treats the symptom, not the cause. | Rejected: contradicts the residency-by-policy approach. |
 
-## 3. Key functionalities, high-level implementation details and outcome
+**Engine shortlist**
 
-### 3.1 Key functionality — the invariant a database cannot enforce
+| | CockroachDB | YugabyteDB | TiDB | Cloud Spanner |
+| --- | --- | --- | --- | --- |
+| Summary | Distributed SQL, PostgreSQL wire protocol | Distributed SQL, PostgreSQL and Cassandra APIs | Distributed SQL, MySQL compatible | Fully managed distributed SQL |
+| Description | Raft per range, strict `SERIALIZABLE` by default, native `REGIONAL BY ROW` placement and per-region zone partitions. | YSQL over a Raft-replicated document layer; geo-partitioning through tablespaces and placement policies. | TiKV plus a stateless SQL layer; placement rules in SQL. | TrueTime-backed external consistency; regions as a deployment concept. |
+| Pros | Strictest default isolation; most mature multi-region syntax; self-hostable. | Same guarantees; alternative SQL surface. | Familiar MySQL dialect; strong ecosystem. | Least operational burden. |
+| Cons | Operational learning curve; some features are enterprise-only. | Smaller community; weaker geo-partitioning ergonomics. | Default isolation is snapshot / `REPEATABLE READ` and permits write skew. | GCP-only; conflicts with portability. |
+| Score (out of 5) | 5 | 4 | 3 | 3 |
+| Remarks | Chosen as the reference implementation for the PoC. | Fallback if CockroachDB licensing or operations prove unsuitable. | Rejected for ledger-style invariants. | Rejected on lock-in. |
 
-The rule under test is a governance rule: **a party must always keep ≥1 authorized signatory.** Two signatories resign at the same instant. It is a **count/absence constraint** — a property of the *set* of rows, not of any single row — so it cannot be expressed as a unique index, foreign key, or `CHECK`. The database has nothing to enforce; correctness depends entirely on the isolation level the engine provides.
-
-```java
-public final class SignatoryGuard {
-    public static final int MIN_AUTHORIZED = 1;
-
-    public static boolean revoke(Tx tx, String partyId, String signatoryId) {
-        if (tx.countAuthorized(partyId) <= MIN_AUTHORIZED) {
-            return false;   // refuse: would leave the party with no authorized signatory
-        }
-        tx.setAuthorized(partyId, signatoryId, false);
-        return true;
-    }
-}
-```
-
-**Write skew** is the anomaly: each transaction reads the same predicate (`countAuthorized → 2`), writes a **different** row, and both commit. Snapshot isolation detects only *write-write* conflicts, so disjoint writes pass through; a serializable engine tracks *read-write* dependencies and detects the cycle.
-
-### 3.2 High-level implementation
-
-Same rule, same port, same harness, two engines — the only difference is the default isolation level.
+## Architecture view
 
 ```text
-core/                SignatoryGuard (the rule) · SignatoryStore (the port) · Tx (the surface)
-adapter-mongo/       MongoSignatoryStore   — snapshot (engine default, never overridden)
-adapter-cockroach/   JdbcSignatoryStore    — strict SERIALIZABLE (engine default, never lowered)
-e2e/                 Cucumber scenarios + the latch harness + the evidence report
-docker/              docker-compose files + schema init
+Before                                     After
+--------                                   -----
+experience ---\                            edge tier (thin)
+process -------> system APIs ---+          |
+                                |          +-- modular monolith (8 modules)
+  mongo/uk      mongo/hk        |              party, relationship, contact_point   -> uk
+  (separate replica sets)       |              product_holding                        -> hk
+  no cross-replica-set txn      |              customer_360 (projection)
+  => Saga / TCC / outbox        |          |
+                                |          +-- geo-partitioned distributed SQL
+                                |              one strict-serializable transaction
+                                |              across both regions
 ```
-
-Three design decisions make the result trustworthy:
-
-1. **The invariant lives in an engine-agnostic `core`.** `SignatoryGuard.revoke` is byte-identical on both engines, so any difference is attributable to the adapter — and therefore to the isolation level.
-2. **Raw drivers keep the isolation level visible.** MongoDB sync driver and plain JDBC; no ORM, and the code never calls `setTransactionIsolation`. `setAutoCommit(false)` stays at CockroachDB's `SERIALIZABLE` default.
-3. **A latch forces the one interleaving that exhibits the anomaly.** A `CountDownLatch(2)` barrier makes both transactions read *then* write, removing scheduler randomness.
-
-```java
-// MongoSignatoryStore — snapshot; countAuthorized reads the pre-write snapshot
-public <T> T inTransaction(Function<Tx, T> action) {
-    try (ClientSession session = client.startSession()) {
-        session.startTransaction();
-        try { T r = action.apply(new MongoTx(session, signatory(), counter()));
-              session.commitTransaction(); return r; }
-        catch (RuntimeException e) { session.abortTransaction(); throw e; }
-    }
-}
-
-// JdbcSignatoryStore — strict SERIALIZABLE (the CockroachDB default, never lowered)
-try (Connection connection = DriverManager.getConnection(url)) {
-    connection.setAutoCommit(false);   // stays at SERIALIZABLE
-    try { T r = action.apply(new JdbcTx(connection)); connection.commit(); return r; }
-    catch (Exception e) { rollback(connection); throw ...; }
-}
-```
-
-Two mitigations close or absorb the gap — they are **not interchangeable**:
-
-- **Hot-row counter (engineer the conflict).** If snapshot isolation is the only option, every mutation first writes a shared `party_counter` row, manufacturing a write-write conflict the engine *can* detect. *Cost:* a hot row serialises every resignation for a party. *Risk:* it is a discipline — one path that omits `touch` reopens the hole with no runtime signal.
-- **Retry loop (absorb the error).** On a serializable engine the work is *absorption*: catch `SQLSTATE 40001`, re-read, re-attempt. The retry reads `1` and the guard refuses — deterministically (`isSerializationFailure`).
-
-### 3.3 Outcome
-
-Representative traces (the interleaving shape is fixed by the latch; which thread loses varies, the end state does not):
-
-```text
-# MongoDB — the failure is SILENT: two success responses, invariant broken
-tx-alice | READ  party=P1 -> 2 authorized
-tx-bob   | READ  party=P1 -> 2 authorized
-tx-alice | WRITE signatory=alice authorized=false
-tx-bob   | WRITE signatory=bob   authorized=false   <-- different documents: no conflict
-tx-alice | COMMIT revoked=true
-tx-bob   | COMMIT revoked=true
-harness  | VERIFY party=P1 authorized=0 (minimum required=1)
-```
-
-```text
-# CockroachDB — the failure is LOUD: one abort, invariant held
-tx-alice | WRITE signatory=alice authorized=false
-tx-bob   | ABORT SQLSTATE 40001 (RETRY_SERIALIZABLE)
-harness  | VERIFY party=P1 authorized=1 (minimum required=1)
-```
-
-Reproducibility: the verdict table was byte-identical across runs. What is asserted — end states, commit counts, error codes — is exactly what is stable; which thread loses is not.
-
-## 4. Decision implications
-
-- Snapshot isolation is **silent** about count/absence invariants; serializable **prevents** the anomaly with no application coordination.
-- The decision axis is **isolation level, not topology** — recorded in write-skew ADR-006 and carried into native ADR-001.
-- If MongoDB is retained, a **write-skew control standard** (conflict token / hot-row counter / partial unique index) is mandatory for INV-01/02/03 (baseline ADR-3), now with measured backing.
-
-## 5. Limitations and falsification
-
-- **Existence proof, not a frequency estimate.** The interleaving is *forced* by a latch; it proves the anomaly is reachable, not how often it occurs.
-- **Single-node, default isolation, one invariant.** No read/write-concern tuning and no explicit isolation overrides.
-- **The guarded scenario validates one mitigation, not all of them.**
-- **Falsification:** (1) raise MongoDB's isolation to serializable and show the skew still occurs; (2) lower CockroachDB to snapshot and show the skew appears; (3) omit the counter write on one guarded path and show the invariant still breaks.
-
-## 6. Follow-ups
-
-| # | Follow-up | Owner | Blocks |
-| --- | --- | --- | --- |
-| F4 | Replace the **assumed invariant catalog** (INV-01/02/03) with real business rules; run the write-skew overlay against each. | Business + Arch | ADR-3 ratification |
-| F5 | Run the three **falsification tests**. | QA | Confidence in O1–O4 |
-
-## Sources
-
-`48_WriteSkewIsolation` — article, `docs/DESIGN.md`, `docs/reports/write-skew-evidence-2026-09-26.md`, ADR-001…006. Baseline context: `00-baseline/invariant-catalog.md`.
-
 
 ```
