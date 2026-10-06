@@ -1,3 +1,4 @@
+```
 # PoC 1 — Write-Skew Isolation: snapshot vs. serializable
 
 > **Status:** Draft for review · **Owner:** Platform Architecture
@@ -141,3 +142,5 @@ Reproducibility: the verdict table was byte-identical across runs. What is asser
 
 `48_WriteSkewIsolation` — article, `docs/DESIGN.md`, `docs/reports/write-skew-evidence-2026-09-26.md`, ADR-001…006. Baseline context: `00-baseline/invariant-catalog.md`.
 
+
+```
