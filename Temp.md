@@ -1,51 +1,5 @@
-```
-# Global Bank Customer Data Mastering (MDM) — Entitlement Context
-
-## Infographic Flow Summary
-> **Inputs** *(LoB + Data Sensitivity + Action + Jurisdiction)* **→** **Compliance & Policy Engine** *(Residency + Consent + KYC State)* **→** **Enforced Outcome** *(Unmasked / Masked / 4-Eyes Hold / Blocked + Audit Log)*
-
----
-
-## 1. The Core Inputs (The "4 Pillars" of Banking MDM)
-
-### 🏛️ Who is Asking (Identity & Legal Entity)
-* **Principal:** Relationship Manager (RM), KYC/AML Analyst, Downstream Core Banking App, or Regulatory Reporting Bot.
-* **Bank Line of Business (LoB):** Wealth Management, Retail, Corporate & Investment Banking (CIB).
-* **Booking Center / Legal Entity:** e.g., *HSBC Hong Kong, Citi UK, JPMorgan US*.
-
-### 📁 What Data is Requested (Customer Record & Classification)
-* **Entity Type:** Retail Individual, High-Net-Worth Individual (HNWI), Corporate Parent/Subsidiary.
-* **Data Domain / Attributes:** Public Profile, PII (Passport/SSN), Tax Residency (CRS/FATCA), Beneficial Ownership (UBO), or Adverse Media/PEP status.
-* **Sensitivity Tier:** Public, Internal, Confidential, or **Restricted / VIP** (e.g., Politically Exposed Persons, Private Bank clients).
-
-### ⚡ What Action is Requested (MDM Operation)
-* **Read / Search:** Golden Record lookup, Fuzzy Match search.
-* **Write / Mutate:** Create prospect, Update address, **Merge/Unmerge duplicates**, Override survivorship rules.
-* **Propagate:** Downstream event subscription / bulk export.
-
-### 🌐 Where & Why (Jurisdiction & Purpose)
-* **Cross-Border / Residency:** Request origin vs. Data hosting jurisdiction (e.g., *EU GDPR, Swiss Banking Secrecy, China PIPL, HK PDPO*).
-* **Purpose of Use:** Onboarding, AML Screening, Marketing, Regulatory Audit.
-
----
-
-## 2. The Real-Time Constraints (Risk & Governance "Gauges")
-* **🛡️ Customer Consent & Privacy Flags:** Active marketing opt-in, GDPR "Right to be Forgotten" lock, or cross-border sharing consent.
-* **🚦 Record Lifecycle & KYC Status:** Prospect, Active, Dormant, Offboarded, or **Under Investigation / Legal Hold** (blocks edits/merges).
-* **📊 Rate & Bulk Thresholds:** API throttling to prevent mass PII scraping (e.g., *"Max 500 Golden Record lookups/hour"*).
-
----
-
-## 3. The Decision Engine (The "Policy & Compliance Gate")
-* **Data Residency & Secrecy Rules:** Blocks cross-border PII transfer if the requesting booking center lacks legal clearance.
-* **Maker-Checker (4-Eyes) Rules:** High-risk actions (e.g., merging two Golden Records or editing VIP PII) trigger a pending approval state rather than an instant write.
-* **Dynamic Data Masking (DDM):** Evaluates which fields to redact on the fly.
-
----
-
-## 4. The Output (Granular Enforcement)
-* **✅ Full Access:** Return unmasked Golden Record + log to immutable audit trail.
-* **🎭 Masked / Partial Access:** Allow record view, but mask PII (e.g., return `***-**-1234` for SSN or hide Private Bank wealth tier).
-* **⏳ Hold for Approval:** Route mutation (e.g., Golden Record Merge) to a Data Steward queue.
-* **❌ Deny + Compliance Alert:** Block cross-border access + trigger SIEM/Data Loss Prevention (DLP) alert for suspicious PII queries.
-```
+• Quantitative Readiness Thresholds: Define the exact numerical metrics (e.g., latency, accuracy, cost per transaction, integration effort) that distinguish a clean Pass, a Conditional Pass, or a Pivot.
+• Proceed as Planned (Pass): Specify the immediate next phase (e.g., MVP build, production architecture design, vendor onboarding), target kickoff timeline, and the delivery owner taking handoff.
+• Proceed with Guardrails (Conditional Pass): Identify what happens if the core technology works, but non-functional gaps remain (e.g., security, compliance, unit economics), including the time-boxed remediation sprint and risk-mitigation measures required before scaling.
+• Pivot / Re-Architect (Threshold Missed): Define the fallback triggers if the tested approach fails key benchmarks—specifying pre-approved alternative paths (e.g., switching vendors, changing architecture, reducing initial scope/phasing delivery, or adding human-in-the-loop workflows) and a strict time-box to test the alternative.
+• Governance & Escalation: State the final decision-maker(s), the review gate date, escalation rules if timeline or budget impacts arise from a pivot, and a note that PoC code/infrastructure is for validation only and will be rebuilt for production.
