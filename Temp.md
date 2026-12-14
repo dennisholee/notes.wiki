@@ -1,59 +1,45 @@
 ```
-# KDD: Version Management Across Multiple SOR APIs in a Spring Microservice
 
----
+# KDD: Converging Audit, Metadata, and Change Log into a Relational Database
 
 ## 1. Problem Statement
 
-The Spring microservice exposes `PUT`/`PATCH` over resources owned by one or more System of Record (SOR) APIs. Each SOR uses Spring Data optimistic locking via a `@Version` attribute, but expresses and validates versions differently (numeric body field, opaque string etag, header-only, server-managed only). The microservice must obtain, carry, and propagate the correct version to the owning SOR so concurrent updates are detected, not silently lost — including for composite resources whose SOR versions must coexist.
-
----
+The current MongoDB design uses four collections (`primary`, `audit`, `metadata`, `change log`) with overlapping responsibilities. Migrating to a relational database is an opportunity to **converge these into fewer tables** while preserving four use cases: recent-change search, latest metadata lookup, point-in-time reconstruction, and operational reads. The target database may be **PostgreSQL or CockroachDB**, whose feature differences materially change which options are viable.
 
 ## 2. Background
 
-- Microservice is an intermediary; SORs own the data.
-- SOR types observed:
-  - **SOR-A**: Spring Data JPA style, numeric `@Version`, accepts `If-Match` and body `version`; truly validates.
-  - **SOR-B**: SAP/OData style, opaque string etag (`If-Match: W/"..."`), no numeric version.
-  - **SOR-C**: Legacy; ignores client versions, locks server-side only (Hibernate `save()` overwrites caller-set `@Version`).
-- Supports **PUT** (full replace) and **PATCH** (partial update).
-- Composite resources aggregate data from multiple SORs (e.g., order from SOR-A v`1`, inventory from SOR-B v`"v2-abc"`); both versions must be returned and routed back.
-
----
+The application writes domain data plus submission/verification metadata. The current write path touches `primary`, then `audit` (append-only snapshot), then `metadata` (latest snapshot + per-attribute change details), then `change log` (per-attribute accumulated history). This is four writes per change and three collections carrying overlapping history. The goal is to reduce table count and write-path complexity without losing audit fidelity or reconstruction capability.
 
 ## 3. Constraints
 
-- Cannot change SOR APIs; must adapt to their contracts.
-- HTTP allows only one `ETag` per response.
-- Hibernate/Spring Data often ignores a caller-set `@Version` on `save()` if the entity is fetched first; validation must rely on the SOR's `WHERE version = ?` or microservice pre-validation.
-- If `@Retryable` wraps `@Transactional` with the transaction proxy outermost, optimistic-lock failures mark the transaction rollback-only and retries run in a dead transaction.
-- No distributed transaction across SORs; partial failure requires compensation, not rollback.
-- `PATCH` bodies may be sparse; keep version metadata separate where possible.
-
----
+- Must satisfy all four use cases (recent change search, latest metadata, reconstruction, operations).
+- Must capture per-attribute change details: who/when/via which app (submit and verify).
+- Target database is PostgreSQL **or** CockroachDB — solutions must be evaluated against both.
+- Reconstruction must survive loss/corruption of the `primary` table.
+- CockroachDB does **not** support triggers; PostgreSQL has no native system-versioned temporal tables.
 
 ## 4. Assumptions
 
-- Clients can participate in versioning (Options 1, 2) or explicitly cannot (Option 3).
-- Microservice maintains an **SOR adapter registry**: version field name, type, transport (header/query/body), and whether the SOR truly validates.
-- SORs return current version on `GET` (body field or etag header).
-- Conflicts surface as `OptimisticLockingFailureException` / HTTP `409`/`412`.
-- Retries are bounded (e.g., 3) with backoff; only optimistic-lock exceptions are retried.
-- Clients treat version tokens as opaque pass-through values.
-
----
+- Write volume is moderate; trigger/CDC overhead is acceptable but not free.
+- Reconstruction is an occasional recovery operation, not a high-QPS workload.
+- The team is comfortable with either PostgreSQL or CockroachDB operational tooling.
+- Change metadata (submitter/verifier) arrives with the write and can be persisted in the same transaction as the domain change.
 
 ## 5. Options
 
-| | **Option 1: ETag / If-Match** | **Option 2: Body Version Field** | **Option 3: Fetch-then-Retry** |
-|---|---|---|---|
-| **Summary** | Versions travel in HTTP headers; microservice issues a composite ETag and parses it back on write. | Client sends a `versions` object in the body; microservice routes each version to its SOR in that SOR's native format. | Client sends no version; microservice fetches current versions, writes, and retries on conflict. |
-| **Description** | On `GET`, builds one opaque composite ETag from all SOR versions; on write, parses `If-Match` and converts each component to the owning SOR's expected format.<br><br>**GET response:**<br>`ETag: W/"order-1\|inventory-v2-abc"`<br>`{"orderId":123,"status":"SHIPPED","inventory":{"sku":"SKU-001","quantity":50}}`<br><br>**PUT request:**<br>`If-Match: W/"order-1\|inventory-v2-abc"`<br>`{"status":"DELIVERED","inventory":{"quantity":45}}`<br><br>**Microservice writes:** SOR-A `If-Match: "1"` + body `version:1`; SOR-B `If-Match: "v2-abc"`. | Response carries a named `versions` object; client echoes it on write. Microservice routes via adapter registry: SOR-A numeric body field; SOR-B string → `If-Match`; SOR-C pre-validated via `GET`+compare (no version sent).<br><br>**GET response:**<br>`{"orderId":123,"status":"SHIPPED","inventory":{"sku":"SKU-001","quantity":50},"versions":{"order":1,"inventory":"v2-abc"}}`<br><br>**PUT request:**<br>`{"status":"DELIVERED","inventory":{"quantity":45},"versions":{"order":1,"inventory":"v2-abc"}}`<br><br>**Microservice writes:** SOR-A body `version:1`; SOR-B `If-Match: "v2-abc"`; SOR-C pre-validate. | Microservice does `GET` (all SORs) → apply changes → write with fetched versions → on `409`/`412`, re-fetch and retry (bounded, backoff). Only viable path for SOR-C.<br><br>**PUT request (no version):**<br>`{"status":"DELIVERED","inventory":{"quantity":45}}`<br><br>**Internal fetch:** SOR-A `version:1`; SOR-B `etag:"v2-abc"`.<br><br>**Writes:** SOR-A `If-Match: "1"`; SOR-B `If-Match: "v2-abc"`. On `409`, re-fetch (SOR-A → `2`) and retry `If-Match: "2"`.<br><br>**Conflict after retries:**<br>`409 {"title":"Concurrent modification","detail":"Please retry."}` |
-| **Pros** | • Standards-compliant REST<br>• Version metadata separated from body<br>• Works well with sparse `PATCH`<br>• Single concurrency token at API boundary<br>• Clients need no SOR knowledge | • Explicit and easy to document<br>• Supports heterogeneous types naturally<br>• No header parsing<br>• Composite versions expressed clearly<br>• IDE/tooling friendly | • Zero client burden<br>• Only viable option for SOR-C<br>• Resilient via bounded retry<br>• Encapsulates SOR heterogeneity |
-| **Cons** | • One ETag per response forces custom composite codec<br>• Weak/strong validator differences need normalization<br>• Simple HTTP tooling may mishandle composite ETags | • Silent lost updates if SOR ignores body version (needs pre-validation)<br>• Metadata mixed with payload<br>• Clients must echo `versions` correctly<br>• Type conversion at boundary | • Extra `GET` adds latency<br>• Race window makes retry mandatory<br>• Retry/transaction proxy ordering pitfall<br>• Partial failure needs compensation<br>• Conflict surfaces only after retries |
-| **Notes** | Composite ETag is opaque; never compare across SORs. Normalize `W/` per SOR. Map SOR `412`/`409` to client with component identification. | Adapter registry mandatory. SOR-C: pre-validate and return `409` before writing. Never assume `save()` honors a set `@Version`. | Keep retry proxy outside transaction proxy (`@EnableRetry(order = 1)`) or split with `REQUIRES_NEW`. Retry only optimistic-lock exceptions; cap with backoff. |
-| **Score (out of 5)** | **4** | **3.5** | **3** |
-| **Remarks** | Best default for a clean public API; cost is the composite-ETag codec. | Best for internal/controllable clients; capped by the Hibernate-ignore trap. | Best as fallback for SOR-C-type APIs and non-version-aware clients; not ideal alone. |
+| | **Option 1: Temporal Table + Attribute Change Table** | **Option 2: Unified Attribute Table + Trigger** | **Option 3: Snapshot Table + Latest View** | **Option 4: Changefeed + External Sink** | **Option 5: Event Sourcing** |
+|---|---|---|---|---|---|
+| **Description** | - `primary` as system-versioned temporal table auto-archives full snapshots<br>- One `attribute_change_log` table merges metadata + change log<br>- Reconstruction via `FOR SYSTEM_TIME AS OF`<br>- Tech: SQL Server/PG+extension; **not native in CockroachDB** | - Single `unified_change_log` table carries audit snapshot (JSON), metadata, and per-attribute history<br>- DB trigger auto-populates on every write<br>- App writes only `primary`<br>- Tech: PostgreSQL triggers; **unsupported in CockroachDB** | - One `snapshot_log` full-snapshot table (JSON) + `latest_metadata` view<br>- `changed_attributes` JSON array enables attribute search<br>- App writes one row per change<br>- Tech: standard table + view, both DBs | - App writes only `primary`<br>- CockroachDB Changefeed streams row changes to Kafka/storage/Webhook<br>- Downstream consumer writes audit/change-log tables<br>- Tech: CockroachDB Changefeed + sink | - Store event stream instead of current state<br>- Audit/change log/metadata are projections of events<br>- State rebuilt by replay<br>- Tech: DB-agnostic, architecture-level |
+| **Pros** | - **High availability**: DB-managed, no app single point<br>- **Maintenance**: low app burden where native<br>- **Resilience**: strongest `AS OF` reconstruction<br>- **App complexity**: low (one extra write)<br>- **Learning curve**: moderate | - **High availability**: single table, simple<br>- **Maintenance**: lowest table count (1)<br>- **Resilience**: JSON snapshot reconstructs rows<br>- **App complexity**: lowest (write primary only)<br>- **Learning curve**: low on PG | - **High availability**: simple table+view<br>- **Maintenance**: easy to reason about<br>- **Resilience**: full JSON snapshot per version<br>- **App complexity**: low (one insert + flag)<br>- **Learning curve**: lowest | - **High availability**: CDC is designed for HA, decoupled<br>- **Maintenance**: app decoupled; sink ops needed<br>- **Resilience**: before/after envelopes enable rebuild<br>- **App complexity**: lowest write path<br>- **Learning curve**: high (CDC + queue) | - **High availability**: append-only, replayable<br>- **Maintenance**: projections must be maintained<br>- **Resilience**: theoretically strongest (full history)<br>- **App complexity**: very high (model refactor)<br>- **Learning curve**: very high |
+| **Cons** | - **High availability**: depends on temporal feature maturity<br>- **Maintenance**: extension/trigger emulation on PG<br>- **Resilience**: history table growth needs retention policy<br>- **App complexity**: medium (attribute parsing)<br>- **Learning curve**: moderate-high<br>- **CockroachDB: largely unavailable** | - **High availability**: trigger adds write-path latency<br>- **Maintenance**: trigger logic hard to debug/version<br>- **Resilience**: JSON full-row per attribute is storage-heavy<br>- **App complexity**: lowest<br>- **Learning curve**: low<br>- **CockroachDB: not supported** | - **High availability**: `is_current` flag updates can hotspot<br>- **Maintenance**: view is simple, but JSON parsing in queries<br>- **Resilience**: strong via full JSON<br>- **App complexity**: low<br>- **Learning curve**: lowest<br>- **Attribute query slower than row-per-attribute** | - **High availability**: async, at-least-once, needs idempotency<br>- **Maintenance**: sink/consumer pipeline to operate<br>- **Resilience**: eventual consistency window<br>- **App complexity**: lowest app, highest infra<br>- **Learning curve**: high | - **High availability**: depends on projection infra<br>- **Maintenance**: schema evolution, snapshots, projections<br>- **Resilience**: strongest but complex to operate<br>- **App complexity**: very high<br>- **Learning curve**: very high |
+| **Remarks** | Best where temporal tables are native; on CockroachDB only `AS OF SYSTEM TIME` (GC-window limited) partially substitutes audit | Cleanest convergence (1 table) but **ruled out on CockroachDB**; best fit for PostgreSQL | Best cross-DB compatibility; control JSONB size (<1MB on CockroachDB); avoid JSONB in constraints/sorting | **Strongest fit for CockroachDB**, bypasses no-trigger limitation; async trade-off must be accepted | Not justified for audit convergence alone; only if domain is inherently event-driven |
+| **Score** | **3.5 / 5** (5 on SQL Server, ~2 on CockroachDB) | **4 / 5** (5 on PG, **1 on CockroachDB**) | **4 / 5** (consistent across both DBs) | **4.5 / 5** (on CockroachDB; ~3 on PG where triggers suffice) | **1.5 / 5** (for this problem) |
 
-**Recommendation**: Use **Option 1** as the uniform external contract, backed by the **SOR adapter registry**; internally route via **Option 2** translation, and apply **Option 3** fetch-then-retry for SORs that ignore client versions. The three are complementary layers, not exclusive choices.
+### Scoring Rationale (summary)
+
+- **Option 1** scores high only where temporal tables are native; CockroachDB's lack of system-versioned history tables drags it down.
+- **Option 2** is the best convergence on PostgreSQL but is **disqualified on CockroachDB** due to missing trigger support.
+- **Option 3** is the most balanced and portable, with modest attribute-query performance cost.
+- **Option 4** is the **recommended path for CockroachDB**: it directly resolves the no-trigger constraint and minimizes application write complexity at the cost of async consistency and pipeline operations.
+- **Option 5** is architecturally the most "converged" but disproportionate to the problem; low score reflects cost/benefit, not theoretical merit.
 ```
