@@ -1,4 +1,4 @@
-```
+
 # CDMS Core Engineering — Quarterly OKR Operating Plan (Final, With Application Responsibilities)
 
 **Team**: 10 people — 2 perm Tech Leads (both with application responsibilities), 1 perm Tech Mid, 1 perm BAU Mid (engineering experience), 5 contractor devs, 1 BA (legacy API support)
@@ -356,6 +356,3 @@ All "not measured" KRs (O1 KR2, KR3, KR5, O2 KR2, KR4, O4 KR2) must have baselin
 | Monthly | 30 min perms-only, confidence + BAU trend + Mid-BAU contribution + Tech Lead hands-on ratio + BA consumer status |
 | Quarterly | 90 min sponsor-chaired, asks "can old thing be retired / did anyone adopt it" |
 | Escalation | Technical → production owner; BAU → Mid-BAU → Sponsor directly; consumer → BA → Tech Lead B → Sponsor |
-
-If you tell me whether Tech Lead A and Tech Lead B share an on-call rotation or have separate ones, I can refine the production-owner escalation table — shared on-call changes whether "production owner" is a named person or a rotation, and that affects how incident triage is written into the charter.
-```
